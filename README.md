@@ -16,6 +16,6 @@
 | Развернуть и вести доску проекта | [GitHub Projects](docs/github-project.md) |
 | Подготовить показ преподавателю | [Гайд по защите](docs/defense.md) |
 
-[Доска проекта в GitHub Projects](https://github.com/orgs/druni-bratani/projects/1) содержит задачи, статусы и календарь.
+[Канбан](https://github.com/orgs/druni-bratani/projects/1/views/2) · [Календарь](https://github.com/orgs/druni-bratani/projects/1/views/3) · [ИСР](https://github.com/orgs/druni-bratani/projects/1/views/4) · [Вехи](https://github.com/orgs/druni-bratani/projects/1/views/5)
 
 Для первого просмотра проекта достаточно устава, календаря и сценария защиты. Для командной работы откройте соответствующий пакет ИСР и связанное требование.
