@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2030" height="1280" viewBox="0 0 2030 1280" role="img" aria-labelledby="title desc">
+<title id="title">Диаграмма Ганта и критический путь проекта Проходная</title>
+<desc id="desc">Календарь проекта, зависимости и ответственные. Даты взяты из GitHub Projects.</desc>
+<defs>
+<marker id="dep" markerWidth="5" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L5 3L0 6Z" fill="#41678f"/></marker>
+<marker id="gate" markerWidth="5" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L5 3L0 6Z" fill="#72678a"/></marker>
+<marker id="critical" markerWidth="5" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L5 3L0 6Z" fill="#b51f3f"/></marker>
+</defs>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0" y="0" width="2030" height="1280" fill="#ffffff" />
+<text x="34" y="56" fill="#182c49" font-size="35" font-weight="700">Проходная · диаграмма Ганта</text>
+<text x="36" y="87" fill="#536682" font-size="16" >09.11–20.12.2026  ·  18 пакетов работ  ·  29 зависимостей  ·  4 вехи</text>
+<line x1="36" y1="120" x2="73" y2="120" stroke="#b51f3f" stroke-width="2.2" marker-end="url(#critical)"/>
+<text x="84" y="125" fill="#536682" font-size="14" >Критическая связь</text>
+<line x1="274" y1="120" x2="311" y2="120" stroke="#41678f" stroke-width="2.2" marker-end="url(#dep)"/>
+<text x="322" y="125" fill="#536682" font-size="14" >Финиш → старт</text>
+<line x1="512" y1="120" x2="549" y2="120" stroke="#72678a" stroke-width="2.2" marker-end="url(#gate)" stroke-dasharray="4 3"/>
+<text x="560" y="125" fill="#536682" font-size="14" >Результат → веха</text>
+<rect x="0" y="144" width="2030" height="40" fill="#f0f4f9" />
+<text x="36" y="169" fill="#536682" font-size="14" font-weight="700">ИСР и задача</text>
+<text x="453" y="169" fill="#536682" font-size="13" font-weight="700">Старт — финиш</text>
+<rect x="590" y="184" width="32" height="972" fill="#f6f8fc" />
+<line x1="590" y1="144" x2="590" y2="1156" stroke="#cbd6e5" />
+<text x="702.0" y="168" fill="#536682" font-size="13" text-anchor="middle" font-weight="700">09.11–15.11</text>
+<rect x="622" y="184" width="32" height="972" fill="#f6f8fc" />
+<rect x="654" y="184" width="32" height="972" fill="#f6f8fc" />
+<rect x="686" y="184" width="32" height="972" fill="#f6f8fc" />
+<rect x="718" y="184" width="32" height="972" fill="#f6f8fc" />
+<rect x="750" y="184" width="32" height="972" fill="#f6f8fc" />
+<rect x="782" y="184" width="32" height="972" fill="#f6f8fc" />
+<line x1="814" y1="144" x2="814" y2="1156" stroke="#cbd6e5" />
+<text x="926.0" y="168" fill="#536682" font-size="13" text-anchor="middle" font-weight="700">16.11–22.11</text>
+<rect x="1038" y="184" width="32" height="972" fill="#f6f8fc" />
+<line x1="1038" y1="144" x2="1038" y2="1156" stroke="#cbd6e5" />
+<text x="1150.0" y="168" fill="#536682" font-size="13" text-anchor="middle" font-weight="700">23.11–29.11</text>
+<rect x="1070" y="184" width="32" height="972" fill="#f6f8fc" />
+<rect x="1102" y="184" width="32" height="972" fill="#f6f8fc" />
+<rect x="1134" y="184" width="32" height="972" fill="#f6f8fc" />
+<rect x="1166" y="184" width="32" height="972" fill="#f6f8fc" />
+<rect x="1198" y="184" width="32" height="972" fill="#f6f8fc" />
+<rect x="1230" y="184" width="32" height="972" fill="#f6f8fc" />
+<line x1="1262" y1="144" x2="1262" y2="1156" stroke="#cbd6e5" />
+<text x="1374.0" y="168" fill="#536682" font-size="13" text-anchor="middle" font-weight="700">30.11–06.12</text>
+<rect x="1486" y="184" width="32" height="972" fill="#f6f8fc" />
+<line x1="1486" y1="144" x2="1486" y2="1156" stroke="#cbd6e5" />
+<text x="1598.0" y="168" fill="#536682" font-size="13" text-anchor="middle" font-weight="700">07.12–13.12</text>
+<rect x="1518" y="184" width="32" height="972" fill="#f6f8fc" />
+<rect x="1550" y="184" width="32" height="972" fill="#f6f8fc" />
+<rect x="1582" y="184" width="32" height="972" fill="#f6f8fc" />
+<rect x="1614" y="184" width="32" height="972" fill="#f6f8fc" />
+<rect x="1646" y="184" width="32" height="972" fill="#f6f8fc" />
+<rect x="1678" y="184" width="32" height="972" fill="#f6f8fc" />
+<line x1="1710" y1="144" x2="1710" y2="1156" stroke="#cbd6e5" />
+<text x="1822.0" y="168" fill="#536682" font-size="13" text-anchor="middle" font-weight="700">14.12–20.12</text>
+<line x1="1934" y1="144" x2="1934" y2="1156" stroke="#cbd6e5" />
+<rect x="0" y="184.0" width="2030" height="36" fill="#eff3f9" />
+<text x="35" y="207.0" fill="#596d84" font-size="14" font-weight="700">1.</text>
+<text x="69" y="207.0" fill="#596d84" font-size="14" font-weight="700">Управление проектом</text>
+<line x1="20" y1="256.0" x2="2010" y2="256.0" stroke="#edf1f6" />
+<text x="35" y="243.0" fill="#536682" font-size="13" font-weight="700">1.1</text>
+<text x="124" y="243.0" fill="#182c49" font-size="13" >Инициация и планирование</text>
+<text x="453" y="243.0" fill="#536682" font-size="12" >09.11 — 15.11</text>
+<rect x="601" y="230.0" width="196" height="16" fill="#596d84" rx="4"/>
+<line x1="20" y1="292.0" x2="2010" y2="292.0" stroke="#edf1f6" />
+<text x="35" y="279.0" fill="#536682" font-size="13" font-weight="700">1.2</text>
+<text x="124" y="279.0" fill="#182c49" font-size="13" >Управление выполнением работ</text>
+<text x="453" y="279.0" fill="#536682" font-size="12" >09.11 — 20.12</text>
+<rect x="601" y="266.0" width="1316" height="16" fill="#cbd4e0" rx="4"/>
+<line x1="20" y1="328.0" x2="2010" y2="328.0" stroke="#edf1f6" />
+<text x="35" y="315.0" fill="#b51f3f" font-size="13" font-weight="700">1.3</text>
+<text x="124" y="315.0" fill="#182c49" font-size="13" >Закрытие проекта</text>
+<text x="453" y="315.0" fill="#536682" font-size="12" >14.12 — 20.12</text>
+<rect x="1721" y="302.0" width="196" height="16" fill="#f5d7df" rx="4" stroke="#b51f3f" stroke-width="1.4"/>
+<rect x="0" y="328.0" width="2030" height="36" fill="#eff3f9" />
+<text x="35" y="351.0" fill="#147e76" font-size="14" font-weight="700">2.</text>
+<text x="69" y="351.0" fill="#147e76" font-size="14" font-weight="700">Инфраструктура и DevOps</text>
+<line x1="20" y1="400.0" x2="2010" y2="400.0" stroke="#edf1f6" />
+<text x="35" y="387.0" fill="#b51f3f" font-size="13" font-weight="700">2.1</text>
+<text x="124" y="387.0" fill="#182c49" font-size="13" >Git-репозиторий и правила работы</text>
+<text x="453" y="387.0" fill="#536682" font-size="12" >09.11 — 15.11</text>
+<rect x="601" y="374.0" width="196" height="16" fill="#f5d7df" rx="4" stroke="#b51f3f" stroke-width="1.4"/>
+<line x1="20" y1="436.0" x2="2010" y2="436.0" stroke="#edf1f6" />
+<text x="35" y="423.0" fill="#536682" font-size="13" font-weight="700">2.2</text>
+<text x="124" y="423.0" fill="#182c49" font-size="13" >Локальное окружение</text>
+<text x="453" y="423.0" fill="#536682" font-size="12" >09.11 — 22.11</text>
+<rect x="601" y="410.0" width="420" height="16" fill="#147e76" rx="4"/>
+<line x1="20" y1="472.0" x2="2010" y2="472.0" stroke="#edf1f6" />
+<text x="35" y="459.0" fill="#536682" font-size="13" font-weight="700">2.3</text>
+<text x="124" y="459.0" fill="#182c49" font-size="13" >Непрерывная интеграция</text>
+<text x="453" y="459.0" fill="#536682" font-size="12" >16.11 — 22.11</text>
+<rect x="825" y="446.0" width="196" height="16" fill="#147e76" rx="4"/>
+<line x1="20" y1="508.0" x2="2010" y2="508.0" stroke="#edf1f6" />
+<text x="35" y="495.0" fill="#b51f3f" font-size="13" font-weight="700">2.4</text>
+<text x="124" y="495.0" fill="#182c49" font-size="13" >Тестовый сервер, CD и HTTPS</text>
+<text x="453" y="495.0" fill="#536682" font-size="12" >16.11 — 29.11</text>
+<rect x="825" y="482.0" width="420" height="16" fill="#f5d7df" rx="4" stroke="#b51f3f" stroke-width="1.4"/>
+<line x1="20" y1="544.0" x2="2010" y2="544.0" stroke="#edf1f6" />
+<text x="35" y="531.0" fill="#72678a" font-size="14" font-weight="700">M1</text>
+<text x="124" y="531.0" fill="#536682" font-size="13" >Устав, ИСР, план и репозиторий</text>
+<text x="453" y="531.0" fill="#536682" font-size="12" >15.11</text>
+<path d="M810 518.0L818 526.0L810 534.0L802 526.0Z" fill="#72678a" stroke="white" stroke-width="1"/>
+<rect x="0" y="544.0" width="2030" height="36" fill="#eff3f9" />
+<text x="35" y="567.0" fill="#3165ae" font-size="14" font-weight="700">3.</text>
+<text x="69" y="567.0" fill="#3165ae" font-size="14" font-weight="700">Аналитика и проектирование продукта</text>
+<line x1="20" y1="616.0" x2="2010" y2="616.0" stroke="#edf1f6" />
+<text x="35" y="603.0" fill="#b51f3f" font-size="13" font-weight="700">3.1</text>
+<text x="124" y="603.0" fill="#182c49" font-size="13" >Формирование требований</text>
+<text x="453" y="603.0" fill="#536682" font-size="12" >09.11 — 22.11</text>
+<rect x="601" y="590.0" width="420" height="16" fill="#f5d7df" rx="4" stroke="#b51f3f" stroke-width="1.4"/>
+<line x1="20" y1="652.0" x2="2010" y2="652.0" stroke="#edf1f6" />
+<text x="35" y="639.0" fill="#536682" font-size="13" font-weight="700">3.2</text>
+<text x="124" y="639.0" fill="#182c49" font-size="13" >Архитектура и интерфейсы</text>
+<text x="453" y="639.0" fill="#536682" font-size="12" >16.11 — 22.11</text>
+<rect x="825" y="626.0" width="196" height="16" fill="#3165ae" rx="4"/>
+<line x1="20" y1="688.0" x2="2010" y2="688.0" stroke="#edf1f6" />
+<text x="35" y="675.0" fill="#72678a" font-size="14" font-weight="700">M2</text>
+<text x="124" y="675.0" fill="#536682" font-size="13" >Требования, архитектура и минимальный CD</text>
+<text x="453" y="675.0" fill="#536682" font-size="12" >22.11</text>
+<path d="M1034 662.0L1042 670.0L1034 678.0L1026 670.0Z" fill="#72678a" stroke="white" stroke-width="1"/>
+<rect x="0" y="688.0" width="2030" height="36" fill="#eff3f9" />
+<text x="35" y="711.0" fill="#6948b0" font-size="14" font-weight="700">4.</text>
+<text x="69" y="711.0" fill="#6948b0" font-size="14" font-weight="700">Разработка функциональных модулей</text>
+<line x1="20" y1="760.0" x2="2010" y2="760.0" stroke="#edf1f6" />
+<text x="35" y="747.0" fill="#b51f3f" font-size="13" font-weight="700">4.1</text>
+<text x="124" y="747.0" fill="#182c49" font-size="13" >Рабочие и допуски</text>
+<text x="453" y="747.0" fill="#536682" font-size="12" >23.11 — 29.11</text>
+<rect x="1049" y="734.0" width="196" height="16" fill="#f5d7df" rx="4" stroke="#b51f3f" stroke-width="1.4"/>
+<line x1="20" y1="796.0" x2="2010" y2="796.0" stroke="#edf1f6" />
+<text x="35" y="783.0" fill="#b51f3f" font-size="13" font-weight="700">4.2</text>
+<text x="124" y="783.0" fill="#182c49" font-size="13" >Приложение рабочего и QR-пропуск</text>
+<text x="453" y="783.0" fill="#536682" font-size="12" >23.11 — 06.12</text>
+<rect x="1049" y="770.0" width="420" height="16" fill="#f5d7df" rx="4" stroke="#b51f3f" stroke-width="1.4"/>
+<line x1="20" y1="832.0" x2="2010" y2="832.0" stroke="#edf1f6" />
+<text x="35" y="819.0" fill="#536682" font-size="13" font-weight="700">4.3-ML</text>
+<text x="124" y="819.0" fill="#182c49" font-size="13" >Обучение и оценка CV-модели</text>
+<text x="453" y="819.0" fill="#536682" font-size="12" >16.11 — 29.11</text>
+<rect x="825" y="806.0" width="420" height="16" fill="#6948b0" rx="4"/>
+<line x1="20" y1="868.0" x2="2010" y2="868.0" stroke="#edf1f6" />
+<text x="35" y="855.0" fill="#b51f3f" font-size="13" font-weight="700">4.3</text>
+<text x="124" y="855.0" fill="#182c49" font-size="13" >Сервис проверки лица</text>
+<text x="453" y="855.0" fill="#536682" font-size="12" >23.11 — 06.12</text>
+<rect x="1049" y="842.0" width="420" height="16" fill="#f5d7df" rx="4" stroke="#b51f3f" stroke-width="1.4"/>
+<line x1="20" y1="904.0" x2="2010" y2="904.0" stroke="#edf1f6" />
+<text x="35" y="891.0" fill="#b51f3f" font-size="13" font-weight="700">4.4</text>
+<text x="124" y="891.0" fill="#182c49" font-size="13" >Киоск проходной</text>
+<text x="453" y="891.0" fill="#536682" font-size="12" >30.11 — 06.12</text>
+<rect x="1273" y="878.0" width="196" height="16" fill="#f5d7df" rx="4" stroke="#b51f3f" stroke-width="1.4"/>
+<line x1="20" y1="940.0" x2="2010" y2="940.0" stroke="#edf1f6" />
+<text x="35" y="927.0" fill="#b51f3f" font-size="13" font-weight="700">4.5</text>
+<text x="124" y="927.0" fill="#182c49" font-size="13" >Смены и учёт рабочего времени</text>
+<text x="453" y="927.0" fill="#536682" font-size="12" >30.11 — 06.12</text>
+<rect x="1273" y="914.0" width="196" height="16" fill="#f5d7df" rx="4" stroke="#b51f3f" stroke-width="1.4"/>
+<line x1="20" y1="976.0" x2="2010" y2="976.0" stroke="#edf1f6" />
+<text x="35" y="963.0" fill="#b51f3f" font-size="13" font-weight="700">4.6</text>
+<text x="124" y="963.0" fill="#182c49" font-size="13" >Панель администратора и отчётность</text>
+<text x="453" y="963.0" fill="#536682" font-size="12" >30.11 — 13.12</text>
+<rect x="1273" y="950.0" width="420" height="16" fill="#f5d7df" rx="4" stroke="#b51f3f" stroke-width="1.4"/>
+<rect x="0" y="976.0" width="2030" height="36" fill="#eff3f9" />
+<text x="35" y="999.0" fill="#ae6422" font-size="14" font-weight="700">5.</text>
+<text x="69" y="999.0" fill="#ae6422" font-size="14" font-weight="700">Комплексное тестирование и подготовка к защите</text>
+<line x1="20" y1="1048.0" x2="2010" y2="1048.0" stroke="#edf1f6" />
+<text x="35" y="1035.0" fill="#b51f3f" font-size="13" font-weight="700">5.1</text>
+<text x="124" y="1035.0" fill="#182c49" font-size="13" >Сквозное тестирование и регресс</text>
+<text x="453" y="1035.0" fill="#536682" font-size="12" >07.12 — 13.12</text>
+<rect x="1497" y="1022.0" width="196" height="16" fill="#f5d7df" rx="4" stroke="#b51f3f" stroke-width="1.4"/>
+<line x1="20" y1="1084.0" x2="2010" y2="1084.0" stroke="#edf1f6" />
+<text x="35" y="1071.0" fill="#72678a" font-size="14" font-weight="700">M3</text>
+<text x="124" y="1071.0" fill="#536682" font-size="13" >Функциональность MVP</text>
+<text x="453" y="1071.0" fill="#536682" font-size="12" >13.12</text>
+<path d="M1706 1058.0L1714 1066.0L1706 1074.0L1698 1066.0Z" fill="#72678a" stroke="white" stroke-width="1"/>
+<line x1="20" y1="1120.0" x2="2010" y2="1120.0" stroke="#edf1f6" />
+<text x="35" y="1107.0" fill="#b51f3f" font-size="13" font-weight="700">5.2</text>
+<text x="124" y="1107.0" fill="#182c49" font-size="13" >Документация и демонстрация</text>
+<text x="453" y="1107.0" fill="#536682" font-size="12" >14.12 — 20.12</text>
+<rect x="1721" y="1094.0" width="196" height="16" fill="#f5d7df" rx="4" stroke="#b51f3f" stroke-width="1.4"/>
+<line x1="20" y1="1156.0" x2="2010" y2="1156.0" stroke="#edf1f6" />
+<text x="35" y="1143.0" fill="#b51f3f" font-size="14" font-weight="700">M4</text>
+<text x="124" y="1143.0" fill="#536682" font-size="13" >Защита проекта</text>
+<text x="453" y="1143.0" fill="#536682" font-size="12" >20.12</text>
+<path d="M1930 1130.0L1938 1138.0L1930 1146.0L1922 1138.0Z" fill="#b51f3f" stroke="white" stroke-width="1"/>
+<path d="M797 238.0H799.20V524.50H802" fill="none" stroke="#72678a" stroke-width="1.55" stroke-linejoin="round" marker-end="url(#gate)" stroke-dasharray="4 3"><title>1.1 → M1. Результат к вехе</title></path>
+<path d="M797 382.0H808.20V454.00H825" fill="none" stroke="#41678f" stroke-width="1.55" stroke-linejoin="round" marker-end="url(#dep)"><title>2.1 → 2.3. Финиш → старт</title></path>
+<path d="M797 382.0H799.80V527.50H802" fill="none" stroke="#72678a" stroke-width="1.55" stroke-linejoin="round" marker-end="url(#gate)" stroke-dasharray="4 3"><title>2.1 → M1. Результат к вехе</title></path>
+<path d="M1021 454.0H1023.10V667.00H1026" fill="none" stroke="#72678a" stroke-width="1.55" stroke-linejoin="round" marker-end="url(#gate)" stroke-dasharray="4 3"><title>2.3 → M2. Результат к вехе</title></path>
+<path d="M1021 598.0H1023.50V670.00H1026" fill="none" stroke="#72678a" stroke-width="1.55" stroke-linejoin="round" marker-end="url(#gate)" stroke-dasharray="4 3"><title>3.1 → M2. Результат к вехе</title></path>
+<path d="M1021 634.0H1036.80V743.50H1049" fill="none" stroke="#41678f" stroke-width="1.55" stroke-linejoin="round" marker-end="url(#dep)"><title>3.2 → 4.1. Финиш → старт</title></path>
+<path d="M1021 634.0H1039.10V779.50H1049" fill="none" stroke="#41678f" stroke-width="1.55" stroke-linejoin="round" marker-end="url(#dep)"><title>3.2 → 4.2. Финиш → старт</title></path>
+<path d="M1021 634.0H1041.40V851.50H1049" fill="none" stroke="#41678f" stroke-width="1.55" stroke-linejoin="round" marker-end="url(#dep)"><title>3.2 → 4.3. Финиш → старт</title></path>
+<path d="M1021 634.0H1023.90V673.00H1026" fill="none" stroke="#72678a" stroke-width="1.55" stroke-linejoin="round" marker-end="url(#gate)" stroke-dasharray="4 3"><title>3.2 → M2. Результат к вехе</title></path>
+<path d="M1245 814.0H1266.17V889.00H1273" fill="none" stroke="#41678f" stroke-width="1.55" stroke-linejoin="round" marker-end="url(#dep)"><title>4.3-ML → 4.4. Финиш → старт</title></path>
+<path d="M1693 958.0H1695.33V1064.50H1698" fill="none" stroke="#72678a" stroke-width="1.55" stroke-linejoin="round" marker-end="url(#gate)" stroke-dasharray="4 3"><title>4.6 → M3. Результат к вехе</title></path>
+<path d="M1693 1030.0H1695.83V1067.50H1698" fill="none" stroke="#72678a" stroke-width="1.55" stroke-linejoin="round" marker-end="url(#gate)" stroke-dasharray="4 3"><title>5.1 → M3. Результат к вехе</title></path>
+<path d="M1917 310.0H1919.33V1136.50H1922" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>1.3 → M4. Критическая связь</title></path>
+<path d="M797 382.0H812.80V490.00H825" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>2.1 → 2.4. Критическая связь</title></path>
+<path d="M1245 490.0H1250.83V883.00H1273" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>2.4 → 4.4. Критическая связь</title></path>
+<path d="M1021 598.0H1027.60V740.50H1049" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>3.1 → 4.1. Критическая связь</title></path>
+<path d="M1021 598.0H1029.90V776.50H1049" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>3.1 → 4.2. Критическая связь</title></path>
+<path d="M1021 598.0H1032.20V848.50H1049" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>3.1 → 4.3. Критическая связь</title></path>
+<path d="M1245 742.0H1254.67V886.00H1273" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>4.1 → 4.4. Критическая связь</title></path>
+<path d="M1245 742.0H1258.50V922.00H1273" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>4.1 → 4.5. Критическая связь</title></path>
+<path d="M1245 742.0H1262.33V958.00H1273" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>4.1 → 4.6. Критическая связь</title></path>
+<path d="M1469 778.0H1475.60V1025.50H1497" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>4.2 → 5.1. Критическая связь</title></path>
+<path d="M1469 850.0H1480.20V1028.50H1497" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>4.3 → 5.1. Критическая связь</title></path>
+<path d="M1469 886.0H1484.80V1031.50H1497" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>4.4 → 5.1. Критическая связь</title></path>
+<path d="M1469 922.0H1489.40V1034.50H1497" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>4.5 → 5.1. Критическая связь</title></path>
+<path d="M1693 958.0H1698.83V1100.50H1721" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>4.6 → 5.2. Критическая связь</title></path>
+<path d="M1693 1030.0H1706.50V310.00H1721" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>5.1 → 1.3. Критическая связь</title></path>
+<path d="M1693 1030.0H1710.33V1103.50H1721" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>5.1 → 5.2. Критическая связь</title></path>
+<path d="M1917 1102.0H1919.67V1139.50H1922" fill="none" stroke="#b51f3f" stroke-width="2.05" stroke-linejoin="round" marker-end="url(#critical)"><title>5.2 → M4. Критическая связь</title></path>
+<rect x="0" y="1169" width="2030" height="111" fill="#f6f8fc" />
+<text x="36" y="1199" fill="#182c49" font-size="17" font-weight="700">Критические цепочки до M4 · 11 равноценных маршрутов · 42 календарных дня</text>
+<text x="36" y="1228" fill="#b51f3f" font-size="16" >Пример: 3.1 → 4.2 → 5.1 → 1.3 → M4</text>
+<text x="36" y="1255" fill="#536682" font-size="14" >Источник дат и связей — GitHub Projects. Красным отмечены задачи и связи с нулевым резервом до M4.</text>
+</g>
+</svg>
