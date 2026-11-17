@@ -19,3 +19,5 @@
 [Канбан](https://github.com/orgs/druni-bratani/projects/1/views/2) · [Календарь](https://github.com/orgs/druni-bratani/projects/1/views/3) · [ИСР](https://github.com/orgs/druni-bratani/projects/1/views/6) · [Вехи](https://github.com/orgs/druni-bratani/projects/1/views/5)
 
 Для первого просмотра проекта достаточно устава, календаря и сценария защиты. Для командной работы откройте соответствующий пакет ИСР и связанное требование.
+
+[Интерактивный план по операциям](https://proxodnaya-gantt.comfytamarind2.chatgpt.site/) · [Доска команды](https://github.com/orgs/druni-bratani/projects/1/views/7) · [Техническая декомпозиция](docs/wbs.md)
