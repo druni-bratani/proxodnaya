@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карточка рабочего · Проходная</title>
+<link rel="stylesheet" href="screen.css">
+<main>
+  <h1>Карточка рабочего</h1>
+  <p class="muted">Тестовый экран. Данные сохраняются только до перезагрузки.</p>
+  <div class="forms">
+    <form id="worker" novalidate>
+      <h2>Основные данные</h2>
+      <label for="fullName">ФИО</label><input name="fullName" id="fullName" required maxlength="200">
+      <label for="position">Должность</label><input name="position" id="position" required maxlength="200">
+      <label for="contractor">Подрядчик</label><input name="contractor" id="contractor" required maxlength="200">
+      <div class="actions"><button type="submit">Сохранить</button><button type="button" id="block" hidden>Заблокировать</button></div>
+      <p id="worker-result" role="status" aria-live="polite">Карточка ещё не создана.</p>
+    </form>
+    <form id="permit" novalidate>
+      <h2>Допуск к площадке</h2>
+      <p id="permit-hint">Сначала сохраните карточку рабочего.</p>
+      <fieldset disabled aria-describedby="permit-hint">
+        <label for="site">Площадка</label><input name="site" id="site" required>
+        <label for="starts">Начало</label><input type="datetime-local" name="starts" id="starts" required>
+        <label for="ends">Окончание</label><input type="datetime-local" name="ends" id="ends" required>
+        <div class="actions"><button type="submit">Сохранить допуск</button><button type="button" id="revoke" hidden>Отозвать</button></div>
+      </fieldset>
+      <p id="permit-result" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</main>
+<script type="module" src="screen.mjs"></script>
+</html>
