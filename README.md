@@ -20,7 +20,7 @@
 
 Для первого просмотра проекта достаточно устава, календаря и сценария защиты. Для командной работы откройте соответствующий пакет ИСР и связанное требование.
 
-[Интерактивный план по операциям](https://proxodnaya-gantt.comfytamarind2.chatgpt.site/) · [Доска команды](https://github.com/orgs/druni-bratani/projects/1/views/7) · [Техническая декомпозиция](docs/wbs.md)
+[Интерактивный план по операциям](https://gant.bratancorp.online/) · [Доска команды](https://github.com/orgs/druni-bratani/projects/1/views/7) · [Техническая декомпозиция](docs/wbs.md)
 
 ## Локальная проверка
 
