@@ -65,7 +65,7 @@ def messi() -> Image:
     return result
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture
 def database() -> Iterator[str]:
     """Создаёт пустую БД под тесты через админа PostgreSQL (DB_HOST, DB_ADMIN_USER/PASSWORD)."""
     host = os.environ.get("DB_HOST")
