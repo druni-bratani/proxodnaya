@@ -21,9 +21,3 @@
 Для первого просмотра проекта достаточно устава, календаря и сценария защиты. Для командной работы откройте соответствующий пакет ИСР и связанное требование.
 
 [Интерактивный план по операциям](https://proxodnaya-gantt.comfytamarind2.chatgpt.site/) · [Доска команды](https://github.com/orgs/druni-bratani/projects/1/views/7) · [Техническая декомпозиция](docs/wbs.md)
-
-## Локальная проверка
-
-Из корня репозитория запустите `pwsh -NoProfile -File scripts/check-local.ps1`. Нужны PowerShell 7, Java 21, Docker, uv и Node.js. Команда запускает проверки Java, CV и тестовой формы.
-
-Результаты серверных проверок и оставшиеся сценарии описаны в [протоколе приёмки](docs/worker-access-acceptance.md).
