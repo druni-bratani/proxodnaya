@@ -58,3 +58,7 @@ management:
 springdoc:
   api-docs:
     path: /v3/api-docs
+
+passes:
+  secret: ${PASS_SIGNING_SECRET:local-dev-secret-change-me}
+  ttl: ${PASS_TTL:PT12H}
