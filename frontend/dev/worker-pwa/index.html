@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <title>Пропуск — Проходная</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0d1117; color: #e6edf3; margin: 0; display: grid; place-items: center; min-height: 100vh; }
+    main { text-align: center; padding: 24px; }
+    #qr { width: 240px; height: 240px; background: #fff; border-radius: 16px; margin: 16px auto; display: grid; place-items: center; color: #57606a; font-size: 14px; }
+    #state { font-size: 14px; opacity: .8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Пропуск</h1>
+    <div id="qr">QR</div>
+    <p id="state"></p>
+  </main>
+  <script type="module">
+    import { loadPass, offlineState } from "./pass-cache.mjs";
+    const record = loadPass(localStorage);
+    const state = offlineState(record);
+    document.getElementById("state").textContent = state.available
+      ? `${record.workerName} · обновлено ${state.ageText}` : state.reason;
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  </script>
+</body>
+</html>
