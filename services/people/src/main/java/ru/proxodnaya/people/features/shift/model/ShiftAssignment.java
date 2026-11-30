@@ -11,7 +11,7 @@ import java.time.Instant;
  * @param startsAt начало
  * @param endsAt окончание
  */
-public record ShiftAssignment(UUID shiftId, Instant startsAt, Instant endsAt) {
+public record ShiftAssignment(ShiftId shiftId, Instant startsAt, Instant endsAt) {
 
     /**
      * Проверяет, что окончание позже начала.
@@ -34,7 +34,9 @@ public record ShiftAssignment(UUID shiftId, Instant startsAt, Instant endsAt) {
 
     /**
      * Тип идентификатора смены.
+     *
+     * @param value значение идентификатора
      */
-    public record UUID(java.util.UUID value) {
+    public record ShiftId(java.util.UUID value) {
     }
 }

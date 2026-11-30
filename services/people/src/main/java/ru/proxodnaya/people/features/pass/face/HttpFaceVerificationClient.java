@@ -25,7 +25,7 @@ public class HttpFaceVerificationClient implements FaceVerificationClient {
     public FaceAnswer verify(UUID workerId, String frame, String challenge) {
         return http.post()
                 .uri("/internal/face/verify")
-                .body(new FaceVerifyRq(workerId, new String[] { frame }, challenge))
+                .body(new FaceVerifyRq(workerId, new String[] {frame}, challenge))
                 .retrieve()
                 .body(FaceAnswer.class);
     }

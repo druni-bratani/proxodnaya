@@ -15,24 +15,6 @@ public final class WorkedTime {
     }
 
     /**
-     * Пара «вход–выход» из журнала. Выход может отсутствовать — запись неполная.
-     *
-     * @param entry вход
-     * @param exit выход или null
-     */
-    public record Interval(Instant entry, Instant exit) {
-
-        /**
-         * Проверяет полноту пары.
-         *
-         * @return true, если выход зафиксирован
-         */
-        public boolean complete() {
-            return exit != null;
-        }
-    }
-
-    /**
      * Считает отработанное время внутри смены.
      *
      * @param shift назначенная смена
@@ -54,6 +36,24 @@ public final class WorkedTime {
             }
         }
         return new Result(total, incomplete);
+    }
+
+    /**
+     * Пара «вход–выход» из журнала. Выход может отсутствовать — запись неполная.
+     *
+     * @param entry вход
+     * @param exit выход или null
+     */
+    public record Interval(Instant entry, Instant exit) {
+
+        /**
+         * Проверяет полноту пары.
+         *
+         * @return true, если выход зафиксирован
+         */
+        public boolean complete() {
+            return exit != null;
+        }
     }
 
     /**

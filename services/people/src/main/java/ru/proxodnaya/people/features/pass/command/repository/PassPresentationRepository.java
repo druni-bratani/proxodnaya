@@ -16,6 +16,13 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class PassPresentationRepository {
 
+    private static final org.jooq.Table<?> PASS_PRESENTATIONS = DSL.table(DSL.name("pass_presentations"));
+    private static final org.jooq.Field<UUID> NONCE = DSL.field(DSL.name("nonce"), UUID.class);
+    private static final org.jooq.Field<UUID> WORKER_ID = DSL.field(DSL.name("worker_id"), UUID.class);
+    private static final org.jooq.Field<UUID> SITE_ID = DSL.field(DSL.name("site_id"), UUID.class);
+    private static final org.jooq.Field<java.time.OffsetDateTime> PRESENTED_AT =
+            DSL.field(DSL.name("presented_at"), java.time.OffsetDateTime.class);
+
     private final DSLContext dsl;
 
     public PassPresentationRepository(DSLContext dsl) {
@@ -29,9 +36,7 @@ public class PassPresentationRepository {
      * @return true, если пропуск уже принимался
      */
     public boolean presented(UUID nonce) {
-        var table = DSL.table(DSL.name("pass_presentations"));
-        var nonceField = DSL.field(DSL.name("nonce"), UUID.class);
-        return dsl.fetchExists(dsl.selectFrom(table).where(nonceField.eq(nonce)));
+        return dsl.fetchExists(dsl.selectFrom(PASS_PRESENTATIONS).where(NONCE.eq(nonce)));
     }
 
     /**
@@ -43,11 +48,11 @@ public class PassPresentationRepository {
      * @param now серверное время
      */
     public void record(UUID nonce, UUID workerId, UUID siteId, Instant now) {
-        dsl.insertInto(DSL.table(DSL.name("pass_presentations")))
-                .set(DSL.field(DSL.name("nonce"), UUID.class), nonce)
-                .set(DSL.field(DSL.name("worker_id"), UUID.class), workerId)
-                .set(DSL.field(DSL.name("site_id"), UUID.class), siteId)
-                .set(DSL.field(DSL.name("presented_at"), java.time.OffsetDateTime.class), now.atOffset(ZoneOffset.UTC))
+        dsl.insertInto(PASS_PRESENTATIONS)
+                .set(NONCE, nonce)
+                .set(WORKER_ID, workerId)
+                .set(SITE_ID, siteId)
+                .set(PRESENTED_AT, now.atOffset(ZoneOffset.UTC))
                 .execute();
     }
 }
