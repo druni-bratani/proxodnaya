@@ -37,8 +37,8 @@ class PassageDecisionTest {
     @Test
     void wrongSiteRejected() {
         UUID site = UUID.randomUUID();
-        String qr = passes.issue(UUID.randomUUID(), site).qr();
-        PassageDecisionService.PassageResult result = decisions.decide(qr, "frame", UUID.randomUUID());
+        String qrText = passes.issue(UUID.randomUUID(), site).qr();
+        PassageDecisionService.PassageResult result = decisions.decide(qrText, "frame", UUID.randomUUID());
         assertFalse(result.allowed());
         assertEquals("WRONG_SITE", result.reason());
     }
@@ -48,8 +48,8 @@ class PassageDecisionTest {
         UUID site = UUID.randomUUID();
         UUID worker = UUID.randomUUID();
         when(permits.decide(any(), any())).thenReturn(ru.proxodnaya.people.features.worker.model.SitePermit.Decision.ALLOWED);
-        String qr = passes.issue(worker, site).qr();
-        PassageDecisionService.PassageResult result = decisions.decide(qr, "frame", site);
+        String qrText = passes.issue(worker, site).qr();
+        PassageDecisionService.PassageResult result = decisions.decide(qrText, "frame", site);
         assertEquals("ALLOWED", result.reason());
         assertEquals(worker, result.workerId());
     }
@@ -58,8 +58,8 @@ class PassageDecisionTest {
     void faceMismatchRejected() {
         UUID site = UUID.randomUUID();
         when(permits.decide(any(), any())).thenReturn(ru.proxodnaya.people.features.worker.model.SitePermit.Decision.ALLOWED);
-        String qr = passes.issue(UUID.randomUUID(), site).qr();
-        PassageDecisionService.PassageResult result = decisions.decide(qr, "reject:spoof", site);
+        String qrText = passes.issue(UUID.randomUUID(), site).qr();
+        PassageDecisionService.PassageResult result = decisions.decide(qrText, "reject:spoof", site);
         assertFalse(result.allowed());
         assertEquals("FACE_MISMATCH", result.reason());
     }

@@ -3,7 +3,6 @@ package ru.proxodnaya.people.features.pass.model;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.Instant;
-import java.util.Base64;
 import java.util.UUID;
 
 import javax.crypto.Mac;
@@ -12,7 +11,7 @@ import javax.crypto.spec.SecretKeySpec;
 /**
  * Подписанное содержимое QR-пропуска.
  *
- * Формат строки: {@code v1.<worker>.<site>.<issued>.<expires>.<nonce>.<signature>},
+ * <p>Формат строки: {@code v1.<worker>.<site>.<issued>.<expires>.<nonce>.<signature>},
  * подпись — HMAC-SHA256 в hex от первых пяти полей. Подпись не даёт рабочему
  * продлить срок или подменить владельца пропуска.
  *
@@ -24,7 +23,20 @@ import javax.crypto.spec.SecretKeySpec;
  */
 public record PassPayload(UUID workerId, UUID siteId, Instant issuedAt, Instant expiresAt, UUID nonce) {
 
-    private static final Base64.Encoder URL_ENCODER = Base64.getUrlEncoder().withoutPadding();
+    private static final String VERSION = "v1";
+    private static final String SEPARATOR = ".";
+    private static final String HMAC_ALGORITHM = "HmacSHA256";
+    private static final int FIELD_COUNT = 7;
+    private static final int VERSION_FIELD = 0;
+    private static final int WORKER_FIELD = 1;
+    private static final int SITE_FIELD = 2;
+    private static final int ISSUED_FIELD = 3;
+    private static final int EXPIRES_FIELD = 4;
+    private static final int NONCE_FIELD = 5;
+    private static final int SIGNATURE_FIELD = 6;
+    private static final int HEX_BASE = 16;
+    private static final int HIGH_NIBBLE_SHIFT = 4;
+    private static final int NIBBLE_MASK = 0xF;
 
     /**
      * Сериализует пропуск и подписывает ключом выдачи.
@@ -33,9 +45,9 @@ public record PassPayload(UUID workerId, UUID siteId, Instant issuedAt, Instant 
      * @return строка для QR
      */
     public String encode(byte[] secret) {
-        String body = String.join(".", "v1", workerId.toString(), siteId.toString(),
+        String body = String.join(SEPARATOR, VERSION, workerId.toString(), siteId.toString(),
                 Long.toString(issuedAt.getEpochSecond()), Long.toString(expiresAt.getEpochSecond()), nonce.toString());
-        return body + "." + sign(body, secret);
+        return body + SEPARATOR + sign(body, secret);
     }
 
     /**
@@ -47,18 +59,26 @@ public record PassPayload(UUID workerId, UUID siteId, Instant issuedAt, Instant 
      */
     public static PassPayload decode(String encoded, byte[] secret) {
         String[] parts = encoded.split("\\.");
-        if (parts.length != 7 || !"v1".equals(parts[0])) {
+        if (parts.length != FIELD_COUNT || !VERSION.equals(parts[VERSION_FIELD]) || !signatureValid(parts, secret)) {
             return null;
         }
-        String body = String.join(".", parts[0], parts[1], parts[2], parts[3], parts[4], parts[5]);
+        return parse(parts);
+    }
+
+    private static boolean signatureValid(String[] parts, byte[] secret) {
+        String body = String.join(SEPARATOR, parts[VERSION_FIELD], parts[WORKER_FIELD], parts[SITE_FIELD],
+                parts[ISSUED_FIELD], parts[EXPIRES_FIELD], parts[NONCE_FIELD]);
         String expected = sign(body, secret);
-        if (!MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8), parts[6].getBytes(StandardCharsets.UTF_8))) {
-            return null;
-        }
+        return MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8),
+                parts[SIGNATURE_FIELD].getBytes(StandardCharsets.UTF_8));
+    }
+
+    private static PassPayload parse(String[] parts) {
         try {
-            return new PassPayload(UUID.fromString(parts[1]), UUID.fromString(parts[2]),
-                    Instant.ofEpochSecond(Long.parseLong(parts[3])), Instant.ofEpochSecond(Long.parseLong(parts[4])),
-                    UUID.fromString(parts[5]));
+            return new PassPayload(UUID.fromString(parts[WORKER_FIELD]), UUID.fromString(parts[SITE_FIELD]),
+                    Instant.ofEpochSecond(Long.parseLong(parts[ISSUED_FIELD])),
+                    Instant.ofEpochSecond(Long.parseLong(parts[EXPIRES_FIELD])),
+                    UUID.fromString(parts[NONCE_FIELD]));
         } catch (IllegalArgumentException bad) {
             return null;
         }
@@ -66,12 +86,13 @@ public record PassPayload(UUID workerId, UUID siteId, Instant issuedAt, Instant 
 
     private static String sign(String body, byte[] secret) {
         try {
-            Mac mac = Mac.getInstance("HmacSHA256");
-            mac.init(new SecretKeySpec(secret, "HmacSHA256"));
+            Mac mac = Mac.getInstance(HMAC_ALGORITHM);
+            mac.init(new SecretKeySpec(secret, HMAC_ALGORITHM));
             byte[] raw = mac.doFinal(body.getBytes(StandardCharsets.UTF_8));
             StringBuilder hex = new StringBuilder(raw.length * 2);
-            for (byte b : raw) {
-                hex.append(Character.forDigit((b >> 4) & 0xF, 16)).append(Character.forDigit(b & 0xF, 16));
+            for (byte digit : raw) {
+                hex.append(Character.forDigit((digit >> HIGH_NIBBLE_SHIFT) & NIBBLE_MASK, HEX_BASE))
+                        .append(Character.forDigit(digit & NIBBLE_MASK, HEX_BASE));
             }
             return hex.toString();
         } catch (Exception broken) {

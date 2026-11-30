@@ -1,6 +1,5 @@
 package ru.proxodnaya.people.features.pass.command.service;
 
-import java.time.Clock;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -33,18 +32,22 @@ public class PassageDecisionService {
     /**
      * Принимает решение по предъявленному пропуску и кадру с камеры.
      *
-     * @param qr содержимое QR
+     * @param qrText содержимое QR
      * @param frame кадр в base64
      * @param siteId площадка киоска
      * @return итоговое решение и причина отказа
      */
     @Transactional
-    public PassageResult decide(String qr, String frame, UUID siteId) {
-        PassService.Verification verification = passes.verify(qr);
+    public PassageResult decide(String qrText, String frame, UUID siteId) {
+        PassService.Verification verification = passes.verify(qrText);
         if (verification.decision() != PassDecision.VALID) {
             return new PassageResult(false, "PASS_" + verification.decision().name(), null);
         }
         PassPayload payload = verification.payload();
+        return decideVerified(payload, frame, siteId);
+    }
+
+    private PassageResult decideVerified(PassPayload payload, String frame, UUID siteId) {
         if (!payload.siteId().equals(siteId)) {
             return new PassageResult(false, "WRONG_SITE", payload.workerId());
         }
@@ -52,6 +55,10 @@ public class PassageDecisionService {
         if (access != Decision.ALLOWED) {
             return new PassageResult(false, access.name(), payload.workerId());
         }
+        return decideFace(payload, frame);
+    }
+
+    private PassageResult decideFace(PassPayload payload, String frame) {
         FaceVerificationClient.FaceAnswer answer = face.verify(payload.workerId(), frame, "NOD");
         if (!answer.match() || !answer.liveness()) {
             return new PassageResult(false, answer.reason() == null ? "FACE_MISMATCH" : answer.reason(), payload.workerId());

@@ -1,5 +1,6 @@
 package ru.proxodnaya.people.features.journal.query;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -39,7 +40,8 @@ public class PresenceQuery {
                 .from(events)
                 .where(site.eq(siteId).and(happened.ge(since.atOffset(ZoneOffset.UTC))).and(worker.isNotNull()))
                 .groupBy(worker)
-                .having(DSL.sum(DSL.when(kind.eq("ENTRY"), 1).plus(DSL.when(kind.eq("EXIT"), -1)).coerce(Integer.class)).gt(0))
+                .having(DSL.sum(DSL.when(kind.eq("ENTRY"), 1).plus(DSL.when(kind.eq("EXIT"), -1))
+                        .coerce(Integer.class)).gt(BigDecimal.ZERO))
                 .fetch(worker);
     }
 }
