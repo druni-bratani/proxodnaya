@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Киоск — Проходная</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0d1117; color: #e6edf3; display: grid; place-items: center; min-height: 100vh; }
+    main { text-align: center; }
+    video { width: 420px; max-width: 90vw; border-radius: 16px; background: #000; }
+    #log { min-height: 1.5em; opacity: .8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Приложите пропуск к камере</h1>
+    <video id="cam" autoplay playsinline muted></video>
+    <p id="log"></p>
+  </main>
+  <script type="module">
+    import { pickCamera, scanLoop } from "./scan.mjs";
+    const log = (t) => (document.getElementById("log").textContent = t);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+      document.getElementById("cam").srcObject = stream;
+      scanLoop(document.getElementById("cam"), async (qr) => {
+        log("Пропуск считан, проверяем…");
+        const res = await fetch("/internal/passes/verify", {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ qr }),
+        }).then((r) => r.json()).catch(() => null);
+        log(res?.valid ? "Проход разрешён" : "В проходе отказано");
+        setTimeout(() => location.reload(), 2500);
+      });
+    } catch {
+      log("Камера недоступна — проверьте разрешения браузера");
+    }
+  </script>
+</body>
+</html>
