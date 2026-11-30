@@ -57,20 +57,25 @@ public class PassService {
     public Verification verify(String encoded) {
         PassPayload payload = PassPayload.decode(encoded, secret);
         if (payload == null) {
-            return new Verification(encoded.chars().anyMatch(ch -> ch == '.') ? PassDecision.BAD_SIGNATURE : PassDecision.MALFORMED, null);
+            boolean shaped = encoded.chars().anyMatch(symbol -> symbol == '.');
+            return new Verification(shaped ? PassDecision.BAD_SIGNATURE : PassDecision.MALFORMED, null);
         }
+        PassDecision decision = stateOf(payload);
+        if (decision == PassDecision.VALID) {
+            presentations.record(payload.nonce(), payload.workerId(), payload.siteId(), clock.instant());
+        }
+        return new Verification(decision, payload);
+    }
+
+    private PassDecision stateOf(PassPayload payload) {
         Instant now = clock.instant();
         if (now.isBefore(payload.issuedAt())) {
-            return new Verification(PassDecision.NOT_STARTED, payload);
+            return PassDecision.NOT_STARTED;
         }
         if (!now.isBefore(payload.expiresAt())) {
-            return new Verification(PassDecision.EXPIRED, payload);
+            return PassDecision.EXPIRED;
         }
-        if (presentations.presented(payload.nonce())) {
-            return new Verification(PassDecision.REPLAYED, payload);
-        }
-        presentations.record(payload.nonce(), payload.workerId(), payload.siteId(), now);
-        return new Verification(PassDecision.VALID, payload);
+        return presentations.presented(payload.nonce()) ? PassDecision.REPLAYED : PassDecision.VALID;
     }
 
     /**

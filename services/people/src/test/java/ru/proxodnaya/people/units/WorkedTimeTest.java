@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class WorkedTimeTest {
 
-    private final ShiftAssignment day = new ShiftAssignment(new ShiftAssignment.UUID(UUID.randomUUID()),
+    private final ShiftAssignment day = new ShiftAssignment(new ShiftAssignment.ShiftId(UUID.randomUUID()),
             Instant.parse("2026-12-01T08:00:00Z"), Instant.parse("2026-12-01T20:00:00Z"));
 
     @Test
@@ -29,7 +29,7 @@ class WorkedTimeTest {
 
     @Test
     void nightShiftAcrossMidnight() {
-        ShiftAssignment night = new ShiftAssignment(new ShiftAssignment.UUID(UUID.randomUUID()),
+        ShiftAssignment night = new ShiftAssignment(new ShiftAssignment.ShiftId(UUID.randomUUID()),
                 Instant.parse("2026-12-01T20:00:00Z"), Instant.parse("2026-12-02T08:00:00Z"));
         var result = WorkedTime.within(night, List.of(
                 new WorkedTime.Interval(Instant.parse("2026-12-01T20:05:00Z"), Instant.parse("2026-12-02T07:30:00Z"))));
