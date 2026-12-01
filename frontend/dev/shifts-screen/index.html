@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Смены — Проходная</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0d1117; color: #e6edf3; padding: 24px; }
+    h1 { font-size: 20px; }
+    .shift { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #21262d; }
+    .total { margin-top: 20px; font-size: 18px; }
+    .warn { color: #d29922; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Мои смены</h1>
+  <div id="list"></div>
+  <p class="total" id="total"></p>
+  <p class="warn" id="warn"></p>
+  <script type="module">
+    import { shiftLabel, weekSummary, formatDuration } from "./shifts.mjs";
+    // демо-данные стенда; продуктивный экран читает /api/v1/workers/me/shifts
+    const shifts = [
+      { starts: "2026-12-01T08:00:00", ends: "2026-12-01T20:00:00", minutes: 720 },
+      { starts: "2026-12-02T20:00:00", ends: "2026-12-03T08:00:00", minutes: 685 },
+    ];
+    document.getElementById("list").innerHTML = shifts
+      .map((s) => `<div class="shift"><span>${shiftLabel(s)}</span><span>${formatDuration(s.minutes)}</span></div>`).join("");
+    const summary = weekSummary(shifts.map((s) => ({ minutes: s.minutes, incomplete: false })));
+    document.getElementById("total").textContent = `Итого за период: ${summary.totalText}`;
+  </script>
+</body>
+</html>
