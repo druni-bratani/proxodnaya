@@ -58,8 +58,14 @@ public class PassageDecisionService {
         return decideFace(payload, frame);
     }
 
+    private String challenge() {
+        String[] scenarios = {"NOD", "BLINK", "TURN_LEFT", "TURN_RIGHT"};
+        int pick = (int) (System.nanoTime() % scenarios.length);
+        return scenarios[Math.abs(pick)];
+    }
+
     private PassageResult decideFace(PassPayload payload, String frame) {
-        FaceVerificationClient.FaceAnswer answer = face.verify(payload.workerId(), frame, "NOD");
+        FaceVerificationClient.FaceAnswer answer = face.verify(payload.workerId(), frame, challenge());
         if (!answer.match() || !answer.liveness()) {
             return new PassageResult(false, answer.reason() == null ? "FACE_MISMATCH" : answer.reason(), payload.workerId());
         }
