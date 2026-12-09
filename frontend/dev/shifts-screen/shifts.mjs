@@ -1,3 +1,10 @@
+// Пометка ночной смены: конец позже начала по времени суток либо в другие сутки (BUG-03).
+export function isOvernight(shift) {
+  const starts = new Date(shift.starts);
+  const ends = new Date(shift.ends);
+  return ends < starts || ends.getDate() !== starts.getDate() || ends.getHours() < starts.getHours();
+}
+
 // Экран смен и рабочего времени (операция 4.5.4).
 // Список назначенных смен и итог отработанного времени за период.
 
@@ -10,8 +17,7 @@ export function formatDuration(minutes) {
 
 export function shiftLabel(shift) {
   const fmt = (iso) => new Date(iso).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
-  const overnight = new Date(shift.ends) < new Date(shift.starts) || new Date(shift.ends).getDate() !== new Date(shift.starts).getDate();
-  return `${fmt(shift.starts)}–${fmt(shift.ends)}${overnight ? " (ночная)" : ""}`;
+  return `${fmt(shift.starts)}–${fmt(shift.ends)}${isOvernight(shift) ? " (ночная)" : ""}`;
 }
 
 export function weekSummary(days) {
