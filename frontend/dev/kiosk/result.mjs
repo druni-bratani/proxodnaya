@@ -26,6 +26,12 @@ export function resultView({ allowed, reason, workerName }) {
   return { tone: "deny", title: "Проход закрыт", detail: text };
 }
 
-export function holdMs({ allowed }) {
-  return allowed ? 2500 : 4000;
+export function holdMs({ allowed }, consecutiveDenials = 0) {
+  if (allowed) {
+    return 2500;
+  }
+  // Серия отказов подряд: экран сбрасывается быстрее, чтобы следующий
+  // человек не заставал чужой отказ (BUG-04). Минимум — полторы секунды.
+  const base = 4000 - consecutiveDenials * 1000;
+  return Math.max(1500, base);
 }

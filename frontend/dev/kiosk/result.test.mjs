@@ -28,3 +28,11 @@ test("все серверные причины имеют текст", () => {
 test("отказ держится дольше разрешения", () => {
   assert.ok(holdMs({ allowed: false }) > holdMs({ allowed: true }));
 });
+
+test("серия отказов сокращает удержание экрана до полутора секунд", async () => {
+  const { holdMs } = await import("./result.mjs");
+  assert.equal(holdMs({ allowed: false }, 0), 4000);
+  assert.equal(holdMs({ allowed: false }, 2), 2000);
+  assert.equal(holdMs({ allowed: false }, 5), 1500);
+  assert.equal(holdMs({ allowed: true }, 5), 2500);
+});
