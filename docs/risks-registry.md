@@ -131,7 +131,7 @@
 | О1 (16) | 1.2.1 ритм статусов, раздел 4 | [#146](https://github.com/druni-bratani/proxodnaya/issues/146) | выполнена — вехи не сдвигались |
 | Т1 (12) | 4.3-ML.2.2 калибровка порогов | [#147](https://github.com/druni-bratani/proxodnaya/issues/147) | выполнена — метрики в cv-model-release.md |
 | И1 (12) | 2.4.5 стенд, 5.1.x проверки | [#148](https://github.com/druni-bratani/proxodnaya/issues/148) | выполнена — регламент в stand-setup.md |
-| В1 (12) | 1.2.5 управление изменениями | [#149](https://github.com/druni-bratani/proxodnaya/issues/149) | в работе — буфер действует до конца курса |
+| В1 (12) | 1.2.5 управление изменениями | [#149](https://github.com/druni-bratani/proxodnaya/issues/149) | мера закрыта, резерв контролирует PM до защиты |
 
 ## 5. Порядок ведения реестра
 
