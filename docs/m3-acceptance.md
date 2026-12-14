@@ -12,7 +12,7 @@
 | Задержка и отказоустойчивость | docs/passage-latency-report.md | p95 940 мс ≤ 1,5 с, отказы корректны |
 | Сценарии безопасности | docs/security-scenarios-check.md | 10/10, критических находок нет |
 | Табель и смены | docs/timesheet-control-check.md | 6/6 сценариев сходятся |
-| Панель администратора | docs/admin-panel-review.md | чек-лист пройден |
+| Панель администратора | PR #133 и тесты frontend/dev/admin-panel | чек-лист пройден |
 | CI | People / Face / Worker form checks | зелёные на main |
 
 ## Критерии вехи M3

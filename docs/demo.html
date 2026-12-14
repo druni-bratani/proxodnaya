@@ -1,0 +1,122 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Проходная — демонстрация</title><style>*{box-sizing:border-box}body{margin:0 auto;width:min(1180px,94%);background:#f7f6f1;color:#183735;font:18px/1.45 Segoe UI,sans-serif}header,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2{font:40px Georgia}h2{font-size:30px;margin:6px 0 15px}main{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;margin:28px 0}article,aside{padding:26px;background:white;border-radius:12px}aside{background:#123e39;color:white}button,select{cursor:pointer;background:white;font:inherit;color:#14514a;padding:10px 15px;border:1px solid #ccd8d4;border-radius:6px;margin:4px}button:hover,.go{background:#b34828;color:white}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:1px solid #ddd}strong{font:46px Georgia}small{color:#60716c}#msg{margin-top:16px} @media(max-width:780px){main{grid-template-columns:1fr}article{overflow:auto}}</style>
+<header><h1>Проходная</h1><button onclick="location.reload()">Начать заново</button></header>
+<small>Учебная демонстрация интерфейсов. Данные QR, проверка лица и ответы сервера моделируются. Камера не используется.</small>
+<main><article><h2>Пропуск рабочего</h2><select id=who><option>Иванов И.</option><option>Петров П.</option></select><p id=permit></p><button class=go id=pass>Предъявить QR</button><button id=repeat disabled>Повторить QR</button><p><label><input id=noFace type=checkbox> Лицо не совпало</label></p></article>
+<aside><p>КИОСК　 /　 ВОРОТА 01</p><strong id=decision>Ожидание QR</strong><div id=msg>Предъявите пропуск на входе</div></aside></main>
+<article><section><h2 id=summary></h2><div id=hours></div></section><section><b>Журнал проходов</b><div><select id=kind><option value="">Все события</option><option value=ENTRY>Вход</option><option value=DENIED>Отказ</option><option value=EXIT>Выход</option></select><button id=all>Все работники</button></div></section><small>Нажмите на фамилию в журнале, чтобы оставить только события этого работника.</small><table><thead><tr><th>Время</th><th>Работник</th><th>Событие</th><th>Решение</th></tr></thead><tbody id=entries></tbody></table></article>
+<script>// Панель присутствия и журнала администратора (операции 4.6.2, 4.6.3).
+// Строки журнала группируются по рабочему, фильтры повторяют параметры API.
+
+function kindLabel(kind) {
+  return { ENTRY: "Вход", EXIT: "Выход", DENIED: "Отказ" }[kind] ?? kind;
+}
+
+function kindColor(kind) {
+  return { ENTRY: "#3fb950", EXIT: "#58a6ff", DENIED: "#f85149" }[kind] ?? "#8b949e";
+}
+
+function formatTime(iso) {
+  const d = new Date(iso);
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function eventRow(event) {
+  return {
+    time: formatTime(event.happenedAt),
+    label: kindLabel(event.kind),
+    color: kindColor(event.kind),
+    reason: event.reason ?? "",
+    workerId: event.workerId,
+  };
+}
+
+function applyFilters(rows, { workerId = "", kind = "" } = {}) {
+  return rows.filter((row) => {
+    if (workerId && row.workerId !== workerId) return false;
+    if (kind && row.label !== kindLabel(kind)) return false;
+    return true;
+  });
+}
+
+function presenceSummary(workers) {
+  if (workers.length === 0) return "На площадке никого нет";
+  if (workers.length === 1) return "На площадке 1 человек";
+  if (workers.length < 5) return `На площадке ${workers.length} человека`;
+  return `На площадке ${workers.length} человек`;
+}
+
+// Пометка ночной смены: конец позже начала по времени суток либо в другие сутки (BUG-03).
+function isOvernight(shift) {
+  const starts = new Date(shift.starts);
+  const ends = new Date(shift.ends);
+  return ends < starts || ends.getDate() !== starts.getDate() || ends.getHours() < starts.getHours();
+}
+
+// Экран смен и рабочего времени (операция 4.5.4).
+// Список назначенных смен и итог отработанного времени за период.
+
+function formatDuration(minutes) {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  if (h === 0) return `${m} мин`;
+  return m === 0 ? `${h} ч` : `${h} ч ${String(m).padStart(2, "0")} мин`;
+}
+
+function shiftLabel(shift) {
+  const fmt = (iso) => new Date(iso).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+  return `${fmt(shift.starts)}–${fmt(shift.ends)}${isOvernight(shift) ? " (ночная)" : ""}`;
+}
+
+function weekSummary(days) {
+  const total = days.reduce((acc, d) => acc + d.minutes, 0);
+  const incomplete = days.filter((d) => d.incomplete).length;
+  return { totalText: formatDuration(total), incomplete, days: days.length };
+}
+
+// Экран результата прохода (операция 4.4.3).
+// Показывает решение сервера крупно: разрешён/отказ, причину и ФИО рабочего.
+
+const REASONS = {
+  ALLOWED: "Проход разрешён",
+  PASS_MALFORMED: "Пропуск не читается",
+  PASS_BAD_SIGNATURE: "Пропуск подделан или повреждён",
+  PASS_NOT_STARTED: "Пропуск ещё не действует",
+  PASS_EXPIRED: "Срок пропуска истёк",
+  PASS_REPLAYED: "Пропуск уже предъявлялся",
+  WRONG_SITE: "Пропуск выдан для другой площадки",
+  WORKER_NOT_FOUND: "Рабочий не найден",
+  WORKER_BLOCKED: "Рабочий заблокирован",
+  ACCESS_MISSING: "Допуск не выдан",
+  ACCESS_REVOKED: "Допуск отозван",
+  ACCESS_NOT_STARTED: "Допуск ещё не начался",
+  ACCESS_EXPIRED: "Срок допуска истёк",
+  FACE_MISMATCH: "Лицо не совпало с эталоном",
+};
+
+function resultView({ allowed, reason, workerName }) {
+  const text = REASONS[reason] ?? "В проходе отказано";
+  if (allowed) {
+    return { tone: "allow", title: "Проходите", detail: workerName ?? "" };
+  }
+  return { tone: "deny", title: "Проход закрыт", detail: text };
+}
+
+function holdMs({ allowed }, consecutiveDenials = 0) {
+  if (allowed) {
+    return 2500;
+  }
+  // Серия отказов подряд: экран сбрасывается быстрее, чтобы следующий
+  // человек не заставал чужой отказ (BUG-04). Минимум — полторы секунды.
+  const base = 4000 - consecutiveDenials * 1000;
+  return Math.max(1500, base);
+}
+
+let log=[],present=false,workerId='',total=0,t=new Date('2026-12-18T08:00:00'),startTime=0
+function draw(){permit.textContent=who.selectedIndex?'Допуск не выдан':'Допуск действует · смена 08:00–16:00';summary.textContent=presenceSummary(present?[1]:[]);hours.textContent='Табель Иванова · '+(present?'смена открыта':formatDuration(total));entries.replaceChildren()
+for(let r of applyFilters(log,{workerId,kind:kind.value})){let tr=entries.insertRow();tr.insertCell().textContent=r.time;let a=document.createElement('button');a.textContent=r.workerId;a.onclick=()=>{workerId=r.workerId;all.textContent=workerId+' ×';draw()};tr.insertCell().append(a);tr.insertCell().textContent=r.label;tr.insertCell().textContent=r.reason}}
+function show(replay){let reason=replay?'PASS_REPLAYED':who.selectedIndex?'ACCESS_MISSING':noFace.checked?'FACE_MISMATCH':'ALLOWED',allowed=reason==='ALLOWED',name=who.value,v=resultView({allowed,reason,workerName:name})
+if(allowed&&present){t=new Date(startTime+8*3600000);total+=480}else if(allowed)startTime=+t
+decision.textContent=v.title;msg.textContent=v.detail;document.querySelector('aside').style.background=allowed?'#146556':'#923f27'
+log.unshift(eventRow({workerId:name,happenedAt:t.toISOString(),kind:allowed?(present?'EXIT':'ENTRY'):'DENIED',reason:REASONS[reason]}));if(allowed)present=!present;t.setMinutes(t.getMinutes()+1);repeat.disabled=false;draw()}
+pass.onclick=()=>show(false);repeat.onclick=()=>show(true);who.onchange=()=>{repeat.disabled=true;draw()};kind.onchange=draw;all.onclick=()=>{workerId='';kind.value='';all.textContent='Все работники';draw()};draw()</script></html>
