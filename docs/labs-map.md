@@ -1,20 +1,19 @@
-# Карта лабораторных работ — где что лежит
+# Портфолио проекта «Проходная»
 
-Навигация для защиты: какая лабораторная → какие артефакты и документы к ней относятся.
+[Презентация](presentation.pdf) · [Интерактивный Гант](https://gant.bratancorp.online/) · [Канбан](https://gant.bratancorp.online/kanban.html) · [Показ интерфейсов](https://gant.bratancorp.online/demo.html)
 
-| ЛР | Тема | Артефакты в репозитории | Ключевые задачи/вехи |
+| ЛР | Материал | Исходники | Карточка |
 |---|---|---|---|
-| ЛР1–2 | Устав проекта, команда, границы MVP | `docs/charter.md`, `docs/team.md`, `docs/mvp-scope.md` | 1.1.x, веха «Инициация» |
-| ЛР3 | Иерархическая структура работ | `docs/wbs.md`, `docs/project-backlog.csv` | пакеты 1–5 ИСР |
-| ЛР4–5 | Оценка трудоёмкости PERT | `docs/pert-estimates.md` (таблица O/M/P и формула te), `docs/work-plan.csv` (колонки «План, ч», «Резерв») | операции плана |
-| ЛР6–7 | Календарное планирование, диаграмма Ганта | `docs/work-plan.csv` (даты, входы), онлайн-Гант [gant.bratancorp.online](https://gant.bratancorp.online) | вехи M1–M4 |
-| ЛР8 | Управление рисками | `docs/risks-registry.md` (RBS, матрица 5×5, план ТОП-5), `docs/cv-risks.md` | операции 5.3.x |
-| ЛР9 | Метод освоенного объёма (EVM) | **`docs/lr9-evm-report.md`** + `docs/lr9-evm.xlsx` — таблица всех пакетов ИСР, пошаговые расчёты SPI/CPI/EAC, управленческие действия | контрольная неделя 30.11–04.12 |
-| ЛР10–14 | Оперативное управление | **`docs/lr10-14-ops-report.md`** — единый отчёт: спринт и летучка (Бедоев), поток и CFD (Попов), качество и баги (Антоненко), коммуникации (Бедоев), статус-отчёт и Sprint Review (Квитко), ADR (Лавров), управление изменениями (Грановский) | баги #136–139, спринт 07–12.12 |
-| ЛР15–16 | Завершение проекта и защита портфолио | **`docs/lr15-16-final-report.md`** — персональная трассируемость и аудит рисков, Burndown/Velocity, приёмка по уставу, ретроспектива, Lessons Learned, акт закрытия; `docs/presentation.pdf` + `docs/presentation-speech.md` — презентация и доклад | финальный спринт 07–18.12, защита 19.12 |
+| 01–02 | [Устав и команда](reports/01.pdf) | [charter](charter.md), [team](team.md) | [#158](https://github.com/druni-bratani/proxodnaya/issues/158) |
+| 03 | [Структура работ](reports/02.pdf) | [wbs](wbs.md) | [#159](https://github.com/druni-bratani/proxodnaya/issues/159) |
+| 04–05 | [Оценка PERT](reports/03.pdf) | [pert-estimates](pert-estimates.md) | [#160](https://github.com/druni-bratani/proxodnaya/issues/160) |
+| 06–07 | [Календарный план](reports/04.pdf) | [schedule](schedule.md) | [#161](https://github.com/druni-bratani/proxodnaya/issues/161) |
+| 08 | [Реестр рисков](reports/05.pdf) | [risks-registry](risks-registry.md) | [#162](https://github.com/druni-bratani/proxodnaya/issues/162) |
+| 09 | [Освоенный объём](reports/06.pdf) | [lr9-evm-report](lr9-evm-report.md) | [#163](https://github.com/druni-bratani/proxodnaya/issues/163) |
+| 10–14 | [Оперативное управление](reports/07.pdf) | [lr10-14-ops-report](lr10-14-ops-report.md) | [#164](https://github.com/druni-bratani/proxodnaya/issues/164) |
+| 15–16 | [Итоговый отчёт](reports/08.pdf) | [lr15-16-final-report](lr15-16-final-report.md) | [#165](https://github.com/druni-bratani/proxodnaya/issues/165) |
+| Доклад | [Речь по слайдам](reports/09.pdf) | [presentation-speech](presentation-speech.md), [defense](defense.md) | [#165](https://github.com/druni-bratani/proxodnaya/issues/165) |
 
-## Подтверждающие документы разработки (протоколы проверок)
+[Базовый план](baseline.csv), [календарь с последней неделей встреч](work-plan.csv), [расчёт EVM](lr9-evm.xlsx), [история переходов](sprint-history.json), [представления GitHub](github-project.md), [протокол M3](m3-acceptance.md), [сценарий](demo-scenario.md).
 
-QR-пропуска (`qr-verification.md`), PWA (`pwa-mobile-check.md`), CV-интеграция (`cv-integration-check.md`, `cv-model-release.md`, `cv-quality-report.md`), киоск (`kiosk-e2e-check.md`), табель (`timesheet-control-check.md`, `shift-rules.md`), панель (`admin-panel-review.md`), сквозное тестирование (`integration-test-plan.md`, `integration-check-report.md`, `device-check-report.md`, `passage-latency-report.md`, `security-scenarios-check.md`), приёмка (`release-candidate-03.md`, `m3-acceptance.md`), стенд (`stand-setup.md`).
-
-Скриншоты интерфейсов: `docs/screenshots/` — пропуск рабочего, киоск, экран смен, панель, канбан-доска спринта, CFD, бэклог после CCB.
+Период спринта 07–18.12.2026. Состояние после последней выгрузки 14.12 отражено как целевой сценарий. Веха M4 по уставу до 20.12.
