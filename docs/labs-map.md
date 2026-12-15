@@ -1,5 +1,7 @@
 # Портфолио проекта «Проходная»
 
+[Матрица приёмки по 12 требованиям](acceptance-map.md) · [Канбан с вкладкой «Приёмка»](kanban.html) (скачайте HTML и откройте в браузере)
+
 [Презентация](presentation.pdf) · [Интерактивный Гант](https://gant.bratancorp.online/) · [Канбан](https://gant.bratancorp.online/kanban.html) · [Показ интерфейсов](https://gant.bratancorp.online/demo.html)
 
 | ЛР | Материал | Исходники | Карточка |

@@ -6,7 +6,7 @@
 
 [Портфолио ЛР1–16](docs/labs-map.md) · [Слайды](docs/presentation.pdf) · [Речь](docs/presentation-speech.md) · [Гант](https://gant.bratancorp.online/) · [Канбан](https://gant.bratancorp.online/kanban.html) · [Финальный спринт GitHub](https://github.com/orgs/druni-bratani/projects/1/views/8) · [Учебный показ](https://gant.bratancorp.online/demo.html)
 
-[Единый отчёт ЛР9–14](docs/reports/labs-09-14.pdf) · [Расчёты и графики](docs/lr9-evm.xlsx) · [Базовый план](docs/baseline.xlsx) · [Рабочий план](docs/work-plan.xlsx) · [Бэклог](docs/project-backlog.xlsx)
+[Приёмка по требованиям](docs/acceptance-map.md) · [Единый отчёт ЛР9–14](docs/reports/labs-09-14.pdf) · [Расчёты и графики](docs/lr9-evm.xlsx) · [Базовый план](docs/baseline.xlsx) · [Рабочий план](docs/work-plan.xlsx) · [Бэклог](docs/project-backlog.xlsx)
 
 **План проекта:** 9 ноября — 20 декабря 2026 года. Целевой срез материалов на 18 декабря. Даты в плане базовые, фактическое выполнение отмечается после проверки результата.
 
