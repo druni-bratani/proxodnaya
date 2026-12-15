@@ -9,11 +9,12 @@
 | 04–05 | [Оценка PERT](reports/03.pdf) | [pert-estimates](pert-estimates.md) | [#160](https://github.com/druni-bratani/proxodnaya/issues/160) |
 | 06–07 | [Календарный план](reports/04.pdf) | [schedule](schedule.md) | [#161](https://github.com/druni-bratani/proxodnaya/issues/161) |
 | 08 | [Реестр рисков](reports/05.pdf) | [risks-registry](risks-registry.md) | [#162](https://github.com/druni-bratani/proxodnaya/issues/162) |
-| 09 | [Освоенный объём](reports/06.pdf) | [lr9-evm-report](lr9-evm-report.md) | [#163](https://github.com/druni-bratani/proxodnaya/issues/163) |
-| 10–14 | [Оперативное управление](reports/07.pdf) | [lr10-14-ops-report](lr10-14-ops-report.md) | [#164](https://github.com/druni-bratani/proxodnaya/issues/164) |
+| 09–14 | [Единый отчёт с расчётами и скриншотами](reports/labs-09-14.pdf) | [Excel](lr9-evm.xlsx), [PERT](pert-estimates.md), [EVM](lr9-evm-report.md), [Шаги 1–5](lr10-14-ops-report.md) | [#163](https://github.com/druni-bratani/proxodnaya/issues/163), [#164](https://github.com/druni-bratani/proxodnaya/issues/164) |
 | 15–16 | [Итоговый отчёт](reports/08.pdf) | [lr15-16-final-report](lr15-16-final-report.md) | [#165](https://github.com/druni-bratani/proxodnaya/issues/165) |
 | Доклад | [Речь по слайдам](reports/09.pdf) | [presentation-speech](presentation-speech.md), [defense](defense.md) | [#165](https://github.com/druni-bratani/proxodnaya/issues/165) |
 
-[Базовый план](baseline.csv), [календарь с последней неделей встреч](work-plan.csv), [расчёт EVM](lr9-evm.xlsx), [история переходов](sprint-history.json), [представления GitHub](github-project.md), [протокол M3](m3-acceptance.md), [сценарий](demo-scenario.md).
+[Базовый план](baseline.xlsx), [календарь с последней неделей встреч](work-plan.xlsx), [бэклог](project-backlog.xlsx), [расчёт EVM](lr9-evm.xlsx), [история переходов](sprint-history.json), [представления GitHub](github-project.md), [протокол M3](m3-acceptance.md), [сценарий](demo-scenario.md).
 
-Период спринта 07–18.12.2026. Состояние после последней выгрузки 14.12 отражено как целевой сценарий. Веха M4 по уставу до 20.12.
+Исходный срок M4 по уставу — 20.12. Рабочая дата защиты — 18.12. В Excel открывайте XLSX. CSV предназначены для импорта в программы.
+
+[Канбан с карточками QA46](kanban.html) работает после скачивания в браузере. Вкладка «Дефекты» содержит результаты проверки локальной демоверсии от 15 декабря.
