@@ -6,18 +6,29 @@
 
 [Презентация](presentation.pdf) · [Речь по слайдам](reports/09.pdf) · [Рабочий Гант до 18 декабря](gantt.html) · [Канбан](kanban.html) · [Показ интерфейсов](https://gant.bratancorp.online/demo.html)
 
-| ЛР | Материал | Исходники | Карточка |
-|---|---|---|---|
-| 01–02 | [Устав и команда](reports/01.pdf) | [charter](charter.md), [team](team.md) | [#158](https://github.com/druni-bratani/proxodnaya/issues/158) |
-| 03 | [Матрица власти и интереса](reports/stakeholders.pdf) | [Реестр](stakeholders.md) | [Участники](team.md) |
-| 04 | [Структура работ](reports/02.pdf) | [wbs](wbs.md) | [#159](https://github.com/druni-bratani/proxodnaya/issues/159) |
-| 05 | [Оценка PERT](reports/03.pdf) | [pert-estimates](pert-estimates.md) | [#160](https://github.com/druni-bratani/proxodnaya/issues/160) |
-| 06 | [Календарный план](reports/04.pdf) | [schedule](schedule.md) | [#161](https://github.com/druni-bratani/proxodnaya/issues/161) |
-| 07 | [Матрица RACI](reports/raci.pdf) | [Все пакеты](raci.md) | [ИСР](wbs.md) |
-| 08 | [Реестр рисков](reports/05.pdf) | [risks-registry](risks-registry.md) | [#162](https://github.com/druni-bratani/proxodnaya/issues/162) |
-| 09–14 | [Единый отчёт с расчётами и скриншотами](reports/labs-09-14.pdf) | [Excel](lr9-evm.xlsx), [PERT](pert-estimates.md), [EVM](lr9-evm-report.md), [Шаги 1–5](lr10-14-ops-report.md) | [#163](https://github.com/druni-bratani/proxodnaya/issues/163), [#164](https://github.com/druni-bratani/proxodnaya/issues/164) |
-| 15–16 | [Итоговый отчёт](reports/08.pdf) | [lr15-16-final-report](lr15-16-final-report.md) | [#165](https://github.com/druni-bratani/proxodnaya/issues/165) |
-| Доклад | [Речь по слайдам](reports/09.pdf) | [presentation-speech](presentation-speech.md), [defense](defense.md) | [#165](https://github.com/druni-bratani/proxodnaya/issues/165) |
+| ЛР | Отчёт в Markdown | Связанные материалы |
+|---|---|---|
+| 1 | [Команда и организация работы](team.md) | [Устав](charter.md) |
+| 2 | [Устав и критерии успеха](charter.md) | [Требования](requirements.md) |
+| 3 | [Заинтересованные стороны](stakeholders.md) | [Каналы связи](team.md) |
+| 4 | [Структура работ и роли](wbs.md) | [Календарь](schedule.md) |
+| 5 | [Трёхточечные оценки PERT](pert-estimates.md) | [Переход к ЛР 9](lr9-evm-report.md#example) |
+| 6 | [Сроки и критический путь](schedule.md) | [Рабочий план](work-plan.xlsx) · [Гант](gantt.html) |
+| 7 | [Матрица ответственности RACI](raci.md) | [Состав команды](team.md) |
+| 8 | [Реестр рисков](risks-registry.md) | [12 мер и проверок](risk-actions.md) |
+| 9 | [Метод освоенного объёма](lr9-evm-report.md) | [Таблица KPI](lr9-evm-report.md#kpi) · [Excel](lr9-evm.xlsx) |
+| 10–14 | [Оперативное управление](lr10-14-ops-report.md) | [Встречи](daily.md) · [Доска](kanban.html) |
+| 15–16 | [Итоги спринта и закрытие проекта](lr15-16-final-report.md) | [Личный вклад](trace.md) · [Приёмка M3](m3-acceptance.md) |
+
+## Как проверить расчёты
+
+1. [ЛР 5 · оценки для панели](pert-estimates.md#pkg-4-6) → [ЛР 9 · часы по датам](lr9-evm-report.md#calc-4-6) → [ЛР 9 · выводы](lr9-evm-report.md#kpi).
+2. [ЛР 10 · что решили на встрече](lr10-14-ops-report.md#lr10) → [ЛР 14 · решение по фильтру](lr10-14-ops-report.md#lr14) → [ЛР 16 · условия приёмки](lr15-16-final-report.md#act).
+3. [ЛР 15 · кто за что отвечал](lr15-16-final-report.md#people) → [календарь до защиты](lr15-16-final-report.md#dates) → [речь по слайдам](presentation-speech.md).
+
+## Для печати
+
+[ЛР 9](reports/lab-09.pdf) · [ЛР 10–14](reports/labs-10-14.pdf) · [ЛР 15–16](reports/08.pdf)
 
 [Базовый план](baseline.xlsx), [календарь с последней неделей встреч](work-plan.xlsx), [бэклог](project-backlog.xlsx), [расчёт EVM](lr9-evm.xlsx), [история переходов](sprint-history.json), [представления GitHub](github-project.md), [протокол M3](m3-acceptance.md), [сценарий](demo-scenario.md).
 
