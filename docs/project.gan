@@ -1,0 +1,756 @@
+<?xml version='1.0' encoding='utf-8'?>
+<project name="Проходная" version="3.3.0" view_date="2026-11-09" view-date="2026-11-09" locale="ru_RU">
+  <calendars>
+    <day-types>
+      <day-type id="0" name="Рабочий день" />
+      <day-type id="1" name="Выходной" />
+      <calendar id="1" name="Рабочая неделя">
+        <default-week sun="0" mon="0" tue="0" wed="0" thu="0" fri="0" sat="0" />
+      </calendar>
+    </day-types>
+  </calendars>
+  <tasks>
+    <task id="0" name="1.1.1  Составить устав и критерии защиты" start="2026-11-09" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-09T10:00 — 2026-11-09T14:00 МСК. 4 ч. Входы: нет. Цель, ограничения, риск и критерии успеха в уставе проекта.</notes>
+      <depend id="7" type="2" difference="-1" hardness="Rubber" />
+      <depend id="10" type="2" difference="-1" hardness="Rubber" />
+      <depend id="16" type="2" difference="0" hardness="Rubber" />
+      <depend id="18" type="2" difference="1" hardness="Rubber" />
+    </task>
+    <task id="1" name="1.1.2  Собрать границы MVP и матрицу владельцев" start="2026-11-09" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-11-09T10:00 — 2026-11-09T14:00 МСК. 4 ч. Входы: нет. Список сценариев MVP с владельцами и явными исключениями.</notes>
+      <depend id="7" type="2" difference="-1" hardness="Rubber" />
+      <depend id="22" type="2" difference="2" hardness="Rubber" />
+    </task>
+    <task id="2" name="2.1.1  Подготовить репозиторий и доступы" start="2026-11-09" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-09T10:00 — 2026-11-09T13:00 МСК. 3 ч. Входы: нет. Репозиторий, матрица прав и организация каталогов.</notes>
+      <depend id="3" type="2" difference="-1" hardness="Rubber" />
+      <depend id="4" type="2" difference="-1" hardness="Rubber" />
+      <depend id="5" type="2" difference="-1" hardness="Rubber" />
+      <depend id="6" type="2" difference="-1" hardness="Rubber" />
+      <depend id="11" type="2" difference="0" hardness="Rubber" />
+      <depend id="13" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="3" name="2.1.2  Записать политику веток и ревью" start="2026-11-09" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-09T13:00 — 2026-11-09T15:00 МСК. 2 ч. Входы: 2.1.1. Порядок работы с основными ветками, PR и approve.</notes>
+      <depend id="9" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="4" name="2.2.2  Собрать образ Python CV" start="2026-11-09" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-11-09T13:00 — 2026-11-10T11:00 МСК. 4 ч. Входы: 2.1.1. Контейнер CV загружается в локальном окружении и отдаёт health.</notes>
+      <depend id="20" type="2" difference="0" hardness="Rubber" />
+      <depend id="44" type="2" difference="10" hardness="Rubber" />
+    </task>
+    <task id="5" name="2.2.3  Подключить локальный dev-сервер фронтенда" start="2026-11-09" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Грановский Марк. 2026-11-09T13:00 — 2026-11-10T11:00 МСК. 4 ч. Входы: 2.1.1. Запуск панели, киоска и экрана рабочего с заглушками.</notes>
+      <depend id="20" type="2" difference="0" hardness="Rubber" />
+      <depend id="33" type="2" difference="7" hardness="Rubber" />
+    </task>
+    <task id="6" name="2.2.4  Подготовить PostgreSQL и миграции" start="2026-11-09" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-11-09T13:00 — 2026-11-10T12:00 МСК. 5 ч. Входы: 2.1.1. Пустая тестовая БД поднимается, миграции применяются повторяемо.</notes>
+      <depend id="20" type="2" difference="0" hardness="Rubber" />
+      <depend id="46" type="2" difference="11" hardness="Rubber" />
+    </task>
+    <task id="7" name="1.1.3  Свести ИСР, оценки и вехи" start="2026-11-09" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-09T14:00 — 2026-11-10T12:00 МСК. 4 ч. Входы: 1.1.1,1.1.2. Пакеты, зависимости и контрольные точки в реестре плана.</notes>
+      <depend id="12" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="8" name="3.1.1  Собрать роли и матрицу полномочий" start="2026-11-09" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-11-09T14:00 — 2026-11-10T12:00 МСК. 4 ч. Входы: нет. Таблица «рабочий / охрана / администратор» и допустимые действия.</notes>
+      <depend id="14" type="2" difference="-1" hardness="Rubber" />
+      <depend id="15" type="2" difference="-1" hardness="Rubber" />
+      <depend id="17" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="9" name="2.1.3  Проверить правила защиты веток" start="2026-11-09" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-09T15:00 — 2026-11-10T11:00 МСК. 2 ч. Входы: 2.1.2. Описание правил ревью и обязательных проверок; проверки CI подключаются на 2.3.</notes>
+      <depend id="31" type="2" difference="6" hardness="Rubber" />
+    </task>
+    <task id="10" name="1.2.6.1  Провести статус команды недели 09.11–15.11" start="2026-11-09" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-09T15:00 — 2026-11-09T16:00 МСК. 1 ч. Входы: 1.1.1. Протокол статуса: сделано, планы, препятствия, решения PM.</notes>
+      <depend id="29" type="2" difference="6" hardness="Rubber" />
+    </task>
+    <task id="11" name="2.2.1  Описать запуск Java API и Compose" start="2026-11-10" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-10T11:00 — 2026-11-10T16:00 МСК. 5 ч. Входы: 2.1.1. Compose запускает сервер и проверяемый health endpoint.</notes>
+      <depend id="20" type="2" difference="0" hardness="Rubber" />
+      <depend id="31" type="2" difference="6" hardness="Rubber" />
+      <depend id="34" type="2" difference="7" hardness="Rubber" />
+    </task>
+    <task id="12" name="1.1.4  Сверить план с критериями защиты" start="2026-11-10" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-11-10T12:00 — 2026-11-10T14:00 МСК. 2 ч. Входы: 1.1.3. Проверенная комплектность артефактов к M1.</notes>
+      <depend id="23" type="2" difference="2" hardness="Rubber" />
+      <depend id="24" type="2" difference="2" hardness="Rubber" />
+    </task>
+    <task id="13" name="2.1.4  Подготовить шаблоны карточки и PR" start="2026-11-10" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-10T12:00 — 2026-11-10T14:00 МСК. 2 ч. Входы: 2.1.1. Шаблоны с результатом, предшественником и способом приёмки.</notes>
+      <depend id="31" type="2" difference="6" hardness="Rubber" />
+    </task>
+    <task id="14" name="3.1.3  Разобрать правила допуска и смен" start="2026-11-10" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-11-10T12:00 — 2026-11-11T11:00 МСК. 5 ч. Входы: 3.1.1. Таблица допусков, смен и причин отказа для сценариев аналитика.</notes>
+      <depend id="19" type="2" difference="-1" hardness="Rubber" />
+      <depend id="21" type="2" difference="0" hardness="Rubber" />
+      <depend id="25" type="2" difference="4" hardness="Rubber" />
+      <depend id="81" type="2" difference="18" hardness="Rubber" />
+    </task>
+    <task id="15" name="3.1.5  Определить метрики и условия проверки CV" start="2026-11-10" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-11-10T12:00 — 2026-11-10T16:00 МСК. 4 ч. Входы: 3.1.1. Методика расчёта FAR/FRR, сбора контрольных примеров и измерения задержки.</notes>
+      <depend id="19" type="2" difference="0" hardness="Rubber" />
+      <depend id="26" type="2" difference="5" hardness="Rubber" />
+      <depend id="28" type="2" difference="5" hardness="Rubber" />
+    </task>
+    <task id="16" name="1.2.3  Завести реестр рисков CV и интеграции" start="2026-11-10" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-10T14:00 — 2026-11-11T11:00 МСК. 3 ч. Входы: 1.1.1. Риск, владелец, сигнал и действие по каждому сценарию.</notes>
+      <depend id="55" type="2" difference="12" hardness="Rubber" />
+      <depend id="118" type="2" difference="33" hardness="Rubber" />
+    </task>
+    <task id="17" name="3.1.2  Расписать сценарии прохода и администрирования" start="2026-11-10" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-11-10T14:00 — 2026-11-11T16:00 МСК. 8 ч. Входы: 3.1.1. Шаги, входы, выходы и ошибки для регистрации, входа и выхода.</notes>
+      <depend id="21" type="2" difference="0" hardness="Rubber" />
+      <depend id="25" type="2" difference="4" hardness="Rubber" />
+      <depend id="27" type="2" difference="4" hardness="Rubber" />
+    </task>
+    <task id="18" name="1.2.1  Настроить ритм статусов и правило эскалации" start="2026-11-11" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-11T11:00 — 2026-11-11T13:00 МСК. 2 ч. Входы: 1.1.1. Шаблон статуса и порядок эскалации блокировок.</notes>
+      <depend id="53" type="2" difference="12" hardness="Rubber" />
+      <depend id="64" type="2" difference="13" hardness="Rubber" />
+      <depend id="70" type="2" difference="14" hardness="Rubber" />
+      <depend id="75" type="2" difference="15" hardness="Rubber" />
+      <depend id="78" type="2" difference="16" hardness="Rubber" />
+      <depend id="85" type="2" difference="19" hardness="Rubber" />
+      <depend id="89" type="2" difference="20" hardness="Rubber" />
+      <depend id="93" type="2" difference="21" hardness="Rubber" />
+      <depend id="95" type="2" difference="22" hardness="Rubber" />
+      <depend id="98" type="2" difference="23" hardness="Rubber" />
+      <depend id="101" type="2" difference="25" hardness="Rubber" />
+      <depend id="107" type="2" difference="26" hardness="Rubber" />
+      <depend id="109" type="2" difference="27" hardness="Rubber" />
+      <depend id="111" type="2" difference="28" hardness="Rubber" />
+      <depend id="113" type="2" difference="29" hardness="Rubber" />
+      <depend id="118" type="2" difference="33" hardness="Rubber" />
+      <depend id="128" type="2" difference="32" hardness="Rubber" />
+      <depend id="129" type="2" difference="33" hardness="Rubber" />
+      <depend id="130" type="2" difference="34" hardness="Rubber" />
+      <depend id="131" type="2" difference="35" hardness="Rubber" />
+      <depend id="132" type="2" difference="36" hardness="Rubber" />
+    </task>
+    <task id="19" name="3.1.6  Записать требования безопасности и хранения" start="2026-11-11" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-11T11:00 — 2026-11-11T14:00 МСК. 3 ч. Входы: 3.1.3,3.1.5. Принципы доступа, хранения, удаления данных и аудита.</notes>
+      <depend id="41" type="2" difference="8" hardness="Rubber" />
+    </task>
+    <task id="20" name="2.2.5  Свести .env.example и порядок запуска" start="2026-11-11" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-11T14:00 — 2026-11-11T16:00 МСК. 2 ч. Входы: 2.2.1,2.2.2,2.2.3,2.2.4. Список параметров без секретов и проверенная команда запуска.</notes>
+      <depend id="34" type="2" difference="6" hardness="Rubber" />
+    </task>
+    <task id="21" name="3.1.4  Выдать приёмочные сценарии и DoD" start="2026-11-12" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-11-12T10:00 — 2026-11-12T15:00 МСК. 5 ч. Входы: 3.1.2,3.1.3. Матрица требований и проверок с ожидаемыми результатами.</notes>
+      <depend id="35" type="2" difference="5" hardness="Rubber" />
+      <depend id="47" type="2" difference="10" hardness="Rubber" />
+      <depend id="102" type="2" difference="24" hardness="Rubber" />
+    </task>
+    <task id="22" name="1.2.2  Определить учёт трудозатрат" start="2026-11-12" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-11-12T15:00 — 2026-11-13T11:00 МСК. 2 ч. Входы: 1.1.2. Раздельные поля плановых и фактических часов на доске.</notes>
+      <depend id="23" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="23" name="1.2.4  Подготовить шаблон PV EV AC" start="2026-11-13" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-13T11:00 — 2026-11-13T13:00 МСК. 2 ч. Входы: 1.1.4,1.2.2. Таблица контрольного среза с формулами и правилами оценки.</notes>
+      <depend id="118" type="2" difference="31" hardness="Rubber" />
+    </task>
+    <task id="24" name="1.2.5  Описать процедуру изменения требований" start="2026-11-13" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-11-13T11:00 — 2026-11-13T13:00 МСК. 2 ч. Входы: 1.1.4. Шаблон запроса с влиянием на срок, объём и ответственного.</notes>
+      <depend id="118" type="2" difference="31" hardness="Rubber" />
+    </task>
+    <task id="25" name="3.2.1  Спроектировать сущности и OpenAPI ядра" start="2026-11-16" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-16T10:00 — 2026-11-17T12:00 МСК. 8 ч. Входы: 3.1.2,3.1.3. ER-схема и черновик OpenAPI для API допуска, смен и событий.</notes>
+      <depend id="41" type="2" difference="2" hardness="Rubber" />
+      <depend id="87" type="2" difference="13" hardness="Rubber" />
+    </task>
+    <task id="26" name="3.2.2  Зафиксировать контракт Java–CV" start="2026-11-16" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-11-16T10:00 — 2026-11-16T14:00 МСК. 4 ч. Входы: 3.1.5. Структуры запроса и ответа, таймаут и словарь отказов.</notes>
+      <depend id="41" type="2" difference="3" hardness="Rubber" />
+      <depend id="48" type="2" difference="6" hardness="Rubber" />
+      <depend id="73" type="2" difference="9" hardness="Rubber" />
+    </task>
+    <task id="27" name="3.2.3  Спроектировать прототипы киоска и PWA рабочего" start="2026-11-16" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Грановский Марк. 2026-11-16T10:00 — 2026-11-16T16:00 МСК. 6 ч. Входы: 3.1.2. Прототипы киоска, телефона и админ-панели с состояниями ошибок.</notes>
+      <depend id="30" type="2" difference="0" hardness="Rubber" />
+      <depend id="35" type="2" difference="1" hardness="Rubber" />
+      <depend id="79" type="2" difference="13" hardness="Rubber" />
+    </task>
+    <task id="28" name="4.3-ML.1  Подготовить датасет лиц стенда" start="2026-11-16" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-11-16T14:00 — 2026-11-17T13:00 МСК. 5 ч. Входы: 3.1.5. Обезличенный манифест splits, параметры baseline и его метрики.</notes>
+      <depend id="32" type="2" difference="-1" hardness="Rubber" />
+      <depend id="36" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="29" name="1.2.6.2  Провести статус команды недели 16.11–22.11" start="2026-11-16" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-16T15:00 — 2026-11-16T16:00 МСК. 1 ч. Входы: 1.2.6.1. Протокол статуса: сделано, планы, препятствия, решения PM.</notes>
+      <depend id="52" type="2" difference="6" hardness="Rubber" />
+    </task>
+    <task id="30" name="3.2.3.2  Спроектировать прототипы панели и экрана смен" start="2026-11-17" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Грановский Марк. 2026-11-17T10:00 — 2026-11-17T16:00 МСК. 6 ч. Входы: 3.2.3. Прототипы киоска, телефона и админ-панели с состояниями ошибок.</notes>
+    </task>
+    <task id="31" name="2.3.1  Подключить сборку Java и unit-тесты в CI" start="2026-11-17" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-17T12:00 — 2026-11-17T16:00 МСК. 4 ч. Входы: 2.2.1,2.1.3,2.1.4. Проверка сборки и тестов Java появляется в PR.</notes>
+      <depend id="38" type="2" difference="1" hardness="Rubber" />
+      <depend id="46" type="2" difference="4" hardness="Rubber" />
+    </task>
+    <task id="32" name="4.3-ML.1.2  Выполнить базовый прогон модели" start="2026-11-17" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-11-17T13:00 — 2026-11-18T12:00 МСК. 5 ч. Входы: 4.3-ML.1. Обезличенный манифест splits, параметры baseline и его метрики.</notes>
+    </task>
+    <task id="33" name="2.3.2  Подключить сборку и проверки интерфейсов в CI" start="2026-11-18" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Грановский Марк. 2026-11-18T10:00 — 2026-11-18T13:00 МСК. 3 ч. Входы: 2.2.3. Проверка установки зависимостей, сборки и тестов JS в PR.</notes>
+      <depend id="38" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="34" name="2.4.1  Подготовить стенд для контейнеров" start="2026-11-18" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-18T10:00 — 2026-11-18T14:00 МСК. 4 ч. Входы: 2.2.1,2.2.5. Тестовый хост запускает базовый Compose.</notes>
+      <depend id="37" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="35" name="3.2.4  Провести ревью прототипов по сценариям" start="2026-11-18" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-11-18T10:00 — 2026-11-18T14:00 МСК. 4 ч. Входы: 3.2.3,3.1.4. Таблица расхождений по потоку и сообщениям с решением по каждому.</notes>
+      <depend id="41" type="2" difference="1" hardness="Rubber" />
+    </task>
+    <task id="36" name="4.3-ML.2  Настроить модель сверки лиц" start="2026-11-18" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-11-18T12:00 — 2026-11-19T12:00 МСК. 6 ч. Входы: 4.3-ML.1. Три расчётных дня калибровки, график ошибок и рекомендуемый порог.</notes>
+      <depend id="39" type="2" difference="-1" hardness="Rubber" />
+      <depend id="45" type="2" difference="1" hardness="Rubber" />
+    </task>
+    <task id="37" name="2.4.2  Настроить HTTPS на стенде" start="2026-11-18" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-18T14:00 — 2026-11-19T11:00 МСК. 3 ч. Входы: 2.4.1. Проверенные HTTPS, загрузка PWA и разрешение браузера для камеры киоска.</notes>
+      <depend id="38" type="2" difference="-1" hardness="Rubber" />
+      <depend id="79" type="2" difference="10" hardness="Rubber" />
+    </task>
+    <task id="38" name="2.4.3  Настроить выкладку тестового контура" start="2026-11-19" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-19T11:00 — 2026-11-19T16:00 МСК. 5 ч. Входы: 2.4.2,2.3.1,2.3.2. Запуск выкладки и проверенный health после обновления контейнеров.</notes>
+      <depend id="40" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="39" name="4.3-ML.2.2  Откалибровать пороги по FAR/FRR" start="2026-11-19" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-11-19T12:00 — 2026-11-20T12:00 МСК. 6 ч. Входы: 4.3-ML.2. Три расчётных дня калибровки, график ошибок и рекомендуемый порог.</notes>
+      <depend id="43" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="40" name="2.4.4  Выполнить smoke стенда" start="2026-11-20" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-20T10:00 — 2026-11-20T13:00 МСК. 3 ч. Входы: 2.4.3. Протокол проверки health, открытия интерфейсов и базового вызова тестового API.</notes>
+      <depend id="42" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="41" name="3.2.5  Зафиксировать контракты для разработки" start="2026-11-20" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-20T10:00 — 2026-11-20T12:00 МСК. 2 ч. Входы: 3.2.1,3.2.2,3.2.4,3.1.6. Согласованные OpenAPI, контракт CV и прототипы как вход разработчикам.</notes>
+      <depend id="47" type="2" difference="2" hardness="Rubber" />
+      <depend id="55" type="2" difference="3" hardness="Rubber" />
+      <depend id="61" type="2" difference="3" hardness="Rubber" />
+      <depend id="66" type="2" difference="4" hardness="Rubber" />
+      <depend id="67" type="2" difference="4" hardness="Rubber" />
+      <depend id="73" type="2" difference="5" hardness="Rubber" />
+      <depend id="88" type="2" difference="10" hardness="Rubber" />
+      <depend id="92" type="2" difference="11" hardness="Rubber" />
+    </task>
+    <task id="42" name="2.4.5  Проверить журналы и откат стенда" start="2026-11-20" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-20T13:00 — 2026-11-20T16:00 МСК. 3 ч. Входы: 2.4.4. Инструкция и протокол отката тестовой версии.</notes>
+      <depend id="103" type="2" difference="16" hardness="Rubber" />
+      <depend id="115" type="2" difference="23" hardness="Rubber" />
+    </task>
+    <task id="43" name="4.3-ML.2.3  Зафиксировать метрики выпуска модели" start="2026-11-20" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-11-20T12:00 — 2026-11-21T12:00 МСК. 6 ч. Входы: 4.3-ML.2.2. Три расчётных дня калибровки, график ошибок и рекомендуемый порог.</notes>
+    </task>
+    <task id="44" name="2.3.3  Подключить проверки Python CV в CI" start="2026-11-21" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-11-21T12:00 — 2026-11-21T15:00 МСК. 3 ч. Входы: 2.2.2. Проверка зависимостей и тестов сервиса в PR.</notes>
+      <depend id="46" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="45" name="4.3-ML.3  Проверить метрики и оформить выпуск модели" start="2026-11-21" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-11-21T12:00 — 2026-11-22T11:00 МСК. 5 ч. Входы: 4.3-ML.2. Протокол независимой проверки, идентификатор версии и ограничения.</notes>
+      <depend id="54" type="2" difference="1" hardness="Rubber" />
+    </task>
+    <task id="46" name="2.3.4  Подключить интеграционный тест Java–БД–CV" start="2026-11-22" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-11-22T11:00 — 2026-11-22T15:00 МСК. 4 ч. Входы: 2.2.4,2.3.1,2.3.3. Отчёт CI по проверке миграции и вызова CV на тестовом контуре.</notes>
+      <depend id="103" type="2" difference="14" hardness="Rubber" />
+    </task>
+    <task id="47" name="4.1.1  Уточнить поля и правила карточки рабочего" start="2026-11-23" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-11-23T10:00 — 2026-11-23T13:00 МСК. 3 ч. Входы: 3.1.4,3.2.5. Справочник статусов, обязательных полей и сроков допуска.</notes>
+      <depend id="49" type="2" difference="-1" hardness="Rubber" />
+      <depend id="50" type="2" difference="-1" hardness="Rubber" />
+      <depend id="51" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="48" name="4.3.1  Разработать регистрацию эталонного образца" start="2026-11-23" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-11-23T10:00 — 2026-11-23T16:00 МСК. 6 ч. Входы: 3.2.2. CV принимает тестовый эталон и возвращает идентификатор либо отказ.</notes>
+      <depend id="54" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="49" name="4.1.2  Разработать схему БД рабочих и миграции" start="2026-11-23" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-11-23T13:00 — 2026-11-24T12:00 МСК. 5 ч. Входы: 4.1.1. Миграции, API списка, создания, редактирования и блокировки.</notes>
+      <depend id="56" type="2" difference="-1" hardness="Rubber" />
+      <depend id="65" type="2" difference="0" hardness="Rubber" />
+      <depend id="82" type="2" difference="5" hardness="Rubber" />
+      <depend id="87" type="2" difference="6" hardness="Rubber" />
+    </task>
+    <task id="50" name="4.1.3  Разработать проверку допуска и прав роли" start="2026-11-23" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-23T13:00 — 2026-11-24T15:00 МСК. 8 ч. Входы: 4.1.1. Сервер применяет правила площадки и роли и возвращает код отказа.</notes>
+      <depend id="65" type="2" difference="0" hardness="Rubber" />
+      <depend id="80" type="2" difference="5" hardness="Rubber" />
+    </task>
+    <task id="51" name="4.1.4  Собрать форму карточки рабочего" start="2026-11-23" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Грановский Марк. 2026-11-23T13:00 — 2026-11-24T12:00 МСК. 5 ч. Входы: 4.1.1. Готовые формы по OpenAPI на заглушках с валидацией и состояниями экрана.</notes>
+      <depend id="57" type="2" difference="-1" hardness="Rubber" />
+      <depend id="65" type="2" difference="0" hardness="Rubber" />
+      <depend id="92" type="2" difference="7" hardness="Rubber" />
+    </task>
+    <task id="52" name="1.2.6.3  Провести статус команды недели 23.11–29.11" start="2026-11-23" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-23T15:00 — 2026-11-23T16:00 МСК. 1 ч. Входы: 1.2.6.2. Протокол статуса: сделано, планы, препятствия, решения PM.</notes>
+      <depend id="83" type="2" difference="6" hardness="Rubber" />
+    </task>
+    <task id="53" name="1.2.7.1  Провести дейли-летучку 24.11 (сделано/планы/препятствия)" start="2026-11-24" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-11-24T10:00 — 2026-11-24T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="54" name="4.3.2  Подключить проверку совпадения лица" start="2026-11-24" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-11-24T10:00 — 2026-11-24T15:00 МСК. 5 ч. Входы: 4.3.1,4.3-ML.3. Версия сервиса с согласованными порогами и диагностическими кодами.</notes>
+      <depend id="63" type="2" difference="-1" hardness="Rubber" />
+      <depend id="68" type="2" difference="0" hardness="Rubber" />
+      <depend id="77" type="2" difference="2" hardness="Rubber" />
+    </task>
+    <task id="55" name="5.3.1  Построить RBS и провести командную идентификацию рисков" start="2026-11-24" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-24T10:00 — 2026-11-24T12:00 МСК. 2 ч. Входы: 3.2.5,1.2.3. Иерархия источников риска и 10–12 конкретных рисков по четырём категориям (технические, инфраструктурные, организационные, внешние).</notes>
+      <depend id="58" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="56" name="4.1.2.2  Реализовать CRUD рабочих и допусков" start="2026-11-24" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-11-24T12:00 — 2026-11-25T11:00 МСК. 5 ч. Входы: 4.1.2. Миграции, API списка, создания, редактирования и блокировки.</notes>
+    </task>
+    <task id="57" name="4.1.4.2  Собрать управление допусками в форме" start="2026-11-24" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Грановский Марк. 2026-11-24T12:00 — 2026-11-25T11:00 МСК. 5 ч. Входы: 4.1.4. Готовые формы по OpenAPI на заглушках с валидацией и состояниями экрана.</notes>
+    </task>
+    <task id="58" name="5.3.2  Оценить вероятность и воздействие, построить матрицу 5×5" start="2026-11-24" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-11-24T12:00 — 2026-11-24T13:00 МСК. 1 ч. Входы: 5.3.1. Матрица «Вероятность — Воздействие» с рангами критичности и зонами (красная, жёлтая, зелёная).</notes>
+      <depend id="59" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="59" name="5.3.3  Составить план реагирования на ТОП-5 рисков" start="2026-11-24" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-24T13:00 — 2026-11-24T14:00 МСК. 1 ч. Входы: 5.3.2. По каждому из ТОП-5: стратегия (уклонение, снижение, передача, принятие), превентивная мера и план «Б».</notes>
+      <depend id="60" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="60" name="5.3.4  Внести превентивные задачи реагирования в реестр и на доску" start="2026-11-24" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-24T14:00 — 2026-11-24T15:00 МСК. 1 ч. Входы: 5.3.3. Превентивные задачи разнесены по пакетам ИСР и карточкам доски команды.</notes>
+      <depend id="62" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="61" name="4.2.1  Разработать выдачу QR-пропуска с подписью" start="2026-11-24" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-24T15:00 — 2026-11-25T14:00 МСК. 5 ч. Входы: 3.2.5. API выдачи и проверки срока, подписи и однократного использования.</notes>
+      <depend id="69" type="2" difference="-1" hardness="Rubber" />
+      <depend id="74" type="2" difference="0" hardness="Rubber" />
+      <depend id="80" type="2" difference="4" hardness="Rubber" />
+    </task>
+    <task id="62" name="5.3.5  Зафиксировать реестр рисков в репозитории" start="2026-11-24" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-11-24T15:00 — 2026-11-24T16:00 МСК. 1 ч. Входы: 5.3.4. Документ «Реестр рисков» с матрицей и планом реагирования закоммичен в docs/ основного репозитория.</notes>
+      <depend id="114" type="2" difference="19" hardness="Rubber" />
+    </task>
+    <task id="63" name="4.3.2.2  Подключить проверку живости по сценариям" start="2026-11-24" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-11-24T15:00 — 2026-11-25T13:00 МСК. 4 ч. Входы: 4.3.2. Версия сервиса с согласованными порогами и диагностическими кодами.</notes>
+    </task>
+    <task id="64" name="1.2.7.2  Провести дейли-летучку 25.11 (сделано/планы/препятствия)" start="2026-11-25" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-11-25T10:00 — 2026-11-25T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="65" name="4.1.5  Проверить интеграцию форм и допуска" start="2026-11-25" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-25T11:00 — 2026-11-25T15:00 МСК. 4 ч. Входы: 4.1.2,4.1.3,4.1.4. Протокол создания, блокировки и отказа при отсутствии допуска на стенде.</notes>
+      <depend id="90" type="2" difference="6" hardness="Rubber" />
+    </task>
+    <task id="66" name="4.2.3  Разработать блок статуса допуска и смены" start="2026-11-25" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Грановский Марк. 2026-11-25T11:00 — 2026-11-25T16:00 МСК. 5 ч. Входы: 3.2.5. Состояния допуска и смены по согласованному контракту.</notes>
+      <depend id="76" type="2" difference="1" hardness="Rubber" />
+    </task>
+    <task id="67" name="4.2.2  Собрать PWA рабочего и экран пропуска" start="2026-11-25" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-11-25T13:00 — 2026-11-26T12:00 МСК. 5 ч. Входы: 3.2.5. PWA показывает заранее выданный действующий QR без сети телефона.</notes>
+      <depend id="72" type="2" difference="-1" hardness="Rubber" />
+      <depend id="76" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="68" name="4.3.4  Проверить качество распознавания на выборке" start="2026-11-25" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-11-25T13:00 — 2026-11-26T11:00 МСК. 4 ч. Входы: 4.3.2. Сводка результатов по освещению, положению лица и качеству снимка.</notes>
+      <depend id="71" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="69" name="4.2.1.2  Реализовать проверку подписи и повторов" start="2026-11-25" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-25T14:00 — 2026-11-26T12:00 МСК. 4 ч. Входы: 4.2.1. API выдачи и проверки срока, подписи и однократного использования.</notes>
+    </task>
+    <task id="70" name="1.2.7.3  Провести дейли-летучку 26.11 (сделано/планы/препятствия)" start="2026-11-26" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-11-26T10:00 — 2026-11-26T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="71" name="4.3.6  Проверить реакцию на недопустимые материалы" start="2026-11-26" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-11-26T11:00 — 2026-11-26T14:00 МСК. 3 ч. Входы: 4.3.4. Протокол корректного отказа на разрешённых тестовых примерах.</notes>
+      <depend id="108" type="2" difference="11" hardness="Rubber" />
+    </task>
+    <task id="72" name="4.2.2.2  Реализовать офлайн-показ пропуска без сети" start="2026-11-26" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-11-26T12:00 — 2026-11-27T11:00 МСК. 5 ч. Входы: 4.2.2. PWA показывает заранее выданный действующий QR без сети телефона.</notes>
+    </task>
+    <task id="73" name="4.3.3  Разработать Java-клиент CV на заглушке" start="2026-11-26" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-26T12:00 — 2026-11-27T14:00 МСК. 8 ч. Входы: 3.2.2,3.2.5. Интерфейс, таймаут и обработка ошибок на тестовом адаптере.</notes>
+      <depend id="77" type="2" difference="-1" hardness="Rubber" />
+      <depend id="80" type="2" difference="2" hardness="Rubber" />
+    </task>
+    <task id="74" name="4.2.4  Проверить срок и повторное предъявление QR" start="2026-11-26" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-11-26T14:00 — 2026-11-27T11:00 МСК. 3 ч. Входы: 4.2.1. Набор позитивных и отрицательных тестов API пропуска.</notes>
+      <depend id="76" type="2" difference="-1" hardness="Rubber" />
+      <depend id="108" type="2" difference="10" hardness="Rubber" />
+    </task>
+    <task id="75" name="1.2.7.4  Провести дейли-летучку 27.11 (сделано/планы/препятствия)" start="2026-11-27" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-11-27T10:00 — 2026-11-27T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="76" name="4.2.5  Проверить PWA на мобильном и без сети" start="2026-11-27" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-11-27T11:00 — 2026-11-27T14:00 МСК. 3 ч. Входы: 4.2.2,4.2.3,4.2.4. Протокол установки, показа QR и прохождения с подключённым киоском.</notes>
+      <depend id="104" type="2" difference="9" hardness="Rubber" />
+    </task>
+    <task id="77" name="4.3.5  Проверить интеграцию CV и сценарии отказа" start="2026-11-27" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-27T14:00 — 2026-11-28T11:00 МСК. 3 ч. Входы: 4.3.2,4.3.3. Протокол несовпадения и недоступности CV с ручной проверкой охраны.</notes>
+      <depend id="90" type="2" difference="3" hardness="Rubber" />
+    </task>
+    <task id="78" name="1.2.7.5  Провести дейли-летучку 28.11 (сделано/планы/препятствия)" start="2026-11-28" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-11-28T10:00 — 2026-11-28T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="79" name="4.4.1  Подключить камеру и чтение QR в киоске" start="2026-11-30" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-11-30T10:00 — 2026-11-30T16:00 МСК. 6 ч. Входы: 3.2.3,2.4.2. Киоск читает QR, запрашивает камеру и отображает состояния оборудования.</notes>
+      <depend id="86" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="80" name="4.4.2  Собрать цепочку решения QR-допуск" start="2026-11-30" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-30T10:00 — 2026-11-30T16:00 МСК. 6 ч. Входы: 4.2.1,4.3.3,4.1.3. Два расчётных дня на оркестрацию QR, допуска, смены и ответа CV.</notes>
+      <depend id="84" type="2" difference="0" hardness="Rubber" />
+      <depend id="90" type="2" difference="1" hardness="Rubber" />
+    </task>
+    <task id="81" name="4.5.1  Уточнить табельные правила и ночные смены" start="2026-11-30" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-11-30T10:00 — 2026-11-30T14:00 МСК. 4 ч. Входы: 3.1.3. Примеры расчёта с пропуском выхода, переходом суток и несколькими проходами.</notes>
+      <depend id="82" type="2" difference="-1" hardness="Rubber" />
+      <depend id="88" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="82" name="4.5.2  Разработать назначения и расписание смен" start="2026-11-30" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-11-30T14:00 — 2026-12-01T14:00 МСК. 6 ч. Входы: 4.5.1,4.1.2. API смен и назначения рабочего, проверенная запись в БД.</notes>
+      <depend id="91" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="83" name="1.2.6.4  Провести статус команды недели 30.11–06.12" start="2026-11-30" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-30T15:00 — 2026-11-30T16:00 МСК. 1 ч. Входы: 1.2.6.3. Протокол статуса: сделано, планы, препятствия, решения PM.</notes>
+      <depend id="106" type="2" difference="6" hardness="Rubber" />
+    </task>
+    <task id="84" name="4.4.2.2  Собрать сверку лица в сценарии решения" start="2026-12-01" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-12-01T10:00 — 2026-12-01T16:00 МСК. 6 ч. Входы: 4.4.2. Два расчётных дня на оркестрацию QR, допуска, смены и ответа CV.</notes>
+    </task>
+    <task id="85" name="1.2.7.6  Провести дейли-летучку 01.12 (сделано/планы/препятствия)" start="2026-12-01" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-12-01T10:00 — 2026-12-01T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="86" name="4.4.3  Подключить экран результата прохода" start="2026-12-01" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Грановский Марк. 2026-12-01T10:00 — 2026-12-01T15:00 МСК. 5 ч. Входы: 4.4.1. Успешный проход, причина отказа и ручная проверка отображаются по контракту.</notes>
+      <depend id="90" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="87" name="4.4.4  Разработать журнал событий входа и выхода" start="2026-12-01" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-12-01T14:00 — 2026-12-02T15:00 МСК. 7 ч. Входы: 4.1.2,3.2.1. Сохраняются попытка, решение, время и журнал ручных проверок.</notes>
+      <depend id="90" type="2" difference="-1" hardness="Rubber" />
+      <depend id="91" type="2" difference="-1" hardness="Rubber" />
+      <depend id="97" type="2" difference="1" hardness="Rubber" />
+    </task>
+    <task id="88" name="4.5.4  Собрать экран смен и рабочего времени" start="2026-12-01" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Грановский Марк. 2026-12-01T15:00 — 2026-12-02T15:00 МСК. 6 ч. Входы: 4.5.1,3.2.5. Экран по контракту с преемственным отображением пустых и неполных данных.</notes>
+      <depend id="96" type="2" difference="1" hardness="Rubber" />
+    </task>
+    <task id="89" name="1.2.7.7  Провести дейли-летучку 02.12 (сделано/планы/препятствия)" start="2026-12-02" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-12-02T10:00 — 2026-12-02T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="90" name="4.4.5  Проверить сквозной проход через киоск" start="2026-12-02" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-12-02T15:00 — 2026-12-03T13:00 МСК. 4 ч. Входы: 4.4.2,4.4.3,4.4.4,4.3.5,4.1.5. Протокол успешных и отказных сценариев, сбоев камеры и сети.</notes>
+      <depend id="103" type="2" difference="3" hardness="Rubber" />
+      <depend id="104" type="2" difference="3" hardness="Rubber" />
+      <depend id="105" type="2" difference="3" hardness="Rubber" />
+      <depend id="108" type="2" difference="4" hardness="Rubber" />
+    </task>
+    <task id="91" name="4.5.3  Разработать расчёт отработанного времени" start="2026-12-02" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-12-02T15:00 — 2026-12-03T16:00 МСК. 7 ч. Входы: 4.5.2,4.4.4. Сервис склеивает события и маркирует неполные смены.</notes>
+      <depend id="96" type="2" difference="0" hardness="Rubber" />
+      <depend id="99" type="2" difference="1" hardness="Rubber" />
+    </task>
+    <task id="92" name="4.6.2  Собрать экран присутствия на объекте" start="2026-12-02" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Грановский Марк. 2026-12-02T15:00 — 2026-12-03T14:00 МСК. 5 ч. Входы: 3.2.5,4.1.4. Витрина на заглушках с фильтрами по рабочему, дате и результату.</notes>
+      <depend id="94" type="2" difference="-1" hardness="Rubber" />
+      <depend id="99" type="2" difference="1" hardness="Rubber" />
+    </task>
+    <task id="93" name="1.2.7.8  Провести дейли-летучку 03.12 (сделано/планы/препятствия)" start="2026-12-03" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-12-03T10:00 — 2026-12-03T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="94" name="4.6.2.2  Собрать таблицу журнала событий" start="2026-12-03" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Грановский Марк. 2026-12-03T14:00 — 2026-12-04T13:00 МСК. 5 ч. Входы: 4.6.2. Витрина на заглушках с фильтрами по рабочему, дате и результату.</notes>
+    </task>
+    <task id="95" name="1.2.7.9  Провести дейли-летучку 04.12 (сделано/планы/препятствия)" start="2026-12-04" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-12-04T10:00 — 2026-12-04T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="96" name="4.5.5  Сверить табель с контрольными сценариями" start="2026-12-04" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-12-04T10:00 — 2026-12-04T13:00 МСК. 3 ч. Входы: 4.5.3,4.5.4. Протокол проверки ночной, неполной и составной смен.</notes>
+      <depend id="103" type="2" difference="2" hardness="Rubber" />
+    </task>
+    <task id="97" name="4.6.1  Разработать API журнала и присутствия" start="2026-12-04" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-12-04T10:00 — 2026-12-05T12:00 МСК. 8 ч. Входы: 4.4.4. Ответы со списком присутствующих, фильтрами и постраничной выдачей.</notes>
+      <depend id="99" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="98" name="1.2.7.10  Провести дейли-летучку 05.12 (сделано/планы/препятствия)" start="2026-12-05" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-12-05T10:00 — 2026-12-05T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="99" name="4.6.3  Подключить панель к API и учёту времени" start="2026-12-05" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Грановский Марк. 2026-12-05T12:00 — 2026-12-06T13:00 МСК. 7 ч. Входы: 4.6.1,4.6.2,4.5.3. Данные панели получаются из API, поддерживаются загрузка, отказ и пустая выдача.</notes>
+      <depend id="100" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="100" name="4.6.4  Проверить корректность панели и фильтров" start="2026-12-06" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-12-06T13:00 — 2026-12-07T11:00 МСК. 4 ч. Входы: 4.6.3. Протокол сопоставления экрана с событиями и табелем.</notes>
+      <depend id="112" type="2" difference="2" hardness="Rubber" />
+      <depend id="114" type="2" difference="6" hardness="Rubber" />
+    </task>
+    <task id="101" name="1.2.7.11  Провести дейли-летучку 07.12 (сделано/планы/препятствия)" start="2026-12-07" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-12-07T10:00 — 2026-12-07T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="102" name="5.1.1  Составить интеграционный тест-план" start="2026-12-07" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-12-07T10:00 — 2026-12-07T14:00 МСК. 4 ч. Входы: 3.1.4. Матрица предусловие–данные–шаги–результат для сценариев MVP.</notes>
+      <depend id="103" type="2" difference="-1" hardness="Rubber" />
+      <depend id="104" type="2" difference="-1" hardness="Rubber" />
+      <depend id="105" type="2" difference="-1" hardness="Rubber" />
+      <depend id="108" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="103" name="5.1.2  Прогнать проверки API–БД–CV на стенде" start="2026-12-07" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-12-07T14:00 — 2026-12-08T13:00 МСК. 5 ч. Входы: 5.1.1,4.4.5,4.5.5,2.4.5,2.3.4. Отчёт сквозных проверок и ссылки на найденные дефекты.</notes>
+      <depend id="110" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="104" name="5.1.3  Проверить интерфейсы на целевых устройствах" start="2026-12-07" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-12-07T14:00 — 2026-12-08T12:00 МСК. 4 ч. Входы: 5.1.1,4.2.5,4.4.5. Матрица компьютер, телефон и киоск с результатами сценариев.</notes>
+      <depend id="110" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="105" name="5.1.4  Измерить задержку прохода и отказоустойчивость" start="2026-12-07" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Лавров Мирослав. 2026-12-07T14:00 — 2026-12-08T12:00 МСК. 4 ч. Входы: 5.1.1,4.4.5. Сводка времени ответа и поведения при недоступности CV.</notes>
+      <depend id="110" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="106" name="1.2.6.5  Провести статус команды недели 07.12–13.12" start="2026-12-07" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-12-07T15:00 — 2026-12-07T16:00 МСК. 1 ч. Входы: 1.2.6.4. Протокол статуса: сделано, планы, препятствия, решения PM.</notes>
+      <depend id="133" type="2" difference="6" hardness="Rubber" />
+    </task>
+    <task id="107" name="1.2.7.12  Провести дейли-летучку 08.12 (сделано/планы/препятствия)" start="2026-12-08" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-12-08T10:00 — 2026-12-08T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="108" name="5.1.7  Проверить обязательные сценарии безопасности" start="2026-12-08" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-12-08T13:00 — 2026-12-09T11:00 МСК. 4 ч. Входы: 5.1.1,4.4.5,4.2.4,4.3.6. Протокол проверки повтора QR, изоляции данных и границ ролей на стенде.</notes>
+      <depend id="110" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="109" name="1.2.7.13  Провести дейли-летучку 09.12 (сделано/планы/препятствия)" start="2026-12-09" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-12-09T10:00 — 2026-12-09T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="110" name="5.1.5  Выделить слот на исправления и собрать релиз-кандидат" start="2026-12-09" duration="2" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-12-09T11:00 — 2026-12-10T11:00 МСК. 6 ч. Входы: 5.1.2,5.1.3,5.1.4,5.1.7. Список исправлений, версия стенда и оставшиеся ограничения.</notes>
+      <depend id="112" type="2" difference="-1" hardness="Rubber" />
+    </task>
+    <task id="111" name="1.2.7.14  Провести дейли-летучку 10.12 (сделано/планы/препятствия)" start="2026-12-10" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-12-10T10:00 — 2026-12-10T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="112" name="5.1.6  Выполнить регресс и подготовить приёмку M3" start="2026-12-10" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-12-10T11:00 — 2026-12-10T15:00 МСК. 4 ч. Входы: 5.1.5,4.6.4. Отчёт повторной проверки, решение по готовности MVP.</notes>
+      <depend id="114" type="2" difference="3" hardness="Rubber" />
+      <depend id="115" type="2" difference="3" hardness="Rubber" />
+      <depend id="116" type="2" difference="3" hardness="Rubber" />
+      <depend id="118" type="2" difference="4" hardness="Rubber" />
+    </task>
+    <task id="113" name="1.2.7.15  Провести дейли-летучку 11.12 (сделано/планы/препятствия)" start="2026-12-11" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-12-11T10:00 — 2026-12-11T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="114" name="5.2.1  Оформить пользовательские инструкции" start="2026-12-14" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-12-14T10:00 — 2026-12-14T16:00 МСК. 6 ч. Входы: 4.6.4,5.1.6,5.3.5. Три короткие инструкции для рабочего, охраны и администратора.</notes>
+      <depend id="117" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="115" name="5.2.2  Оформить инструкцию по развёртыванию и восстановлению" start="2026-12-14" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-12-14T10:00 — 2026-12-14T15:00 МСК. 5 ч. Входы: 2.4.5,5.1.6. Последовательность запуска, health-check и регламент восстановления.</notes>
+      <depend id="117" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="116" name="5.2.3  Подготовить сценарий демонстрации" start="2026-12-14" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-12-14T10:00 — 2026-12-14T14:00 МСК. 4 ч. Входы: 5.1.6. Порядок показа, тестовые данные и резервный показ.</notes>
+      <depend id="117" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="117" name="5.2.4  Провести репетицию демонстрации" start="2026-12-15" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-12-15T10:00 — 2026-12-15T13:00 МСК. 3 ч. Входы: 5.2.1,5.2.2,5.2.3. Проверенный стенд, подтверждение владельцев и список замечаний.</notes>
+      <depend id="119" type="2" difference="2" hardness="Rubber" />
+    </task>
+    <task id="118" name="1.3.1  Провести ретроспективу интеграции" start="2026-12-15" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-12-15T13:00 — 2026-12-15T16:00 МСК. 3 ч. Входы: 5.1.6,1.2.1,1.2.3,1.2.4,1.2.5. Протокол с причинами отклонений и дальнейшими действиями.</notes>
+      <depend id="119" type="2" difference="2" hardness="Rubber" />
+    </task>
+    <task id="119" name="1.3.2  Свести итоговые материалы и провести защиту" start="2026-12-18" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-12-18T12:00 — 2026-12-18T16:00 МСК. 4 ч. Входы: 1.3.1,5.2.4. Ссылки на план, стенд, результаты проверок и итог защиты.</notes>
+    </task>
+    <task id="120" name="ЛР-1  Оформить и защитить отчёт ЛР1–2 (устав, команда)" start="2026-11-09" duration="3" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-09T10:00 — 2026-11-11T16:00 МСК. 6 ч. Входы: нет. Отчёт по уставу: цели, границы, команда, критерии успеха.</notes>
+      <depend id="121" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="121" name="ЛР-3  Оформить и защитить отчёт ЛР3 (заинтересованные стороны)" start="2026-11-12" duration="5" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-11-12T10:00 — 2026-11-16T16:00 МСК. 5 ч. Входы: ЛР-1. Реестр 15 сторон и матрица власти и интереса.</notes>
+      <depend id="122" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="122" name="ЛР-4  Оформить и защитить отчёт ЛР4–5 (ИСР и PERT)" start="2026-11-17" duration="4" expand="true" meeting="false" color="#35639b">
+      <notes>Антоненко Илья. 2026-11-17T10:00 — 2026-11-20T16:00 МСК. 5 ч. Входы: ЛР-3. ИСР с ролями и оценки PERT для 120 операций.</notes>
+      <depend id="123" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="123" name="ЛР-6  Оформить и защитить отчёт ЛР6–7 (Гант и RACI)" start="2026-11-21" duration="4" expand="true" meeting="false" color="#35639b">
+      <notes>Попов Кирилл. 2026-11-21T10:00 — 2026-11-24T16:00 МСК. 5 ч. Входы: ЛР-4. Диаграмма Ганта со связями и матрица RACI.</notes>
+      <depend id="124" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="124" name="ЛР-8  Оформить и защитить отчёт ЛР8 (реестр рисков проекта)" start="2026-11-25" duration="6" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-11-25T10:00 — 2026-11-30T16:00 МСК. 5 ч. Входы: ЛР-6. Реестр рисков, матрица 5×5, план реагирования ТОП-5.</notes>
+      <depend id="125" type="2" difference="3" hardness="Rubber" />
+    </task>
+    <task id="125" name="ЛР-9  Оформить и защитить отчёт ЛР9 (метод освоенного объёма)" start="2026-12-04" duration="3" expand="true" meeting="false" color="#35639b">
+      <notes>Квитко Дмитрий. 2026-12-04T10:00 — 2026-12-06T16:00 МСК. 5 ч. Входы: ЛР-8. Таблица PV/EV/AC по пакетам ИСР, метрики SPI/CPI/EAC, вывод.</notes>
+      <depend id="126" type="2" difference="0" hardness="Rubber" />
+    </task>
+    <task id="126" name="ЛР-10  Оформить и защитить отчёт ЛР10–14 (оперативное управление)" start="2026-12-07" duration="6" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-12-07T10:00 — 2026-12-12T16:00 МСК. 8 ч. Входы: ЛР-9. Единый отчёт: спринт, WIP, качество, коммуникации, ADR, управление изменениями.</notes>
+      <depend id="127" type="2" difference="1" hardness="Rubber" />
+    </task>
+    <task id="127" name="ЛР-15  Оформить и защитить итоговый отчёт ЛР15–16 и презентацию (завершение проекта)" start="2026-12-14" duration="5" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-12-14T10:00 — 2026-12-18T12:00 МСК. 8 ч. Входы: ЛР-10. Итоговый отчёт с аудитом рисков и ретроспективой, акт закрытия, командная презентация.</notes>
+    </task>
+    <task id="128" name="1.2.7.16  Провести дейли 14.12" start="2026-12-14" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-12-14T10:00 — 2026-12-14T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="129" name="1.2.7.17  Провести дейли 15.12" start="2026-12-15" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-12-15T10:00 — 2026-12-15T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="130" name="1.2.7.18  Провести дейли 16.12" start="2026-12-16" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-12-16T10:00 — 2026-12-16T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="131" name="1.2.7.19  Провести дейли 17.12" start="2026-12-17" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-12-17T10:00 — 2026-12-17T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="132" name="1.2.7.20  Провести дейли 18.12" start="2026-12-18" duration="1" expand="true" meeting="false" color="#087b6e">
+      <notes>Бедоев Алан. 2026-12-18T10:00 — 2026-12-18T10:15 МСК. 0.25 ч. Входы: 1.2.1. Команда синхронизирована, препятствия записаны PM.</notes>
+    </task>
+    <task id="133" name="1.2.6.6  Провести статус команды 14.12" start="2026-12-14" duration="1" expand="true" meeting="false" color="#35639b">
+      <notes>Бедоев Алан. 2026-12-14T15:00 — 2026-12-14T16:00 МСК. 1 ч. Входы: 1.2.6.5. Протокол статуса: сделано, планы, препятствия, решения PM.</notes>
+    </task>
+  </tasks>
+  <resources>
+    <resource id="0" name="Бедоев Алан" function="Default:0" />
+    <resource id="1" name="Попов Кирилл" function="Default:0" />
+    <resource id="2" name="Антоненко Илья" function="Default:0" />
+    <resource id="3" name="Лавров Мирослав" function="Default:0" />
+    <resource id="4" name="Грановский Марк" function="Default:0" />
+    <resource id="5" name="Квитко Дмитрий" function="Default:0" />
+  </resources>
+  <allocations>
+    <allocation task-id="0" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="1" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="2" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="3" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="4" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="5" resource-id="4" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="6" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="7" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="8" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="9" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="10" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="11" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="12" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="13" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="14" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="15" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="16" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="17" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="18" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="19" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="20" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="21" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="22" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="23" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="24" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="25" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="26" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="27" resource-id="4" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="28" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="29" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="30" resource-id="4" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="31" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="32" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="33" resource-id="4" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="34" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="35" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="36" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="37" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="38" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="39" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="40" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="41" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="42" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="43" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="44" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="45" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="46" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="47" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="48" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="49" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="50" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="51" resource-id="4" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="52" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="53" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="54" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="55" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="56" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="57" resource-id="4" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="58" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="59" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="60" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="61" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="62" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="63" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="64" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="65" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="66" resource-id="4" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="67" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="68" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="69" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="70" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="71" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="72" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="73" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="74" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="75" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="76" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="77" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="78" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="79" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="80" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="81" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="82" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="83" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="84" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="85" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="86" resource-id="4" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="87" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="88" resource-id="4" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="89" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="90" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="91" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="92" resource-id="4" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="93" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="94" resource-id="4" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="95" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="96" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="97" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="98" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="99" resource-id="4" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="100" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="101" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="102" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="103" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="104" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="105" resource-id="3" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="106" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="107" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="108" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="109" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="110" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="111" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="112" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="113" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="114" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="115" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="116" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="117" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="118" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="119" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="120" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="121" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="122" resource-id="2" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="123" resource-id="1" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="124" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="125" resource-id="5" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="126" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="127" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="128" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="129" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="130" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="131" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="132" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+    <allocation task-id="133" resource-id="0" function="Default:0" responsible="true" load="100.0" />
+  </allocations>
+</project>

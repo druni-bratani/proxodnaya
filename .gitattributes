@@ -1,1 +1,4 @@
 /services/gradlew.bat text eol=crlf
+
+*.pdf binary
+*.xlsx binary
