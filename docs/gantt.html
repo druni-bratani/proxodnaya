@@ -1,0 +1,1878 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Проходная · Диаграмма Ганта · Интерактивный план V2</title>
+<meta name="description" content="Интерактивная диаграмма Ганта проекта «Проходная»: пакеты, операции по часам, исполнители, передачи результата, вехи и критический путь.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317213c'/%3E%3Ctext x='16' y='22' font-family='Segoe UI,sans-serif' font-size='17' font-weight='700' fill='%23fff' text-anchor='middle'%3EП%3C/text%3E%3C/svg%3E">
+<style>:root {
+  color-scheme: light;
+  --font: "Inter", "SF Pro Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bg: #f2f4f9;
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+  --surface-3: #e9edf5;
+  --line: #e3e7ef;
+  --line-2: #ccd4e2;
+  --ink: #16213c;
+  --ink-2: #3a4a6c;
+  --muted: #68779a;
+  --accent: #2f63e8;
+  --accent-soft: rgba(47, 99, 232, .11);
+  --crit: #e2264f;
+  --crit-soft: rgba(226, 38, 79, .16);
+  --ok: #1b7f4b;
+  --grid: rgba(22, 33, 60, .07);
+  --grid-2: rgba(22, 33, 60, .17);
+  --weekend: rgba(22, 33, 60, .04);
+  --guide: rgba(58, 74, 108, .5);
+  --edge-flow: rgba(58, 74, 108, .85);
+  --edge-gate: rgba(58, 74, 108, .85);
+  --edge-crit: #e2264f;
+  --edge-op: #2f63e8;
+  --edge-queue: #7a4fd0;
+  --s1: #4c6de0;
+  --s2: #10a0a0;
+  --s3: #e2a21a;
+  --s4: #8f56d4;
+  --s5: #3c9c6a;
+  --s6: #b4508c;
+  --o0: #3b5bd9;
+  --o1: #7a4fd0;
+  --o2: #0f9c8c;
+  --o3: #e08a14;
+  --o4: #12a0d6;
+  --o5: #6a9a2e;
+  --shadow: 0 1px 2px rgba(22, 33, 60, .04), 0 12px 32px -20px rgba(22, 33, 60, .28);
+  --radius: 14px;
+  --rail: 366px;
+  --row-section: 28px;
+  --row-package: 32px;
+  --row-operation: 26px;
+  --head: 74px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d111c;
+  --surface: #141a29;
+  --surface-2: #181f31;
+  --surface-3: #222b45;
+  --line: #232c44;
+  --line-2: #364262;
+  --ink: #e9eef9;
+  --ink-2: #bcc7de;
+  --muted: #8a98b8;
+  --accent: #7a9bff;
+  --accent-soft: rgba(122, 155, 255, .17);
+  --crit: #ff5578;
+  --crit-soft: rgba(255, 85, 120, .22);
+  --ok: #4cc98a;
+  --grid: rgba(233, 238, 249, .07);
+  --grid-2: rgba(233, 238, 249, .15);
+  --weekend: rgba(233, 238, 249, .035);
+  --guide: rgba(188, 199, 222, .5);
+  --edge-flow: rgba(188, 199, 222, .78);
+  --edge-gate: rgba(188, 199, 222, .78);
+  --edge-crit: #ff5578;
+  --edge-op: #7a9bff;
+  --edge-queue: #b28cff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 16px 36px -22px rgba(0, 0, 0, .75);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+/* ---- Заголовок и сводка ---- */
+.page { max-width: 1900px; margin: 0 auto; padding: 18px 24px 32px; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 10px 24px; margin-bottom: 12px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.intro-row { display: flex; align-items: baseline; gap: 4px 18px; flex-wrap: wrap; margin-top: 4px; }
+h1 { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.15; letter-spacing: -.025em; font-weight: 700; }
+.lede { color: var(--muted); font-size: 14px; }
+.topnav { display: flex; align-items: center; gap: 2px; padding-top: 2px; font-size: 13px; font-weight: 600; }
+.topnav a { padding: 6px 10px; border-radius: 8px; color: var(--ink-2); white-space: nowrap; }
+.topnav a:hover { background: var(--surface-3); color: var(--ink); text-decoration: none; }
+.icon-btn {
+  display: grid; place-items: center; width: 34px; height: 34px; margin-left: 8px;
+  border: 1px solid var(--line-2); border-radius: 9px; background: var(--surface); color: var(--ink-2);
+}
+.icon-btn:hover { background: var(--surface-3); }
+.icon-btn svg { width: 16px; height: 16px; }
+
+.summary { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
+.kpis {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(116px, auto);
+  margin: 0; padding: 8px 6px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.kpi { padding: 4px 16px; border-left: 1px solid var(--line); }
+.kpi:first-child { border-left: 0; }
+.kpi dd { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.kpi dd small { margin-left: 5px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.kpi dt { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.kpi.is-today dd::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); vertical-align: 2px;
+}
+.gates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+.gate {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 12px; min-width: 0;
+  padding: 8px 12px 8px 18px; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+}
+.gate:hover, .gate.is-selected { border-color: var(--accent); background: var(--accent-soft); }
+.gate i { grid-row: span 2; width: 12px; height: 12px; border-radius: 2px; transform: rotate(45deg); background: var(--ink-2); }
+.gate.is-critical i { background: var(--crit); }
+.gate b { align-self: end; padding-top: 2px; font-size: 13px; line-height: 1.3; }
+.gate b span { margin-left: 8px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.gate > span { align-self: start; font-size: 12px; line-height: 1.25; color: var(--muted); }
+
+/* ---- Рабочая область ---- */
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: stretch; }
+.chart-card {
+  display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.push { margin-left: auto; }
+.seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--surface-3); }
+.seg button {
+  height: 30px; padding: 0 12px; border: 0; border-radius: 7px; background: none;
+  font-size: 13px; font-weight: 600; color: var(--ink-2); white-space: nowrap;
+}
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(22, 33, 60, .14); }
+.toggle {
+  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px;
+  border: 1px solid var(--line-2); border-radius: 9px; background: var(--surface); color: var(--ink-2);
+  font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.toggle:hover { border-color: var(--accent); color: var(--accent); }
+.toggle[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.field select {
+  height: 34px; max-width: 250px; padding: 0 30px 0 12px;
+  border: 1px solid var(--line-2); border-radius: 9px; background-color: var(--surface); color: var(--ink-2);
+  font-size: 13px; font-weight: 600; text-overflow: ellipsis; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%23687799' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 12px;
+  appearance: none;
+}
+.field select:hover { border-color: var(--accent); }
+.zoom { display: inline-flex; overflow: hidden; border: 1px solid var(--line-2); border-radius: 9px; background: var(--surface); }
+.zoom button { height: 32px; padding: 0 10px; border: 0; border-left: 1px solid var(--line); background: none; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.zoom button:first-child { border-left: 0; }
+.zoom button:hover:not(:disabled) { background: var(--surface-3); color: var(--ink); }
+
+/* ---- Диаграмма ---- */
+.chart-scroll { position: relative; flex: 1; min-height: 0; overflow: auto; background: var(--surface); scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.chart { --W: 20px; --pad: 12px; --days: 42; --span: calc(var(--pad) * 2 + var(--W) * var(--days)); position: relative; }
+.chead, .crow { display: grid; grid-template-columns: var(--rail) minmax(var(--span), 1fr); }
+.chead { position: sticky; top: 0; z-index: 6; height: var(--head); background: var(--surface-2); border-bottom: 1px solid var(--line-2); }
+.ch-rail {
+  position: sticky; left: 0; z-index: 7; display: flex; align-items: flex-end; padding: 0 14px 9px 40px;
+  background: var(--surface-2); border-right: 1px solid var(--line-2);
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+}
+.ch-time, .cplot {
+  background-repeat: repeat;
+  background-position-x: var(--pad);
+  background-image:
+    repeating-linear-gradient(90deg, var(--grid-2) 0 1px, transparent 1px calc(var(--W) * 7)),
+    repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px var(--W)),
+    repeating-linear-gradient(90deg, transparent 0 calc(var(--W) * 5), var(--weekend) calc(var(--W) * 5) calc(var(--W) * 7));
+}
+.ch-time { position: relative; }
+.month { position: absolute; top: 0; display: flex; align-items: center; height: 22px; padding: 0 8px; border-left: 1px solid var(--line-2); font-size: 12px; font-weight: 700; color: var(--ink-2); white-space: nowrap; overflow: hidden; }
+.day, .week { position: absolute; top: 22px; height: 32px; border-radius: 7px 7px 0 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.day { flex-direction: column; gap: 1px; }
+.day small { font-size: 9.5px; line-height: 1; color: var(--muted); }
+.day b { line-height: 1; font-weight: 600; }
+.day.is-off { color: var(--muted); }
+.day.is-today { background: var(--accent-soft); border-radius: 7px 7px 0 0; color: var(--accent); }
+.day.is-today b { color: var(--accent); }
+.week { border-left: 1px solid var(--line-2); font-weight: 600; white-space: nowrap; }
+.ms { position: absolute; top: 54px; z-index: 2; width: 0; height: 20px; padding: 0; border: 0; background: none; }
+.ms::before { content: ""; position: absolute; top: 0; bottom: 0; left: -54px; right: -6px; }
+.ms i { position: absolute; top: 50%; left: -5.5px; width: 11px; height: 11px; margin-top: -5.5px; border: 2px solid var(--ink-2); border-radius: 2px; background: var(--surface-2); transform: rotate(45deg); transition: transform .12s; }
+.ms.is-critical i { border-color: var(--crit); background: var(--crit); }
+.ms span { position: absolute; top: 0; right: 12px; height: 100%; display: flex; align-items: center; font-size: 11px; font-weight: 700; color: var(--ink-2); }
+.ms:hover i, .ms.is-selected i { transform: rotate(45deg) scale(1.25); }
+.ms:hover span, .ms.is-selected span { color: var(--accent); }
+
+.cbody { position: relative; }
+.crow { position: relative; height: var(--row-package); transition: opacity .16s ease; }
+.crow.kind-section { height: var(--row-section); }
+.crow.kind-operation { height: var(--row-operation); }
+.crail {
+  position: sticky; left: 0; z-index: 3; display: flex; align-items: center;
+  background-color: var(--surface); transition: background-color .12s;
+}
+.crail::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 1px; background: var(--line-2); }
+.cplot { position: relative; border-bottom: 1px solid var(--grid); }
+.cplot::before { content: ""; position: absolute; inset: 0; pointer-events: none; transition: background-color .12s; }
+.crow:hover .cplot::before, .crow.is-near .cplot::before { background-color: var(--accent-soft); }
+.crow:hover .crail, .crow.is-near .crail { background-color: var(--surface-2); }
+.crow.is-selected .cplot::before { background-color: var(--accent-soft); }
+.crow.is-selected .crail { background-color: var(--accent-soft); }
+.crow.is-selected .crail::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; z-index: 2; width: 3px; background: var(--accent); }
+.crow.is-away { opacity: .28; }
+.crow.is-soft { opacity: .55; }
+
+.caret {
+  flex: none; display: grid; place-items: center; width: 26px; height: 100%; padding: 0;
+  border: 0; background: none; color: var(--muted);
+}
+.caret:hover { color: var(--ink); }
+.caret svg { transition: transform .15s; }
+.caret[aria-expanded="true"] svg { transform: rotate(90deg); }
+.caret[aria-expanded="false"] { color: color-mix(in srgb, var(--muted) 80%, transparent); }
+.caret[aria-expanded="false"]:hover { color: var(--ink); }
+.crow-btn {
+  flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 0;
+  border: 0; background: none; text-align: left;
+}
+.avatar {
+  flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: color-mix(in srgb, var(--o, var(--muted)) 26%, var(--surface));
+  color: color-mix(in srgb, var(--o, var(--muted)) 62%, var(--ink));
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0;
+}
+.wbs { flex: none; min-width: 48px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--c) 82%, var(--ink)); }
+.title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; }
+.num { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--c); color: #fff; font-size: 12px; font-weight: 700; }
+
+.kind-section .crail, .kind-section .cplot { background-color: var(--surface-2); background-color: color-mix(in srgb, var(--c) 8%, var(--surface)); }
+.kind-section .crail { box-shadow: inset 0 1px 0 var(--line-2), inset 3px 0 0 var(--c); }
+.kind-section .cplot { box-shadow: inset 0 1px 0 var(--line-2); }
+.kind-section.is-selected .crail::before { background: var(--c); }
+.kind-section .title { font-weight: 700; }
+.kind-operation .crail, .kind-operation .cplot { background-color: var(--surface-2); }
+.kind-operation .crail::before { content: ""; position: absolute; top: 0; bottom: 0; left: 35px; width: 1px; background: color-mix(in srgb, var(--c) 40%, transparent); }
+.crow-btn.is-op { padding-left: 46px; gap: 7px; }
+.crow-btn.is-op .wbs { min-width: 50px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.crow-btn.is-op .title { font-size: 12.5px; font-weight: 400; }
+.meta { flex: none; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--o); }
+
+.sum, .bar, .slack { position: absolute; }
+.sum { top: 50%; z-index: 1; height: 6px; margin-top: -3px; border-radius: 2px; background: var(--c); }
+.sum::before, .sum::after { content: ""; position: absolute; top: 0; width: 3px; height: 10px; border-radius: 0 0 2px 2px; background: var(--c); }
+.sum::before { left: 0; }
+.sum::after { right: 0; }
+.bar {
+  top: 50%; z-index: 1; height: 18px; transform: translateY(-50%); transform-origin: left center;
+  display: flex; align-items: center; justify-content: flex-end; padding: 0 7px;
+  border-radius: 5px; cursor: pointer;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 84%, #fff), var(--c) 64%);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .24);
+  transition: filter .12s, box-shadow .12s;
+}
+[data-theme="dark"] .bar {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 92%, #fff), var(--c) 58%);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+.bar-op { height: 14px; border-radius: 4px; padding: 0 5px; }
+.bar .lbl { overflow: hidden; white-space: nowrap; font-size: 11px; font-weight: 700; color: var(--on, #fff); text-shadow: var(--on-shadow, 0 1px 1px rgba(0, 0, 0, .22)); pointer-events: none; }
+.crow:hover .bar, .crow.is-near .bar { filter: brightness(1.06) saturate(1.05); }
+.slack {
+  top: 50%; z-index: 0; height: 8px; margin-top: -4px; border-radius: 2px;
+  border: 1px dashed color-mix(in srgb, var(--c) 70%, transparent);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 36%, transparent) 0 3px, transparent 3px 7px);
+}
+.is-critical > .cplot > .bar { box-shadow: 0 0 0 1.5px var(--crit), inset 0 -1px 0 rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .24); }
+.is-critical.is-selected > .cplot > .bar { box-shadow: 0 0 0 1.5px var(--crit), 0 0 0 5px var(--crit-soft), inset 0 -1px 0 rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .24); }
+.crow.is-selected:not(.is-critical) > .cplot > .bar { box-shadow: 0 0 0 1.5px var(--accent), 0 0 0 5px var(--accent-soft), inset 0 -1px 0 rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .24); }
+.is-focus-mode .is-critical > .cplot > .bar { --c: var(--crit); --on: #fff; --on-shadow: 0 1px 1px rgba(0, 0, 0, .25); }
+.is-focus-mode .slack { display: none; }
+
+.guides, .edges { position: absolute; top: 0; left: var(--rail); pointer-events: none; }
+.guides { z-index: 0; }
+.edges { z-index: 2; }
+.g-month { stroke: var(--line-2); }
+.g-gate { stroke: var(--guide); stroke-dasharray: 3 4; }
+.g-gate.is-critical { stroke: var(--crit); stroke-opacity: .6; }
+.g-gate.is-on { stroke: var(--accent); stroke-width: 2; stroke-dasharray: none; }
+.g-today { stroke: var(--accent); stroke-width: 1.5; }
+.edge { fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.e-flow { stroke: var(--edge-flow); }
+.e-gate { stroke: var(--edge-gate); stroke-dasharray: 4 3; }
+.e-crit { stroke: var(--edge-crit); }
+.e-op { stroke: var(--edge-op); }
+.e-queue { stroke: var(--edge-queue); stroke-dasharray: 4 3; }
+.edge.is-hot { stroke-width: 2.25; }
+
+.chart.is-intro .bar { animation: grow-bar .55s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i) * 24ms); }
+.chart.is-intro .sum { animation: grow-sum .55s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i) * 24ms); }
+@keyframes grow-bar { from { transform: translateY(-50%) scaleX(0); } }
+@keyframes grow-sum { from { transform: scaleX(0); } }
+
+/* ---- Легенда ---- */
+.legend {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 14px;
+  border-top: 1px solid var(--line); background: var(--surface-2);
+  font-size: 12px; color: var(--muted);
+}
+.legend span, .legend-btn { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.legend-btn { padding: 0; border: 0; background: none; color: var(--muted); font-size: 12px; }
+.legend-btn:hover, .legend-btn[aria-pressed="true"] { color: var(--ink); }
+.sw { flex: none; width: 14px; height: 8px; border-radius: 3px; background: var(--c, var(--s4)); }
+.sw-crit { background: var(--s4); box-shadow: 0 0 0 1.5px var(--crit); }
+.dia { flex: none; width: 9px; height: 9px; border-radius: 1.5px; transform: rotate(45deg); background: var(--ink-2); }
+.arrow { flex: none; position: relative; width: 16px; height: 2px; background: var(--edge-flow); }
+.arrow::after { content: ""; position: absolute; top: -3px; right: -1px; border: 4px solid transparent; border-right: 0; border-left: 5px solid var(--edge-flow); }
+.vline { flex: none; width: 0; height: 12px; border-left: 2px solid var(--accent); }
+
+/* ---- Панель деталей ---- */
+.inspector {
+  position: relative; min-width: 0; overflow: auto; padding: 18px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  scrollbar-width: thin;
+}
+.inspector h2 { margin: 4px 0 10px; font-size: 18px; line-height: 1.25; letter-spacing: -.015em; }
+.inspector h3 { margin: 16px 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.inspector p, .inspector li { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.owner { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+.owner .avatar { width: 30px; height: 30px; font-size: 11px; }
+.owner .who { display: flex; flex-direction: column; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+.owner small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 10px 0; font-size: 13px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; color: var(--ink); }
+.pills { margin: 10px 0 6px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+  background: var(--surface-3); color: var(--ink-2); font-size: 12px; font-weight: 700;
+}
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill-crit { background: var(--crit-soft); color: var(--crit); }
+.pill-ok { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+.text-crit { color: var(--crit); }
+.note { margin-top: 6px; font-size: 12px; color: var(--muted) !important; }
+.ref { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-align: left; }
+.ref b { font-weight: 700; }
+.ref:hover { text-decoration: underline; }
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { display: flex; flex-direction: column; gap: 1px; padding: 6px 0; border-top: 1px solid var(--line); }
+.list li:first-child { padding-top: 0; border-top: 0; }
+.list li:last-child { padding-bottom: 0; }
+.list small { font-size: 12px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.btn {
+  display: inline-flex; align-items: center; height: 32px; padding: 0 12px;
+  border: 1px solid var(--line-2); border-radius: 9px; background: var(--surface);
+  color: var(--ink-2); font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.btn:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+.hints { margin: 0; padding: 0; list-style: none; }
+.hints li { position: relative; padding: 5px 0 5px 26px; }
+.hints .sw, .hints .dia, .hints .caret-icon { position: absolute; top: 12px; left: 2px; display: inline-flex; color: var(--muted); }
+.block { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.block-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.block-head h3 { margin-top: 0; }
+.chip {
+  height: 24px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: 999px;
+  background: var(--surface); color: var(--accent); font-size: 12px; font-weight: 700; white-space: nowrap;
+}
+.chip:hover, .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.route { display: flex; flex-wrap: wrap; align-items: center; margin-top: 8px !important; }
+.flow-arrow { padding: 0 5px; color: var(--muted); }
+.routes summary { color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; }
+.routes ol { margin: 8px 0 0; padding: 0; list-style: none; }
+.routes li { padding: 3px 0; }
+.route-btn { display: flex; flex-wrap: wrap; align-items: center; width: 100%; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); text-align: left; }
+.route-btn:hover { border-color: var(--accent); }
+.route-btn.is-active { border-color: var(--accent); background: var(--accent-soft); }
+.route-btn .ref { color: var(--ink-2); }
+.inspector-close { display: none; }
+
+/* ---- Загрузка и подвал ---- */
+.load-card { margin-top: 14px; padding: 16px 18px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.load-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.load-head h2 { font-size: 16px; letter-spacing: -.01em; }
+.load-head p { font-size: 12.5px; color: var(--muted); }
+.load-scroll { overflow-x: auto; }
+.load {
+  display: grid; grid-template-columns: 190px repeat(var(--weeks, 6), minmax(96px, 1fr)) 76px;
+  gap: 6px 8px; align-items: center; min-width: 920px; font-size: 12.5px;
+}
+.load-h { font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; white-space: nowrap; }
+.load-who { display: flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+.load-cell { position: relative; height: 26px; overflow: hidden; border-radius: 7px; background: var(--surface-3); }
+.load-cell i { position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--v) * 100%); border-radius: 7px; background: var(--o); opacity: .4; }
+.load-cell span { position: relative; display: block; line-height: 26px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+.load-cell.is-empty span { font-weight: 500; color: var(--muted); }
+.load-total { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.footer { display: flex; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+
+.tooltip {
+  position: fixed; top: 0; left: 0; z-index: 60; max-width: 300px; padding: 10px 12px;
+  border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface);
+  box-shadow: 0 14px 34px -10px rgba(22, 33, 60, .4);
+  font-size: 12.5px; line-height: 1.45; color: var(--ink-2); pointer-events: none;
+}
+.tooltip b { display: block; margin-bottom: 3px; color: var(--ink); font-size: 13px; }
+.tooltip .crit { color: var(--crit); font-weight: 700; }
+
+/* ---- Узкие экраны ---- */
+@media (max-width: 1460px) {
+  :root { --rail: 308px; }
+  .workspace { grid-template-columns: minmax(0, 1fr) 310px; }
+}
+@media (max-width: 1280px) {
+  .summary { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1100px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .inspector {
+    position: fixed; top: 12px; right: 12px; bottom: 12px; z-index: 45; width: min(380px, calc(100vw - 24px));
+    padding: 20px; transform: translateX(calc(100% + 32px)); transition: transform .2s ease;
+  }
+  .inspector.is-open { transform: none; }
+  .inspector-close {
+    position: absolute; top: 10px; right: 10px; z-index: 2; display: grid; place-items: center;
+    width: 30px; height: 30px; border: 0; border-radius: 8px; background: var(--surface-3); color: var(--ink-2);
+  }
+  .inspector-close::before { content: "✕"; font-size: 13px; }
+}
+@media (max-width: 760px) {
+  :root { --rail: 236px; }
+  .page { padding: 14px 12px 28px; }
+  .intro { grid-template-columns: minmax(0, 1fr); }
+  .topnav a:not(:first-of-type) { display: none; }
+  .kpis { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi:nth-child(3) { border-left: 0; }
+  .kpi:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .gates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .avatar { display: none; }
+  .ch-rail { padding-left: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+@media print {
+  .topnav, .toolbar, .legend, .inspector, .load-card, .footer, .tooltip { display: none !important; }
+  body { background: #fff; }
+  :root { --rail: 340px; }
+  .page { max-width: none; padding: 0; }
+  .summary { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 10px; }
+  .kpis, .gates { box-shadow: none; }
+  .kpis { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); }
+  .kpi { border-top: 0 !important; }
+  .kpi:nth-child(3) { border-left: 1px solid var(--line) !important; }
+  .gates { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .avatar { display: grid; }
+  .intro { grid-template-columns: minmax(0, 1fr) auto; }
+  .kpi dd small, .kpi dt, .gate > span { color: #000; }
+  .workspace { display: block; height: auto !important; }
+  .chart-card { overflow: visible; border: 0; box-shadow: none; }
+  .chart-scroll { overflow: visible; }
+  .crow, .chead { break-inside: avoid; }
+  .cplot::before { display: none; }
+}
+@page { size: A4 landscape; margin: 10mm; }
+
+/* повторяющиеся задачи (летучки, статусы) — пунктирная рамка и штриховка */
+.bar-recur { border: 1.5px dashed currentColor; background-image: repeating-linear-gradient(45deg, transparent 0 4px, rgba(255,255,255,.35) 4px 6px); opacity: .85; }
+
+#callinfo{display:flex;gap:8px 20px;align-items:center;padding:10px 16px;background:var(--surface-3);color:var(--ink);font-size:13px;flex-wrap:wrap}
+#callinfo a{font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#callinfo a:last-child{margin-left:auto}
+.seg [data-level=calls]{color:var(--accent);font-weight:700}
+.seg [data-level=calls][aria-pressed=true]{background:#204ed4;color:white}
+.calltime{font-size:12px;font-weight:650;position:absolute;top:50%;transform:translateY(-50%);background:var(--surface);color:var(--ink);padding:1px 4px;pointer-events:none;white-space:nowrap;z-index:2}
+.bar.bar-recur{border:2px dashed var(--accent);border-radius:3px;min-width:12px;height:18px;opacity:1;background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
+.calls-mode .crow-btn.is-op{padding-left:12px}.calls-mode .crow-btn.is-op .title{font-weight:600;font-size:14px}
+@media(max-width:740px){#callstats{order:3;font-size:11px}.calls-mode .crow-btn.is-op .wbs{display:none}.calls-mode .crow-btn.is-op .title{font-size:12px}}
+.calls-mode .kind-operation:not(.is-selected) .crail::before{display:none}
+ #pull{display:none}</style>
+</head>
+<body>
+<main class="page">
+  <section class="intro">
+    <div>
+      <p class="eyebrow">Интерактивный план · рабочий план</p>
+      <div class="intro-row">
+        <h1>Диаграмма Ганта проекта «Проходная»</h1>
+        <p class="lede" id="lede"></p>
+      </div>
+    </div>
+    <nav class="topnav" aria-label="Ссылки проекта">
+      <a href="kanban.html" target="_blank" rel="noopener">Канбан</a>
+      <a href="https://github.com/orgs/druni-bratani/projects/1/views/8" target="_blank" rel="noopener">GitHub Projects</a>
+      <a href="https://github.com/druni-bratani/proxodnaya/blob/main/docs/schedule.md" target="_blank" rel="noopener">Расписание</a>
+      <button type="button" class="icon-btn" id="theme" aria-label="Переключить тему"></button>
+    </nav>
+  </section>
+
+  <section class="summary" aria-label="Показатели плана">
+    <dl class="kpis" id="kpis"></dl>
+    <div class="gates" id="gates" role="group" aria-label="Вехи"></div>
+  </section>
+
+  <section class="workspace">
+    <div class="chart-card">
+      <div class="toolbar" role="toolbar" aria-label="Управление диаграммой">
+        <div class="group">
+          <div class="seg" role="group" aria-label="Уровень детализации">
+            <button type="button" data-level="packages" aria-pressed="true">Пакеты</button>
+            <button type="button" data-level="operations" aria-pressed="false">Операции</button>
+            <button type="button" data-level="calls" aria-pressed="false">Созвоны</button>
+          </div>
+        </div>
+        <div class="group">
+          <div class="seg" role="group" aria-label="Раскраска полос">
+            <button type="button" data-lens="section" aria-pressed="true">Разделы</button>
+            <button type="button" data-lens="owner" aria-pressed="false">Исполнители</button>
+          </div>
+          <label class="field">
+            <span class="visually-hidden">Исполнитель</span>
+            <select id="owner"><option value="">Все исполнители</option></select>
+          </label>
+        </div>
+        <div class="group push">
+          <button type="button" class="toggle" id="critical" aria-pressed="false"><i class="sw sw-crit" aria-hidden="true"></i>Критический путь</button>
+          <button type="button" class="toggle" id="links" aria-pressed="true">Связи</button>
+          <button type="button" class="toggle" id="handoffs" aria-pressed="false" hidden>Все передачи</button>
+          <div class="zoom" role="group" aria-label="Масштаб">
+            <button type="button" id="zoom-out" aria-label="Уменьшить">−</button>
+            <button type="button" id="zoom-fit">Сброс</button>
+            <button type="button" id="zoom-in" aria-label="Увеличить">+</button>
+          </div>
+          <button type="button" class="toggle" id="pull" title="Забрать свежие данные из репозитория">Подтянуть из GitHub</button>
+        </div>
+      </div>
+      <div id="callinfo"><a href="#calls" id="showcalls">Созвоны</a><span id="callstats"></span><a href="kanban.html#1">Протоколы ↗</a></div>
+      <div class="chart-scroll" id="scroll" tabindex="0" aria-label="Диаграмма Ганта">
+        <div class="chart">
+          <div class="chead" id="chead"></div>
+          <div class="cbody" id="cbody"></div>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <aside class="inspector" id="inspector" aria-live="polite" aria-label="Детали выбранной работы">
+      <button type="button" class="inspector-close" id="inspector-close" aria-label="Закрыть панель деталей"></button>
+      <div id="inspector-body"></div>
+    </aside>
+  </section>
+
+  <section class="load-card" aria-labelledby="load-title">
+    <div class="load-head">
+      <h2 id="load-title">Загрузка исполнителей по неделям</h2>
+      <p id="load-note"></p>
+    </div>
+    <div class="load-scroll"><div class="load" id="load"></div></div>
+  </section>
+
+  <footer class="footer">
+    <p id="footer-note"></p>
+    <p>Источник дат — <a href="https://github.com/druni-bratani/proxodnaya/blob/main/docs/schedule.md" target="_blank" rel="noopener">435,75 ч по PERT + 47 ч на отчёты + 2,25 ч на встречи последней недели</a>, актуальные сроки ведёт <a href="https://github.com/orgs/druni-bratani/projects/1/views/8" target="_blank" rel="noopener">доска команды</a>.</p>
+  </footer>
+</main>
+
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+<script>// Снимок плана для диаграммы Ганта. Сгенерирован sync-data.mjs — не редактировать вручную.
+(function (root) {
+  'use strict';
+  root.PLAN_DATA = {
+    meta: {"project":"Проходная","generated":"2026-12-15","repository":"https://github.com/druni-bratani/proxodnaya","sources":["docs/project-backlog.csv","docs/work-plan.csv"]},
+    window: {"from":"10:00","to":"16:00"},
+    team: [
+      {"name":"Бедоев Алан","role":"PM, QA"},
+      {"name":"Попов Кирилл","role":"Backend, DevOps"},
+      {"name":"Антоненко Илья","role":"Backend, QA"},
+      {"name":"Лавров Мирослав","role":"ML, frontend"},
+      {"name":"Грановский Марк","role":"Frontend"},
+      {"name":"Квитко Дмитрий","role":"Аналитик, QA frontend"},
+    ],
+    cards: [
+      {"type":"section","wbs":"1","title":"Управление проектом","parent":null,"owner":"Бедоев Алан","participants":"","start":"2026-11-09","finish":"2026-12-18","blockers":[],"result":"","issue":1},
+      {"type":"package","wbs":"1.1","title":"Инициация и планирование","parent":"1","owner":"Бедоев Алан","participants":"Вся команда","start":"2026-11-09","finish":"2026-11-15","blockers":[],"result":"Устав, границы MVP, ИСР, план и исходные даты зафиксированы","issue":2},
+      {"type":"package","wbs":"1.2","title":"Управление выполнением работ","parent":"1","owner":"Бедоев Алан","participants":"Вся команда","start":"2026-11-09","finish":"2026-12-18","blockers":[],"result":"Статусы, риски, трудозатраты и изменения доступны для сверки","issue":3},
+      {"type":"package","wbs":"1.3","title":"Закрытие проекта","parent":"1","owner":"Бедоев Алан","participants":"Вся команда","start":"2026-12-14","finish":"2026-12-18","blockers":["5.1"],"result":"Ретроспектива, итоговый комплект и итоги защиты сохранены","issue":4},
+      {"type":"section","wbs":"2","title":"Инфраструктура и DevOps","parent":null,"owner":"Попов Кирилл","participants":"","start":"2026-11-09","finish":"2026-11-29","blockers":[],"result":"","issue":5},
+      {"type":"package","wbs":"2.1","title":"Git-репозиторий и правила работы","parent":"2","owner":"Попов Кирилл","participants":"Бедоев Алан","start":"2026-11-09","finish":"2026-11-15","blockers":[],"result":"Репозиторий доступен команде, правила веток и PR описаны","issue":6},
+      {"type":"package","wbs":"2.2","title":"Локальное окружение","parent":"2","owner":"Попов Кирилл","participants":"Антоненко Илья, Лавров Мирослав, Грановский Марк","start":"2026-11-09","finish":"2026-11-22","blockers":[],"result":"Компоненты запускаются по инструкции, тестовые настройки и БД проверены","issue":7},
+      {"type":"package","wbs":"2.3","title":"Непрерывная интеграция","parent":"2","owner":"Попов Кирилл","participants":"Антоненко Илья, Лавров Мирослав, Грановский Марк","start":"2026-11-16","finish":"2026-11-22","blockers":["2.1"],"result":"Проверки backend, клиента и CV прогоняются на PR","issue":8},
+      {"type":"package","wbs":"2.4","title":"Тестовый сервер, CD и HTTPS","parent":"2","owner":"Попов Кирилл","participants":"Бедоев Алан, Антоненко Илья","start":"2026-11-16","finish":"2026-11-29","blockers":["2.1"],"result":"На M2 подтверждён минимальный путь CD, к завершению готовы HTTPS, smoke и проверка отката","issue":9},
+      {"type":"section","wbs":"3","title":"Аналитика и проектирование продукта","parent":null,"owner":"Квитко Дмитрий","participants":"","start":"2026-11-09","finish":"2026-11-22","blockers":[],"result":"","issue":10},
+      {"type":"package","wbs":"3.1","title":"Формирование требований","parent":"3","owner":"Квитко Дмитрий","participants":"Бедоев Алан, Попов Кирилл, Лавров Мирослав","start":"2026-11-09","finish":"2026-11-22","blockers":[],"result":"Сценарии, правила, требования к CV, критерии приёмки и DoD согласованы","issue":11},
+      {"type":"package","wbs":"3.2","title":"Архитектура и интерфейсы","parent":"3","owner":"Попов Кирилл","participants":"Антоненко Илья, Лавров Мирослав, Грановский Марк, Квитко Дмитрий","start":"2026-11-16","finish":"2026-11-22","blockers":[],"result":"Схема компонентов, контракты и прототипы согласованы на M2","issue":12},
+      {"type":"section","wbs":"4","title":"Разработка функциональных модулей","parent":null,"owner":"Попов Кирилл","participants":"","start":"2026-11-16","finish":"2026-12-13","blockers":[],"result":"","issue":13},
+      {"type":"package","wbs":"4.1","title":"Рабочие и допуски","parent":"4","owner":"Антоненко Илья","participants":"Попов Кирилл, Грановский Марк, Квитко Дмитрий","start":"2026-11-23","finish":"2026-11-29","blockers":["3.1","3.2"],"result":"Рабочего можно создать, выдать допуск и проверить отзыв","issue":14},
+      {"type":"package","wbs":"4.2","title":"Приложение рабочего и QR-пропуск","parent":"4","owner":"Лавров Мирослав","participants":"Попов Кирилл, Антоненко Илья, Квитко Дмитрий","start":"2026-11-23","finish":"2026-12-06","blockers":["3.1","3.2"],"result":"Действующий QR показывается без сети телефона. Просрочка и повтор отклоняются","issue":15},
+      {"type":"package","wbs":"4.3-ML","title":"Обучение и оценка CV-модели","parent":"4","owner":"Лавров Мирослав","participants":"Антоненко Илья","start":"2026-11-16","finish":"2026-11-29","blockers":[],"result":"Baseline и итоговая версия переданы. Условия, FAR, FRR, liveness и ограничения зафиксированы","issue":16},
+      {"type":"package","wbs":"4.3","title":"Сервис проверки лица","parent":"4","owner":"Лавров Мирослав","participants":"Попов Кирилл, Антоненко Илья, Бедоев Алан","start":"2026-11-23","finish":"2026-12-06","blockers":["3.1","3.2"],"result":"Проверки регистрации, совпадения, живости и контролируемого отказа проходят на стенде","issue":17},
+      {"type":"package","wbs":"4.4","title":"Киоск проходной","parent":"4","owner":"Лавров Мирослав","participants":"Попов Кирилл, Антоненко Илья, Бедоев Алан","start":"2026-11-30","finish":"2026-12-06","blockers":["2.4","4.1","4.3-ML"],"result":"Киоск принимает QR и кадр. Сервер отдаёт итог, журнал отражает вход, выход и отказ","issue":18},
+      {"type":"package","wbs":"4.5","title":"Смены и учёт рабочего времени","parent":"4","owner":"Антоненко Илья","participants":"Грановский Марк, Квитко Дмитрий, Бедоев Алан","start":"2026-11-30","finish":"2026-12-06","blockers":["4.1"],"result":"Назначение смены и интервалы входа-выхода проверены, неполные записи помечены","issue":19},
+      {"type":"package","wbs":"4.6","title":"Панель администратора и отчётность","parent":"4","owner":"Грановский Марк","participants":"Антоненко Илья, Квитко Дмитрий","start":"2026-11-30","finish":"2026-12-13","blockers":["4.1"],"result":"Присутствие, фильтры журнала и табель сверены со сквозным сценарием","issue":20},
+      {"type":"section","wbs":"5","title":"Комплексное тестирование и подготовка к защите","parent":null,"owner":"Бедоев Алан","participants":"","start":"2026-11-24","finish":"2026-12-18","blockers":[],"result":"","issue":21},
+      {"type":"package","wbs":"5.1","title":"Сквозное тестирование и регресс","parent":"5","owner":"Бедоев Алан","participants":"Вся команда","start":"2026-12-07","finish":"2026-12-13","blockers":["4.2","4.3","4.4","4.5"],"result":"Проверены полный проход, отказы, роли, время и журнал. Финальный прогон после передачи панели","issue":22},
+      {"type":"package","wbs":"5.2","title":"Документация и демонстрация","parent":"5","owner":"Квитко Дмитрий","participants":"Бедоев Алан, Попов Кирилл, Лавров Мирослав, вся команда","start":"2026-12-14","finish":"2026-12-18","blockers":["4.6","5.1","5.3"],"result":"Инструкции доступны, сценарий защиты проверен, репетиция пройдена","issue":23},
+      {"type":"package","wbs":"5.3","title":"Реестр рисков и план реагирования","parent":"5","owner":"Бедоев Алан","participants":"Вся команда","start":"2026-11-24","finish":"2026-11-24","blockers":["3.2"],"result":"Реестр рисков с RBS, матрицей 5×5 и планом реагирования ТОП-5 зафиксирован в репозитории","issue":123},
+      {"type":"milestone","wbs":"M1","title":"Устав, ИСР, план и репозиторий","parent":null,"owner":"Бедоев Алан","participants":"","start":"2026-11-15","finish":"2026-11-15","blockers":["1.1","2.1"],"result":"Проверены результаты пакетов 1.1,2.1","issue":24},
+      {"type":"milestone","wbs":"M2","title":"Требования, архитектура и минимальный CD","parent":null,"owner":"Бедоев Алан","participants":"","start":"2026-11-22","finish":"2026-11-22","blockers":["2.3","3.1","3.2"],"result":"Проверены результаты пакетов 2.3,3.1,3.2","issue":25},
+      {"type":"milestone","wbs":"M3","title":"Функциональность MVP","parent":null,"owner":"Бедоев Алан","participants":"","start":"2026-12-13","finish":"2026-12-13","blockers":["4.6","5.1"],"result":"Проверены результаты пакетов 4.6,5.1","issue":26},
+      {"type":"milestone","wbs":"M4","title":"Защита проекта","parent":null,"owner":"Бедоев Алан","participants":"","start":"2026-12-18","finish":"2026-12-18","blockers":["1.3","5.2"],"result":"Проверены результаты пакетов 1.3,5.2","issue":27},
+      {"type":"section","wbs":"ЛР","title":"Лабораторные работы","parent":null,"owner":"Бедоев Алан","participants":"","start":"2026-11-09","finish":"2026-12-12","blockers":[],"result":"","issue":null},
+      {"type":"package","wbs":"ЛР.1","title":"Отчёты лабораторных работ","parent":"ЛР","owner":"Бедоев Алан","participants":"Вся команда","start":"2026-11-09","finish":"2026-12-12","blockers":[],"result":"Отчёты ЛР1–14 оформлены в docs/ и защищены по шагам","issue":null},
+    ],
+    operations: [
+      {"wbs":"1.1.1","parent":"1.1","title":"Составить устав и критерии защиты","owner":"Бедоев Алан","hours":4,"start":"2026-11-09T10:00","finish":"2026-11-09T14:00","inputs":[],"result":"Цель, ограничения, риск и критерии успеха в уставе проекта.","slack":32,"queue":null,"issue":28},
+      {"wbs":"1.1.2","parent":"1.1","title":"Собрать границы MVP и матрицу владельцев","owner":"Квитко Дмитрий","hours":4,"start":"2026-11-09T10:00","finish":"2026-11-09T14:00","inputs":[],"result":"Список сценариев MVP с владельцами и явными исключениями.","slack":31,"queue":null,"issue":29},
+      {"wbs":"2.1.1","parent":"2.1","title":"Подготовить репозиторий и доступы","owner":"Попов Кирилл","hours":3,"start":"2026-11-09T10:00","finish":"2026-11-09T13:00","inputs":[],"result":"Репозиторий, матрица прав и организация каталогов.","slack":32,"queue":null,"issue":39},
+      {"wbs":"2.1.2","parent":"2.1","title":"Записать политику веток и ревью","owner":"Попов Кирилл","hours":2,"start":"2026-11-09T13:00","finish":"2026-11-09T15:00","inputs":["2.1.1"],"result":"Порядок работы с основными ветками, PR и approve.","slack":35,"queue":"2.1.1","issue":40},
+      {"wbs":"2.2.2","parent":"2.2","title":"Собрать образ Python CV","owner":"Лавров Мирослав","hours":4,"start":"2026-11-09T13:00","finish":"2026-11-10T11:00","inputs":["2.1.1"],"result":"Контейнер CV загружается в локальном окружении и отдаёт health.","slack":32,"queue":null,"issue":44},
+      {"wbs":"2.2.3","parent":"2.2","title":"Подключить локальный dev-сервер фронтенда","owner":"Грановский Марк","hours":4,"start":"2026-11-09T13:00","finish":"2026-11-10T11:00","inputs":["2.1.1"],"result":"Запуск панели, киоска и экрана рабочего с заглушками.","slack":49,"queue":null,"issue":45},
+      {"wbs":"2.2.4","parent":"2.2","title":"Подготовить PostgreSQL и миграции","owner":"Антоненко Илья","hours":5,"start":"2026-11-09T13:00","finish":"2026-11-10T12:00","inputs":["2.1.1"],"result":"Пустая тестовая БД поднимается, миграции применяются повторяемо.","slack":40,"queue":null,"issue":46},
+      {"wbs":"1.1.3","parent":"1.1","title":"Свести ИСР, оценки и вехи","owner":"Бедоев Алан","hours":4,"start":"2026-11-09T14:00","finish":"2026-11-10T12:00","inputs":["1.1.1","1.1.2"],"result":"Пакеты, зависимости и контрольные точки в реестре плана.","slack":32,"queue":"1.1.1","issue":30},
+      {"wbs":"3.1.1","parent":"3.1","title":"Собрать роли и матрицу полномочий","owner":"Квитко Дмитрий","hours":4,"start":"2026-11-09T14:00","finish":"2026-11-10T12:00","inputs":[],"result":"Таблица «рабочий / охрана / администратор» и допустимые действия.","slack":31,"queue":"1.1.2","issue":57},
+      {"wbs":"2.1.3","parent":"2.1","title":"Проверить правила защиты веток","owner":"Попов Кирилл","hours":2,"start":"2026-11-09T15:00","finish":"2026-11-10T11:00","inputs":["2.1.2"],"result":"Описание правил ревью и обязательных проверок; проверки CI подключаются на 2.3.","slack":35,"queue":"2.1.2","issue":41},
+      {"wbs":"1.2.6.1","parent":"1.2","title":"Провести статус команды недели 09.11–15.11","owner":"Бедоев Алан","hours":1,"start":"2026-11-09T15:00","finish":"2026-11-09T16:00","inputs":["1.1.1"],"result":"Протокол статуса: сделано, планы, препятствия, решения PM.","slack":91,"queue":"1.1.1","issue":null},
+      {"wbs":"2.2.1","parent":"2.2","title":"Описать запуск Java API и Compose","owner":"Попов Кирилл","hours":5,"start":"2026-11-10T11:00","finish":"2026-11-10T16:00","inputs":["2.1.1"],"result":"Compose запускает сервер и проверяемый health endpoint.","slack":41,"queue":"2.1.3","issue":43},
+      {"wbs":"1.1.4","parent":"1.1","title":"Сверить план с критериями защиты","owner":"Квитко Дмитрий","hours":2,"start":"2026-11-10T12:00","finish":"2026-11-10T14:00","inputs":["1.1.3"],"result":"Проверенная комплектность артефактов к M1.","slack":32,"queue":"3.1.1","issue":31},
+      {"wbs":"2.1.4","parent":"2.1","title":"Подготовить шаблоны карточки и PR","owner":"Бедоев Алан","hours":2,"start":"2026-11-10T12:00","finish":"2026-11-10T14:00","inputs":["2.1.1"],"result":"Шаблоны с результатом, предшественником и способом приёмки.","slack":32,"queue":"1.1.3","issue":42},
+      {"wbs":"3.1.3","parent":"3.1","title":"Разобрать правила допуска и смен","owner":"Антоненко Илья","hours":5,"start":"2026-11-10T12:00","finish":"2026-11-11T11:00","inputs":["3.1.1"],"result":"Таблица допусков, смен и причин отказа для сценариев аналитика.","slack":40,"queue":"2.2.4","issue":59},
+      {"wbs":"3.1.5","parent":"3.1","title":"Определить метрики и условия проверки CV","owner":"Лавров Мирослав","hours":4,"start":"2026-11-10T12:00","finish":"2026-11-10T16:00","inputs":["3.1.1"],"result":"Методика расчёта FAR/FRR, сбора контрольных примеров и измерения задержки.","slack":31,"queue":"2.2.2","issue":61},
+      {"wbs":"1.2.3","parent":"1.2","title":"Завести реестр рисков CV и интеграции","owner":"Бедоев Алан","hours":3,"start":"2026-11-10T14:00","finish":"2026-11-11T11:00","inputs":["1.1.1"],"result":"Риск, владелец, сигнал и действие по каждому сценарию.","slack":91,"queue":"2.1.4","issue":34},
+      {"wbs":"3.1.2","parent":"3.1","title":"Расписать сценарии прохода и администрирования","owner":"Квитко Дмитрий","hours":8,"start":"2026-11-10T14:00","finish":"2026-11-11T16:00","inputs":["3.1.1"],"result":"Шаги, входы, выходы и ошибки для регистрации, входа и выхода.","slack":40,"queue":"1.1.4","issue":58},
+      {"wbs":"1.2.1","parent":"1.2","title":"Настроить ритм статусов и правило эскалации","owner":"Бедоев Алан","hours":2,"start":"2026-11-11T11:00","finish":"2026-11-11T13:00","inputs":["1.1.1"],"result":"Шаблон статуса и порядок эскалации блокировок.","slack":91,"queue":"1.2.3","issue":32},
+      {"wbs":"3.1.6","parent":"3.1","title":"Записать требования безопасности и хранения","owner":"Попов Кирилл","hours":3,"start":"2026-11-11T11:00","finish":"2026-11-11T14:00","inputs":["3.1.3","3.1.5"],"result":"Принципы доступа, хранения, удаления данных и аудита.","slack":40,"queue":"2.2.1","issue":62},
+      {"wbs":"2.2.5","parent":"2.2","title":"Свести .env.example и порядок запуска","owner":"Попов Кирилл","hours":2,"start":"2026-11-11T14:00","finish":"2026-11-11T16:00","inputs":["2.2.1","2.2.2","2.2.3","2.2.4"],"result":"Список параметров без секретов и проверенная команда запуска.","slack":40,"queue":"3.1.6","issue":47},
+      {"wbs":"3.1.4","parent":"3.1","title":"Выдать приёмочные сценарии и DoD","owner":"Квитко Дмитрий","hours":5,"start":"2026-11-12T10:00","finish":"2026-11-12T15:00","inputs":["3.1.2","3.1.3"],"result":"Матрица требований и проверок с ожидаемыми результатами.","slack":51,"queue":"3.1.2","issue":60},
+      {"wbs":"1.2.2","parent":"1.2","title":"Определить учёт трудозатрат","owner":"Квитко Дмитрий","hours":2,"start":"2026-11-12T15:00","finish":"2026-11-13T11:00","inputs":["1.1.2"],"result":"Раздельные поля плановых и фактических часов на доске.","slack":51,"queue":"3.1.4","issue":33},
+      {"wbs":"1.2.4","parent":"1.2","title":"Подготовить шаблон PV EV AC","owner":"Бедоев Алан","hours":2,"start":"2026-11-13T11:00","finish":"2026-11-13T13:00","inputs":["1.1.4","1.2.2"],"result":"Таблица контрольного среза с формулами и правилами оценки.","slack":81,"queue":"1.2.1","issue":35},
+      {"wbs":"1.2.5","parent":"1.2","title":"Описать процедуру изменения требований","owner":"Квитко Дмитрий","hours":2,"start":"2026-11-13T11:00","finish":"2026-11-13T13:00","inputs":["1.1.4"],"result":"Шаблон запроса с влиянием на срок, объём и ответственного.","slack":51,"queue":"1.2.2","issue":36},
+      {"wbs":"3.2.1","parent":"3.2","title":"Спроектировать сущности и OpenAPI ядра","owner":"Попов Кирилл","hours":8,"start":"2026-11-16T10:00","finish":"2026-11-17T12:00","inputs":["3.1.2","3.1.3"],"result":"ER-схема и черновик OpenAPI для API допуска, смен и событий.","slack":16,"queue":"2.2.5","issue":63},
+      {"wbs":"3.2.2","parent":"3.2","title":"Зафиксировать контракт Java–CV","owner":"Лавров Мирослав","hours":4,"start":"2026-11-16T10:00","finish":"2026-11-16T14:00","inputs":["3.1.5"],"result":"Структуры запроса и ответа, таймаут и словарь отказов.","slack":1,"queue":"3.1.5","issue":64},
+      {"wbs":"3.2.3","parent":"3.2","title":"Спроектировать прототипы киоска и PWA рабочего","owner":"Грановский Марк","hours":6,"start":"2026-11-16T10:00","finish":"2026-11-16T16:00","inputs":["3.1.2"],"result":"Прототипы киоска, телефона и админ-панели с состояниями ошибок.","slack":24,"queue":"2.2.3","issue":65},
+      {"wbs":"4.3-ML.1","parent":"4.3-ML","title":"Подготовить датасет лиц стенда","owner":"Лавров Мирослав","hours":5,"start":"2026-11-16T14:00","finish":"2026-11-17T13:00","inputs":["3.1.5"],"result":"Обезличенный манифест splits, параметры baseline и его метрики.","slack":1,"queue":"3.2.2","issue":78},
+      {"wbs":"1.2.6.2","parent":"1.2","title":"Провести статус команды недели 16.11–22.11","owner":"Бедоев Алан","hours":1,"start":"2026-11-16T15:00","finish":"2026-11-16T16:00","inputs":["1.2.6.1"],"result":"Протокол статуса: сделано, планы, препятствия, решения PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"3.2.3.2","parent":"3.2","title":"Спроектировать прототипы панели и экрана смен","owner":"Грановский Марк","hours":6,"start":"2026-11-17T10:00","finish":"2026-11-17T16:00","inputs":["3.2.3"],"result":"Прототипы киоска, телефона и админ-панели с состояниями ошибок.","slack":24,"queue":"2.2.3","issue":null},
+      {"wbs":"2.3.1","parent":"2.3","title":"Подключить сборку Java и unit-тесты в CI","owner":"Попов Кирилл","hours":4,"start":"2026-11-17T12:00","finish":"2026-11-17T16:00","inputs":["2.2.1","2.1.3","2.1.4"],"result":"Проверка сборки и тестов Java появляется в PR.","slack":16,"queue":"3.2.1","issue":48},
+      {"wbs":"4.3-ML.1.2","parent":"4.3-ML","title":"Выполнить базовый прогон модели","owner":"Лавров Мирослав","hours":5,"start":"2026-11-17T13:00","finish":"2026-11-18T12:00","inputs":["4.3-ML.1"],"result":"Обезличенный манифест splits, параметры baseline и его метрики.","slack":1,"queue":"3.2.2","issue":null},
+      {"wbs":"2.3.2","parent":"2.3","title":"Подключить сборку и проверки интерфейсов в CI","owner":"Грановский Марк","hours":3,"start":"2026-11-18T10:00","finish":"2026-11-18T13:00","inputs":["2.2.3"],"result":"Проверка установки зависимостей, сборки и тестов JS в PR.","slack":27,"queue":"3.2.3","issue":49},
+      {"wbs":"2.4.1","parent":"2.4","title":"Подготовить стенд для контейнеров","owner":"Попов Кирилл","hours":4,"start":"2026-11-18T10:00","finish":"2026-11-18T14:00","inputs":["2.2.1","2.2.5"],"result":"Тестовый хост запускает базовый Compose.","slack":16,"queue":"2.3.1","issue":52},
+      {"wbs":"3.2.4","parent":"3.2","title":"Провести ревью прототипов по сценариям","owner":"Квитко Дмитрий","hours":4,"start":"2026-11-18T10:00","finish":"2026-11-18T14:00","inputs":["3.2.3","3.1.4"],"result":"Таблица расхождений по потоку и сообщениям с решением по каждому.","slack":24,"queue":"1.2.5","issue":66},
+      {"wbs":"4.3-ML.2","parent":"4.3-ML","title":"Настроить модель сверки лиц","owner":"Лавров Мирослав","hours":6,"start":"2026-11-18T12:00","finish":"2026-11-19T12:00","inputs":["4.3-ML.1"],"result":"Три расчётных дня калибровки, график ошибок и рекомендуемый порог.","slack":1,"queue":"4.3-ML.1","issue":79},
+      {"wbs":"2.4.2","parent":"2.4","title":"Настроить HTTPS на стенде","owner":"Попов Кирилл","hours":3,"start":"2026-11-18T14:00","finish":"2026-11-19T11:00","inputs":["2.4.1"],"result":"Проверенные HTTPS, загрузка PWA и разрешение браузера для камеры киоска.","slack":16,"queue":"2.4.1","issue":53},
+      {"wbs":"2.4.3","parent":"2.4","title":"Настроить выкладку тестового контура","owner":"Попов Кирилл","hours":5,"start":"2026-11-19T11:00","finish":"2026-11-19T16:00","inputs":["2.4.2","2.3.1","2.3.2"],"result":"Запуск выкладки и проверенный health после обновления контейнеров.","slack":16,"queue":"2.4.2","issue":54},
+      {"wbs":"4.3-ML.2.2","parent":"4.3-ML","title":"Откалибровать пороги по FAR/FRR","owner":"Лавров Мирослав","hours":6,"start":"2026-11-19T12:00","finish":"2026-11-20T12:00","inputs":["4.3-ML.2"],"result":"Три расчётных дня калибровки, график ошибок и рекомендуемый порог.","slack":1,"queue":"4.3-ML.1","issue":null},
+      {"wbs":"2.4.4","parent":"2.4","title":"Выполнить smoke стенда","owner":"Бедоев Алан","hours":3,"start":"2026-11-20T10:00","finish":"2026-11-20T13:00","inputs":["2.4.3"],"result":"Протокол проверки health, открытия интерфейсов и базового вызова тестового API.","slack":42,"queue":"1.2.4","issue":55},
+      {"wbs":"3.2.5","parent":"3.2","title":"Зафиксировать контракты для разработки","owner":"Попов Кирилл","hours":2,"start":"2026-11-20T10:00","finish":"2026-11-20T12:00","inputs":["3.2.1","3.2.2","3.2.4","3.1.6"],"result":"Согласованные OpenAPI, контракт CV и прототипы как вход разработчикам.","slack":16,"queue":"2.4.3","issue":67},
+      {"wbs":"2.4.5","parent":"2.4","title":"Проверить журналы и откат стенда","owner":"Попов Кирилл","hours":3,"start":"2026-11-20T13:00","finish":"2026-11-20T16:00","inputs":["2.4.4"],"result":"Инструкция и протокол отката тестовой версии.","slack":42,"queue":"3.2.5","issue":56},
+      {"wbs":"4.3-ML.2.3","parent":"4.3-ML","title":"Зафиксировать метрики выпуска модели","owner":"Лавров Мирослав","hours":6,"start":"2026-11-20T12:00","finish":"2026-11-21T12:00","inputs":["4.3-ML.2.2"],"result":"Три расчётных дня калибровки, график ошибок и рекомендуемый порог.","slack":1,"queue":"4.3-ML.1","issue":null},
+      {"wbs":"2.3.3","parent":"2.3","title":"Подключить проверки Python CV в CI","owner":"Лавров Мирослав","hours":3,"start":"2026-11-21T12:00","finish":"2026-11-21T15:00","inputs":["2.2.2"],"result":"Проверка зависимостей и тестов сервиса в PR.","slack":3,"queue":"4.3-ML.2","issue":50},
+      {"wbs":"4.3-ML.3","parent":"4.3-ML","title":"Проверить метрики и оформить выпуск модели","owner":"Антоненко Илья","hours":5,"start":"2026-11-21T12:00","finish":"2026-11-22T11:00","inputs":["4.3-ML.2"],"result":"Протокол независимой проверки, идентификатор версии и ограничения.","slack":1,"queue":"3.1.3","issue":92},
+      {"wbs":"2.3.4","parent":"2.3","title":"Подключить интеграционный тест Java–БД–CV","owner":"Антоненко Илья","hours":4,"start":"2026-11-22T11:00","finish":"2026-11-22T15:00","inputs":["2.2.4","2.3.1","2.3.3"],"result":"Отчёт CI по проверке миграции и вызова CV на тестовом контуре.","slack":1,"queue":"4.3-ML.3","issue":51},
+      {"wbs":"4.1.1","parent":"4.1","title":"Уточнить поля и правила карточки рабочего","owner":"Квитко Дмитрий","hours":3,"start":"2026-11-23T10:00","finish":"2026-11-23T13:00","inputs":["3.1.4","3.2.5"],"result":"Справочник статусов, обязательных полей и сроков допуска.","slack":25,"queue":"3.2.4","issue":68},
+      {"wbs":"4.3.1","parent":"4.3","title":"Разработать регистрацию эталонного образца","owner":"Лавров Мирослав","hours":6,"start":"2026-11-23T10:00","finish":"2026-11-23T16:00","inputs":["3.2.2"],"result":"CV принимает тестовый эталон и возвращает идентификатор либо отказ.","slack":29,"queue":"2.3.3","issue":93},
+      {"wbs":"4.1.2","parent":"4.1","title":"Разработать схему БД рабочих и миграции","owner":"Антоненко Илья","hours":5,"start":"2026-11-23T13:00","finish":"2026-11-24T12:00","inputs":["4.1.1"],"result":"Миграции, API списка, создания, редактирования и блокировки.","slack":25,"queue":"2.3.4","issue":69},
+      {"wbs":"4.1.3","parent":"4.1","title":"Разработать проверку допуска и прав роли","owner":"Попов Кирилл","hours":8,"start":"2026-11-23T13:00","finish":"2026-11-24T15:00","inputs":["4.1.1"],"result":"Сервер применяет правила площадки и роли и возвращает код отказа.","slack":27,"queue":"2.4.5","issue":70},
+      {"wbs":"4.1.4","parent":"4.1","title":"Собрать форму карточки рабочего","owner":"Грановский Марк","hours":5,"start":"2026-11-23T13:00","finish":"2026-11-24T12:00","inputs":["4.1.1"],"result":"Готовые формы по OpenAPI на заглушках с валидацией и состояниями экрана.","slack":25,"queue":"2.3.2","issue":71},
+      {"wbs":"1.2.6.3","parent":"1.2","title":"Провести статус команды недели 23.11–29.11","owner":"Бедоев Алан","hours":1,"start":"2026-11-23T15:00","finish":"2026-11-23T16:00","inputs":["1.2.6.2"],"result":"Протокол статуса: сделано, планы, препятствия, решения PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"1.2.7.1","parent":"1.2","title":"Провести дейли-летучку 24.11 (сделано/планы/препятствия)","owner":"Бедоев Алан","hours":0.25,"start":"2026-11-24T10:00","finish":"2026-11-24T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"4.3.2","parent":"4.3","title":"Подключить проверку совпадения лица","owner":"Лавров Мирослав","hours":5,"start":"2026-11-24T10:00","finish":"2026-11-24T15:00","inputs":["4.3.1","4.3-ML.3"],"result":"Версия сервиса с согласованными порогами и диагностическими кодами.","slack":29,"queue":"4.3.1","issue":94},
+      {"wbs":"5.3.1","parent":"5.3","title":"Построить RBS и провести командную идентификацию рисков","owner":"Бедоев Алан","hours":2,"start":"2026-11-24T10:00","finish":"2026-11-24T12:00","inputs":["3.2.5","1.2.3"],"result":"Иерархия источников риска и 10–12 конкретных рисков по четырём категориям (технические, инфраструктурные, организационные, внешние).","slack":124,"queue":"2.4.4","issue":118},
+      {"wbs":"4.1.2.2","parent":"4.1","title":"Реализовать CRUD рабочих и допусков","owner":"Антоненко Илья","hours":5,"start":"2026-11-24T12:00","finish":"2026-11-25T11:00","inputs":["4.1.2"],"result":"Миграции, API списка, создания, редактирования и блокировки.","slack":25,"queue":"2.3.4","issue":null},
+      {"wbs":"4.1.4.2","parent":"4.1","title":"Собрать управление допусками в форме","owner":"Грановский Марк","hours":5,"start":"2026-11-24T12:00","finish":"2026-11-25T11:00","inputs":["4.1.4"],"result":"Готовые формы по OpenAPI на заглушках с валидацией и состояниями экрана.","slack":25,"queue":"2.3.2","issue":null},
+      {"wbs":"5.3.2","parent":"5.3","title":"Оценить вероятность и воздействие, построить матрицу 5×5","owner":"Квитко Дмитрий","hours":1,"start":"2026-11-24T12:00","finish":"2026-11-24T13:00","inputs":["5.3.1"],"result":"Матрица «Вероятность — Воздействие» с рангами критичности и зонами (красная, жёлтая, зелёная).","slack":122,"queue":null,"issue":119},
+      {"wbs":"5.3.3","parent":"5.3","title":"Составить план реагирования на ТОП-5 рисков","owner":"Бедоев Алан","hours":1,"start":"2026-11-24T13:00","finish":"2026-11-24T14:00","inputs":["5.3.2"],"result":"По каждому из ТОП-5: стратегия (уклонение, снижение, передача, принятие), превентивная мера и план «Б».","slack":120,"queue":"5.3.1","issue":120},
+      {"wbs":"5.3.4","parent":"5.3","title":"Внести превентивные задачи реагирования в реестр и на доску","owner":"Бедоев Алан","hours":1,"start":"2026-11-24T14:00","finish":"2026-11-24T15:00","inputs":["5.3.3"],"result":"Превентивные задачи разнесены по пакетам ИСР и карточкам доски команды.","slack":118,"queue":"5.3.3","issue":121},
+      {"wbs":"4.2.1","parent":"4.2","title":"Разработать выдачу QR-пропуска с подписью","owner":"Попов Кирилл","hours":5,"start":"2026-11-24T15:00","finish":"2026-11-25T14:00","inputs":["3.2.5"],"result":"API выдачи и проверки срока, подписи и однократного использования.","slack":31,"queue":"4.1.3","issue":73},
+      {"wbs":"5.3.5","parent":"5.3","title":"Зафиксировать реестр рисков в репозитории","owner":"Квитко Дмитрий","hours":1,"start":"2026-11-24T15:00","finish":"2026-11-24T16:00","inputs":["5.3.4"],"result":"Документ «Реестр рисков» с матрицей и планом реагирования закоммичен в docs/ основного репозитория.","slack":116,"queue":"5.3.2","issue":122},
+      {"wbs":"4.3.2.2","parent":"4.3","title":"Подключить проверку живости по сценариям","owner":"Лавров Мирослав","hours":4,"start":"2026-11-24T15:00","finish":"2026-11-25T13:00","inputs":["4.3.2"],"result":"Версия сервиса с согласованными порогами и диагностическими кодами.","slack":29,"queue":"4.3.1","issue":null},
+      {"wbs":"1.2.7.2","parent":"1.2","title":"Провести дейли-летучку 25.11 (сделано/планы/препятствия)","owner":"Бедоев Алан","hours":0.25,"start":"2026-11-25T10:00","finish":"2026-11-25T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"4.1.5","parent":"4.1","title":"Проверить интеграцию форм и допуска","owner":"Бедоев Алан","hours":4,"start":"2026-11-25T11:00","finish":"2026-11-25T15:00","inputs":["4.1.2","4.1.3","4.1.4"],"result":"Протокол создания, блокировки и отказа при отсутствии допуска на стенде.","slack":25,"queue":"2.4.4","issue":72},
+      {"wbs":"4.2.3","parent":"4.2","title":"Разработать блок статуса допуска и смены","owner":"Грановский Марк","hours":5,"start":"2026-11-25T11:00","finish":"2026-11-25T16:00","inputs":["3.2.5"],"result":"Состояния допуска и смены по согласованному контракту.","slack":36,"queue":"4.1.4","issue":75},
+      {"wbs":"4.2.2","parent":"4.2","title":"Собрать PWA рабочего и экран пропуска","owner":"Лавров Мирослав","hours":5,"start":"2026-11-25T13:00","finish":"2026-11-26T12:00","inputs":["3.2.5"],"result":"PWA показывает заранее выданный действующий QR без сети телефона.","slack":29,"queue":"4.3.2","issue":74},
+      {"wbs":"4.3.4","parent":"4.3","title":"Проверить качество распознавания на выборке","owner":"Антоненко Илья","hours":4,"start":"2026-11-25T13:00","finish":"2026-11-26T11:00","inputs":["4.3.2"],"result":"Сводка результатов по освещению, положению лица и качеству снимка.","slack":29,"queue":"4.1.2","issue":96},
+      {"wbs":"4.2.1.2","parent":"4.2","title":"Реализовать проверку подписи и повторов","owner":"Попов Кирилл","hours":4,"start":"2026-11-25T14:00","finish":"2026-11-26T12:00","inputs":["4.2.1"],"result":"API выдачи и проверки срока, подписи и однократного использования.","slack":31,"queue":"4.1.3","issue":null},
+      {"wbs":"1.2.7.3","parent":"1.2","title":"Провести дейли-летучку 26.11 (сделано/планы/препятствия)","owner":"Бедоев Алан","hours":0.25,"start":"2026-11-26T10:00","finish":"2026-11-26T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"4.3.6","parent":"4.3","title":"Проверить реакцию на недопустимые материалы","owner":"Антоненко Илья","hours":3,"start":"2026-11-26T11:00","finish":"2026-11-26T14:00","inputs":["4.3.4"],"result":"Протокол корректного отказа на разрешённых тестовых примерах.","slack":29,"queue":"4.3.4","issue":98},
+      {"wbs":"4.2.2.2","parent":"4.2","title":"Реализовать офлайн-показ пропуска без сети","owner":"Лавров Мирослав","hours":5,"start":"2026-11-26T12:00","finish":"2026-11-27T11:00","inputs":["4.2.2"],"result":"PWA показывает заранее выданный действующий QR без сети телефона.","slack":29,"queue":"4.3.2","issue":null},
+      {"wbs":"4.3.3","parent":"4.3","title":"Разработать Java-клиент CV на заглушке","owner":"Попов Кирилл","hours":8,"start":"2026-11-26T12:00","finish":"2026-11-27T14:00","inputs":["3.2.2","3.2.5"],"result":"Интерфейс, таймаут и обработка ошибок на тестовом адаптере.","slack":37,"queue":"4.2.1","issue":95},
+      {"wbs":"4.2.4","parent":"4.2","title":"Проверить срок и повторное предъявление QR","owner":"Антоненко Илья","hours":3,"start":"2026-11-26T14:00","finish":"2026-11-27T11:00","inputs":["4.2.1"],"result":"Набор позитивных и отрицательных тестов API пропуска.","slack":29,"queue":"4.3.6","issue":76},
+      {"wbs":"1.2.7.4","parent":"1.2","title":"Провести дейли-летучку 27.11 (сделано/планы/препятствия)","owner":"Бедоев Алан","hours":0.25,"start":"2026-11-27T10:00","finish":"2026-11-27T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"4.2.5","parent":"4.2","title":"Проверить PWA на мобильном и без сети","owner":"Квитко Дмитрий","hours":3,"start":"2026-11-27T11:00","finish":"2026-11-27T14:00","inputs":["4.2.2","4.2.3","4.2.4"],"result":"Протокол установки, показа QR и прохождения с подключённым киоском.","slack":29,"queue":"4.1.1","issue":77},
+      {"wbs":"4.3.5","parent":"4.3","title":"Проверить интеграцию CV и сценарии отказа","owner":"Бедоев Алан","hours":3,"start":"2026-11-27T14:00","finish":"2026-11-28T11:00","inputs":["4.3.2","4.3.3"],"result":"Протокол несовпадения и недоступности CV с ручной проверкой охраны.","slack":46,"queue":"4.1.5","issue":97},
+      {"wbs":"1.2.7.5","parent":"1.2","title":"Провести дейли-летучку 28.11 (сделано/планы/препятствия)","owner":"Бедоев Алан","hours":0.25,"start":"2026-11-28T10:00","finish":"2026-11-28T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"4.4.1","parent":"4.4","title":"Подключить камеру и чтение QR в киоске","owner":"Лавров Мирослав","hours":6,"start":"2026-11-30T10:00","finish":"2026-11-30T16:00","inputs":["3.2.3","2.4.2"],"result":"Киоск читает QR, запрашивает камеру и отображает состояния оборудования.","slack":22,"queue":"4.2.2","issue":99},
+      {"wbs":"4.4.2","parent":"4.4","title":"Собрать цепочку решения QR-допуск","owner":"Попов Кирилл","hours":6,"start":"2026-11-30T10:00","finish":"2026-11-30T16:00","inputs":["4.2.1","4.3.3","4.1.3"],"result":"Два расчётных дня на оркестрацию QR, допуска, смены и ответа CV.","slack":23,"queue":"4.3.3","issue":80},
+      {"wbs":"4.5.1","parent":"4.5","title":"Уточнить табельные правила и ночные смены","owner":"Квитко Дмитрий","hours":4,"start":"2026-11-30T10:00","finish":"2026-11-30T14:00","inputs":["3.1.3"],"result":"Примеры расчёта с пропуском выхода, переходом суток и несколькими проходами.","slack":15,"queue":"4.2.5","issue":84},
+      {"wbs":"4.5.2","parent":"4.5","title":"Разработать назначения и расписание смен","owner":"Антоненко Илья","hours":6,"start":"2026-11-30T14:00","finish":"2026-12-01T14:00","inputs":["4.5.1","4.1.2"],"result":"API смен и назначения рабочего, проверенная запись в БД.","slack":15,"queue":"4.2.4","issue":85},
+      {"wbs":"1.2.6.4","parent":"1.2","title":"Провести статус команды недели 30.11–06.12","owner":"Бедоев Алан","hours":1,"start":"2026-11-30T15:00","finish":"2026-11-30T16:00","inputs":["1.2.6.3"],"result":"Протокол статуса: сделано, планы, препятствия, решения PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"4.4.2.2","parent":"4.4","title":"Собрать сверку лица в сценарии решения","owner":"Попов Кирилл","hours":6,"start":"2026-12-01T10:00","finish":"2026-12-01T16:00","inputs":["4.4.2"],"result":"Два расчётных дня на оркестрацию QR, допуска, смены и ответа CV.","slack":23,"queue":"4.3.3","issue":null},
+      {"wbs":"1.2.7.6","parent":"1.2","title":"Провести дейли-летучку 01.12 (сделано/планы/препятствия)","owner":"Бедоев Алан","hours":0.25,"start":"2026-12-01T10:00","finish":"2026-12-01T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"4.4.3","parent":"4.4","title":"Подключить экран результата прохода","owner":"Грановский Марк","hours":5,"start":"2026-12-01T10:00","finish":"2026-12-01T15:00","inputs":["4.4.1"],"result":"Успешный проход, причина отказа и ручная проверка отображаются по контракту.","slack":22,"queue":"4.2.3","issue":81},
+      {"wbs":"4.4.4","parent":"4.4","title":"Разработать журнал событий входа и выхода","owner":"Антоненко Илья","hours":7,"start":"2026-12-01T14:00","finish":"2026-12-02T15:00","inputs":["4.1.2","3.2.1"],"result":"Сохраняются попытка, решение, время и журнал ручных проверок.","slack":15,"queue":"4.5.2","issue":82},
+      {"wbs":"4.5.4","parent":"4.5","title":"Собрать экран смен и рабочего времени","owner":"Грановский Марк","hours":6,"start":"2026-12-01T15:00","finish":"2026-12-02T15:00","inputs":["4.5.1","3.2.5"],"result":"Экран по контракту с преемственным отображением пустых и неполных данных.","slack":22,"queue":"4.4.3","issue":87},
+      {"wbs":"1.2.7.7","parent":"1.2","title":"Провести дейли-летучку 02.12 (сделано/планы/препятствия)","owner":"Бедоев Алан","hours":0.25,"start":"2026-12-02T10:00","finish":"2026-12-02T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"4.4.5","parent":"4.4","title":"Проверить сквозной проход через киоск","owner":"Бедоев Алан","hours":4,"start":"2026-12-02T15:00","finish":"2026-12-03T13:00","inputs":["4.4.2","4.4.3","4.4.4","4.3.5","4.1.5"],"result":"Протокол успешных и отказных сценариев, сбоев камеры и сети.","slack":18,"queue":"4.3.5","issue":83},
+      {"wbs":"4.5.3","parent":"4.5","title":"Разработать расчёт отработанного времени","owner":"Антоненко Илья","hours":7,"start":"2026-12-02T15:00","finish":"2026-12-03T16:00","inputs":["4.5.2","4.4.4"],"result":"Сервис склеивает события и маркирует неполные смены.","slack":15,"queue":"4.4.4","issue":86},
+      {"wbs":"4.6.2","parent":"4.6","title":"Собрать экран присутствия на объекте","owner":"Грановский Марк","hours":5,"start":"2026-12-02T15:00","finish":"2026-12-03T14:00","inputs":["3.2.5","4.1.4"],"result":"Витрина на заглушках с фильтрами по рабочему, дате и результату.","slack":32,"queue":"4.5.4","issue":90},
+      {"wbs":"1.2.7.8","parent":"1.2","title":"Провести дейли-летучку 03.12 (сделано/планы/препятствия)","owner":"Бедоев Алан","hours":0.25,"start":"2026-12-03T10:00","finish":"2026-12-03T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"4.6.2.2","parent":"4.6","title":"Собрать таблицу журнала событий","owner":"Грановский Марк","hours":5,"start":"2026-12-03T14:00","finish":"2026-12-04T13:00","inputs":["4.6.2"],"result":"Витрина на заглушках с фильтрами по рабочему, дате и результату.","slack":32,"queue":"4.5.4","issue":null},
+      {"wbs":"1.2.7.9","parent":"1.2","title":"Провести дейли-летучку 04.12 (сделано/планы/препятствия)","owner":"Бедоев Алан","hours":0.25,"start":"2026-12-04T10:00","finish":"2026-12-04T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"4.5.5","parent":"4.5","title":"Сверить табель с контрольными сценариями","owner":"Бедоев Алан","hours":3,"start":"2026-12-04T10:00","finish":"2026-12-04T13:00","inputs":["4.5.3","4.5.4"],"result":"Протокол проверки ночной, неполной и составной смен.","slack":15,"queue":"4.4.5","issue":88},
+      {"wbs":"4.6.1","parent":"4.6","title":"Разработать API журнала и присутствия","owner":"Антоненко Илья","hours":8,"start":"2026-12-04T10:00","finish":"2026-12-05T12:00","inputs":["4.4.4"],"result":"Ответы со списком присутствующих, фильтрами и постраничной выдачей.","slack":27,"queue":"4.5.3","issue":89},
+      {"wbs":"1.2.7.10","parent":"1.2","title":"Провести дейли-летучку 05.12 (сделано/планы/препятствия)","owner":"Бедоев Алан","hours":0.25,"start":"2026-12-05T10:00","finish":"2026-12-05T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"4.6.3","parent":"4.6","title":"Подключить панель к API и учёту времени","owner":"Грановский Марк","hours":7,"start":"2026-12-05T12:00","finish":"2026-12-06T13:00","inputs":["4.6.1","4.6.2","4.5.3"],"result":"Данные панели получаются из API, поддерживаются загрузка, отказ и пустая выдача.","slack":27,"queue":"4.6.2","issue":91},
+      {"wbs":"4.6.4","parent":"4.6","title":"Проверить корректность панели и фильтров","owner":"Квитко Дмитрий","hours":4,"start":"2026-12-06T13:00","finish":"2026-12-07T11:00","inputs":["4.6.3"],"result":"Протокол сопоставления экрана с событиями и табелем.","slack":27,"queue":"4.5.1","issue":100},
+      {"wbs":"1.2.7.11","parent":"1.2","title":"Провести дейли-летучку 07.12 (сделано/планы/препятствия)","owner":"Бедоев Алан","hours":0.25,"start":"2026-12-07T10:00","finish":"2026-12-07T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"5.1.1","parent":"5.1","title":"Составить интеграционный тест-план","owner":"Бедоев Алан","hours":4,"start":"2026-12-07T10:00","finish":"2026-12-07T14:00","inputs":["3.1.4"],"result":"Матрица предусловие–данные–шаги–результат для сценариев MVP.","slack":19,"queue":"4.5.5","issue":101},
+      {"wbs":"5.1.2","parent":"5.1","title":"Прогнать проверки API–БД–CV на стенде","owner":"Антоненко Илья","hours":5,"start":"2026-12-07T14:00","finish":"2026-12-08T13:00","inputs":["5.1.1","4.4.5","4.5.5","2.4.5","2.3.4"],"result":"Отчёт сквозных проверок и ссылки на найденные дефекты.","slack":19,"queue":"4.6.1","issue":102},
+      {"wbs":"5.1.3","parent":"5.1","title":"Проверить интерфейсы на целевых устройствах","owner":"Квитко Дмитрий","hours":4,"start":"2026-12-07T14:00","finish":"2026-12-08T12:00","inputs":["5.1.1","4.2.5","4.4.5"],"result":"Матрица компьютер, телефон и киоск с результатами сценариев.","slack":24,"queue":"4.6.4","issue":103},
+      {"wbs":"5.1.4","parent":"5.1","title":"Измерить задержку прохода и отказоустойчивость","owner":"Лавров Мирослав","hours":4,"start":"2026-12-07T14:00","finish":"2026-12-08T12:00","inputs":["5.1.1","4.4.5"],"result":"Сводка времени ответа и поведения при недоступности CV.","slack":24,"queue":"4.4.1","issue":104},
+      {"wbs":"1.2.6.5","parent":"1.2","title":"Провести статус команды недели 07.12–13.12","owner":"Бедоев Алан","hours":1,"start":"2026-12-07T15:00","finish":"2026-12-07T16:00","inputs":["1.2.6.4"],"result":"Протокол статуса: сделано, планы, препятствия, решения PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"1.2.7.12","parent":"1.2","title":"Провести дейли-летучку 08.12 (сделано/планы/препятствия)","owner":"Бедоев Алан","hours":0.25,"start":"2026-12-08T10:00","finish":"2026-12-08T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"5.1.7","parent":"5.1","title":"Проверить обязательные сценарии безопасности","owner":"Антоненко Илья","hours":4,"start":"2026-12-08T13:00","finish":"2026-12-09T11:00","inputs":["5.1.1","4.4.5","4.2.4","4.3.6"],"result":"Протокол проверки повтора QR, изоляции данных и границ ролей на стенде.","slack":19,"queue":"5.1.2","issue":107},
+      {"wbs":"1.2.7.13","parent":"1.2","title":"Провести дейли-летучку 09.12 (сделано/планы/препятствия)","owner":"Бедоев Алан","hours":0.25,"start":"2026-12-09T10:00","finish":"2026-12-09T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"5.1.5","parent":"5.1","title":"Выделить слот на исправления и собрать релиз-кандидат","owner":"Попов Кирилл","hours":6,"start":"2026-12-09T11:00","finish":"2026-12-10T11:00","inputs":["5.1.2","5.1.3","5.1.4","5.1.7"],"result":"Список исправлений, версия стенда и оставшиеся ограничения.","slack":19,"queue":"4.4.2","issue":105},
+      {"wbs":"1.2.7.14","parent":"1.2","title":"Провести дейли-летучку 10.12 (сделано/планы/препятствия)","owner":"Бедоев Алан","hours":0.25,"start":"2026-12-10T10:00","finish":"2026-12-10T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"5.1.6","parent":"5.1","title":"Выполнить регресс и подготовить приёмку M3","owner":"Бедоев Алан","hours":4,"start":"2026-12-10T11:00","finish":"2026-12-10T15:00","inputs":["5.1.5","4.6.4"],"result":"Отчёт повторной проверки, решение по готовности MVP.","slack":19,"queue":"5.1.1","issue":106},
+      {"wbs":"1.2.7.15","parent":"1.2","title":"Провести дейли-летучку 11.12 (сделано/планы/препятствия)","owner":"Бедоев Алан","hours":0.25,"start":"2026-12-11T10:00","finish":"2026-12-11T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"5.2.1","parent":"5.2","title":"Оформить пользовательские инструкции","owner":"Квитко Дмитрий","hours":6,"start":"2026-12-14T10:00","finish":"2026-12-14T16:00","inputs":["4.6.4","5.1.6","5.3.5"],"result":"Три короткие инструкции для рабочего, охраны и администратора.","slack":26,"queue":"5.1.3","issue":108},
+      {"wbs":"5.2.2","parent":"5.2","title":"Оформить инструкцию по развёртыванию и восстановлению","owner":"Попов Кирилл","hours":5,"start":"2026-12-14T10:00","finish":"2026-12-14T15:00","inputs":["2.4.5","5.1.6"],"result":"Последовательность запуска, health-check и регламент восстановления.","slack":27,"queue":"5.1.5","issue":109},
+      {"wbs":"5.2.3","parent":"5.2","title":"Подготовить сценарий демонстрации","owner":"Бедоев Алан","hours":4,"start":"2026-12-14T10:00","finish":"2026-12-14T14:00","inputs":["5.1.6"],"result":"Порядок показа, тестовые данные и резервный показ.","slack":28,"queue":"5.1.6","issue":110},
+      {"wbs":"5.2.4","parent":"5.2","title":"Провести репетицию демонстрации","owner":"Бедоев Алан","hours":3,"start":"2026-12-15T10:00","finish":"2026-12-15T13:00","inputs":["5.2.1","5.2.2","5.2.3"],"result":"Проверенный стенд, подтверждение владельцев и список замечаний.","slack":26,"queue":"5.2.3","issue":111},
+      {"wbs":"1.3.1","parent":"1.3","title":"Провести ретроспективу интеграции","owner":"Бедоев Алан","hours":3,"start":"2026-12-15T13:00","finish":"2026-12-15T16:00","inputs":["5.1.6","1.2.1","1.2.3","1.2.4","1.2.5"],"result":"Протокол с причинами отклонений и дальнейшими действиями.","slack":26,"queue":"5.2.4","issue":37},
+      {"wbs":"1.3.2","parent":"1.3","title":"Свести итоговые материалы и провести защиту","owner":"Бедоев Алан","hours":4,"start":"2026-12-18T12:00","finish":"2026-12-18T16:00","inputs":["1.3.1","5.2.4"],"result":"Ссылки на план, стенд, результаты проверок и итог защиты.","slack":0,"queue":"1.3.1","issue":38},
+      {"wbs":"ЛР-1","parent":"ЛР.1","title":"Оформить и защитить отчёт ЛР1–2 (устав, команда)","owner":"Бедоев Алан","hours":6,"start":"2026-11-09T10:00","finish":"2026-11-11T16:00","inputs":[],"result":"Отчёт по уставу: цели, границы, команда, критерии успеха.","slack":4,"queue":null,"issue":null},
+      {"wbs":"ЛР-3","parent":"ЛР.1","title":"Оформить и защитить отчёт ЛР3 (заинтересованные стороны)","owner":"Квитко Дмитрий","hours":5,"start":"2026-11-12T10:00","finish":"2026-11-16T16:00","inputs":["ЛР-1"],"result":"Реестр 15 сторон и матрица власти и интереса.","slack":4,"queue":null,"issue":null},
+      {"wbs":"ЛР-4","parent":"ЛР.1","title":"Оформить и защитить отчёт ЛР4–5 (ИСР и PERT)","owner":"Антоненко Илья","hours":5,"start":"2026-11-17T10:00","finish":"2026-11-20T16:00","inputs":["ЛР-3"],"result":"ИСР с ролями и оценки PERT для 120 операций.","slack":4,"queue":null,"issue":null},
+      {"wbs":"ЛР-6","parent":"ЛР.1","title":"Оформить и защитить отчёт ЛР6–7 (Гант и RACI)","owner":"Попов Кирилл","hours":5,"start":"2026-11-21T10:00","finish":"2026-11-24T16:00","inputs":["ЛР-4"],"result":"Диаграмма Ганта со связями и матрица RACI.","slack":4,"queue":null,"issue":null},
+      {"wbs":"ЛР-8","parent":"ЛР.1","title":"Оформить и защитить отчёт ЛР8 (реестр рисков проекта)","owner":"Бедоев Алан","hours":5,"start":"2026-11-25T10:00","finish":"2026-11-30T16:00","inputs":["ЛР-6"],"result":"Реестр рисков, матрица 5×5, план реагирования ТОП-5.","slack":4,"queue":null,"issue":null},
+      {"wbs":"ЛР-9","parent":"ЛР.1","title":"Оформить и защитить отчёт ЛР9 (метод освоенного объёма)","owner":"Квитко Дмитрий","hours":5,"start":"2026-12-04T10:00","finish":"2026-12-06T16:00","inputs":["ЛР-8"],"result":"Таблица PV/EV/AC по пакетам ИСР, метрики SPI/CPI/EAC, вывод.","slack":4,"queue":null,"issue":null},
+      {"wbs":"ЛР-10","parent":"ЛР.1","title":"Оформить и защитить отчёт ЛР10–14 (оперативное управление)","owner":"Бедоев Алан","hours":8,"start":"2026-12-07T10:00","finish":"2026-12-12T16:00","inputs":["ЛР-9"],"result":"Единый отчёт: спринт, WIP, качество, коммуникации, ADR, управление изменениями.","slack":4,"queue":null,"issue":null},
+      {"wbs":"ЛР-15","parent":"ЛР.1","title":"Оформить и защитить итоговый отчёт ЛР15–16 и презентацию (завершение проекта)","owner":"Бедоев Алан","hours":8,"start":"2026-12-14T10:00","finish":"2026-12-18T12:00","inputs":["ЛР-10"],"result":"Итоговый отчёт с аудитом рисков и ретроспективой, акт закрытия, командная презентация.","slack":4,"queue":null,"issue":null},
+      {"wbs":"1.2.7.16","parent":"1.2","title":"Провести дейли 14.12","owner":"Бедоев Алан","hours":0.25,"start":"2026-12-14T10:00","finish":"2026-12-14T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"1.2.7.17","parent":"1.2","title":"Провести дейли 15.12","owner":"Бедоев Алан","hours":0.25,"start":"2026-12-15T10:00","finish":"2026-12-15T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"1.2.7.18","parent":"1.2","title":"Провести дейли 16.12","owner":"Бедоев Алан","hours":0.25,"start":"2026-12-16T10:00","finish":"2026-12-16T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"1.2.7.19","parent":"1.2","title":"Провести дейли 17.12","owner":"Бедоев Алан","hours":0.25,"start":"2026-12-17T10:00","finish":"2026-12-17T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"1.2.7.20","parent":"1.2","title":"Провести дейли 18.12","owner":"Бедоев Алан","hours":0.25,"start":"2026-12-18T10:00","finish":"2026-12-18T10:15","inputs":["1.2.1"],"result":"Команда синхронизирована, препятствия записаны PM.","slack":91,"queue":"1.2.3","issue":null},
+      {"wbs":"1.2.6.6","parent":"1.2","title":"Провести статус команды 14.12","owner":"Бедоев Алан","hours":1,"start":"2026-12-14T15:00","finish":"2026-12-14T16:00","inputs":["1.2.6.5"],"result":"Протокол статуса: сделано, планы, препятствия, решения PM.","slack":91,"queue":"1.2.3","issue":null},
+    ],
+  };
+  if (typeof module === 'object' && module.exports) module.exports = root.PLAN_DATA;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+<script>// Модель плана: разбор снимка, сетевой расчёт резерва и критического пути (метод CPM).
+// Работает в браузере (window.GanttModel) и в Node (require) — для сборки снимка и тестов.
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.GanttModel = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const DAY = 86400000;
+  const dayIndex = iso => Math.round(Date.parse(iso + 'T00:00:00Z') / DAY);
+  const clock = text => {
+    const [hours, minutes] = text.split(':').map(Number);
+    return hours * 60 + minutes;
+  };
+
+  // Часы расчётного окна, которые приходятся на каждый календарный день между метками.
+  function dayHours(start, finish, window) {
+    const first = dayIndex(start.slice(0, 10)), last = dayIndex(finish.slice(0, 10));
+    const days = [];
+    for (let day = first; day <= last; day++) {
+      const from = day === first ? clock(start.slice(11)) : window.from;
+      const to = day === last ? clock(finish.slice(11)) : window.to;
+      const hours = Math.max(0, to - from) / 60;
+      if (hours) days.push({ day, hours });
+    }
+    return days;
+  }
+
+  function build(data) {
+    const window = { from: clock(data.window.from), to: clock(data.window.to) };
+    if (!(window.from < window.to)) throw new Error('Некорректное расчётное окно.');
+
+    const byWbs = new Map();
+    for (const [order, card] of data.cards.entries()) {
+      if (byWbs.has(card.wbs)) throw new Error('Повторяющийся ИСР: ' + card.wbs + '.');
+      const first = dayIndex(card.start), last = dayIndex(card.finish);
+      byWbs.set(card.wbs, {
+        ...card, order, first, last,
+        length: card.type === 'milestone' ? 0 : last - first + 1,
+        incoming: [], outgoing: [], packages: [], operations: []
+      });
+    }
+    const sections = [], packages = [], milestones = [];
+    for (const item of byWbs.values()) {
+      if (item.type === 'section') sections.push(item);
+      else if (item.type === 'package') packages.push(item);
+      else if (item.type === 'milestone') milestones.push(item);
+      else throw new Error('Неизвестный тип карточки: ' + item.type + '.');
+    }
+    sections.forEach((section, index) => { section.index = index + 1; });
+    for (const item of packages) {
+      const parent = byWbs.get(item.parent);
+      if (!parent || parent.type !== 'section') throw new Error('У пакета ' + item.wbs + ' нет раздела ' + item.parent + '.');
+      parent.packages.push(item);
+      item.index = parent.index;
+    }
+
+    // Связи «финиш → старт» между пакетами и от пакетов к вехам.
+    const links = [];
+    for (const item of [...packages, ...milestones]) {
+      for (const wbs of new Set(item.blockers)) {
+        const from = byWbs.get(wbs);
+        if (!from || from.type !== 'package') throw new Error('ИСР ' + item.wbs + ' ждёт не пакет: «' + wbs + '».');
+        const link = { from, to: item, critical: false };
+        item.incoming.push(link);
+        from.outgoing.push(link);
+        links.push(link);
+      }
+    }
+
+    const jobs = [...packages, ...milestones];
+    const start = Math.min(...jobs.map(job => job.first));
+    const end = Math.max(...jobs.map(job => job.last));
+    const finish = milestones.find(item => item.wbs === 'M4');
+    if (!finish) throw new Error('В плане нет вехи M4 — она задаёт конец критического пути.');
+
+    // Ранние сроки: прямой ход по сети. Работа без предшественников начинается вместе с проектом.
+    const ordered = [];
+    const waiting = new Map(jobs.map(job => [job, job.incoming.length]));
+    const ready = jobs.filter(job => !job.incoming.length);
+    while (ready.length) {
+      const job = ready.shift();
+      ordered.push(job);
+      job.early = Math.max(0, ...job.incoming.map(link => link.from.early + link.from.length));
+      for (const { to } of job.outgoing) {
+        const left = waiting.get(to) - 1;
+        waiting.set(to, left);
+        if (!left) ready.push(to);
+      }
+    }
+    if (ordered.length !== jobs.length) throw new Error('В зависимостях найден цикл.');
+
+    // Поздние сроки: обратный ход от M4. Работа вне сети до M4 резерва не имеет.
+    finish.late = finish.early;
+    for (const job of [...ordered].reverse()) {
+      if (job !== finish) {
+        const next = job.outgoing.filter(link => link.to.late !== undefined).map(link => link.to.late - job.length);
+        if (next.length) job.late = Math.min(...next);
+      }
+      job.float = job.late === undefined ? null : job.late - job.early;
+      job.critical = job.float === 0;
+    }
+    for (const link of links) {
+      link.critical = link.from.critical && link.to.critical && link.from.early + link.from.length === link.to.early;
+    }
+
+    // Все маршруты нулевого резерва до M4.
+    const routes = [];
+    const walk = (job, path) => {
+      const next = job.outgoing.filter(link => link.critical);
+      if (!next.length) {
+        if (job === finish) routes.push([...path, job.wbs]);
+        return;
+      }
+      for (const link of next) walk(link.to, [...path, job.wbs]);
+    };
+    for (const job of jobs) {
+      if (job.critical && !job.incoming.some(link => link.critical)) walk(job, []);
+    }
+
+    const operations = [];
+    const operationsByWbs = new Map();
+    for (const [order, source] of data.operations.entries()) {
+      if (operationsByWbs.has(source.wbs)) throw new Error('Повторяющийся ИСР операции: ' + source.wbs + '.');
+      const operation = {
+        ...source, type: 'operation', order,
+        first: dayIndex(source.start.slice(0, 10)), last: dayIndex(source.finish.slice(0, 10)),
+        pred: source.inputs.slice(), succ: []
+      };
+      operationsByWbs.set(operation.wbs, operation);
+      operations.push(operation);
+    }
+    for (const operation of operations) {
+      const parent = byWbs.get(operation.parent);
+      if (!parent || parent.type !== 'package') throw new Error('У операции ' + operation.wbs + ' нет пакета ' + operation.parent + '.');
+      parent.operations.push(operation);
+      operation.index = parent.index;
+      byWbs.set(operation.wbs, operation);
+      for (const wbs of operation.pred) {
+        const previous = operationsByWbs.get(wbs);
+        if (!previous) throw new Error('Операция ' + operation.wbs + ' ждёт неизвестную операцию ' + wbs + '.');
+        previous.succ.push(operation.wbs);
+      }
+      if (operation.queue && !operationsByWbs.has(operation.queue)) {
+        throw new Error('У операции ' + operation.wbs + ' неизвестная очередь исполнителя: ' + operation.queue + '.');
+      }
+    }
+
+    for (const milestone of milestones) milestone.checks = milestone.incoming.map(link => link.from);
+    for (const item of packages) {
+      item.gates = item.outgoing.filter(link => link.to.type === 'milestone').map(link => link.to);
+      item.effort = item.operations.reduce((sum, operation) => sum + operation.hours, 0);
+    }
+    for (const section of sections) section.effort = section.packages.reduce((sum, item) => sum + item.effort, 0);
+
+    const team = data.team.map((person, index) => ({ ...person, index, hours: 0, packages: 0 }));
+    const people = new Map(team.map(person => [person.name, person]));
+    for (const name of [...packages.map(item => item.owner), ...operations.map(operation => operation.owner)]) {
+      if (!people.has(name)) {
+        const person = { name, role: '', index: team.length, hours: 0, packages: 0 };
+        people.set(name, person);
+        team.push(person);
+      }
+    }
+    for (const item of packages) people.get(item.owner).packages++;
+    for (const operation of operations) people.get(operation.owner).hours += operation.hours;
+
+    return {
+      meta: data.meta, window, start, end, days: end - start + 1,
+      sections, packages, milestones, operations, links, routes, team, byWbs,
+      people,
+      metrics: {
+        sections: sections.length,
+        packages: packages.length,
+        milestones: milestones.length,
+        operations: operations.length,
+        hours: operations.reduce((sum, operation) => sum + operation.hours, 0),
+        handoffs: operations.reduce((sum, operation) => sum + operation.pred.length, 0),
+        links: links.length,
+        criticalDays: finish.early,
+        routes: routes.length
+      }
+    };
+  }
+
+  // Позиция метки времени на шкале: расчётное окно дня занимает всю ширину суток.
+  function xOf(stamp, model, width, pad) {
+    const day = dayIndex(stamp.slice(0, 10)) - model.start;
+    const part = Math.min(1, Math.max(0, (clock(stamp.slice(11)) - model.window.from) / (model.window.to - model.window.from)));
+    return pad + (day + part) * width;
+  }
+
+  return { build, dayIndex, clock, dayHours, xOf };
+});
+</script>
+<script>// Интерактивная диаграмма Ганта. Снимок плана — data.js, расчёт сети — model.js.
+(function () {
+  'use strict';
+
+  const { build, dayIndex, xOf, dayHours } = window.GanttModel;
+  const model = build(window.PLAN_DATA);
+  const data = window.PLAN_DATA;
+
+  const DAY = 86400000;
+  const PAD = 12;
+  const MIN_WIDTH = 14;
+  const MAX_WIDTH = 84;
+  const ISSUE = data.meta.repository + '/issues/';
+  const CHEVRON = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const SUN = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  const MOON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 9.7A6 6 0 0 1 6.3 2.4a6 6 0 1 0 7.3 7.3Z" fill="currentColor"/></svg>';
+  // Светлые цвета: подпись внутри полосы читается только тёмная.
+  const LIGHT = { section: [3], owner: [3, 4] };
+  const SHORT_SECTION = {
+    '1': 'Управление проектом',
+    '2': 'Инфраструктура и DevOps',
+    '3': 'Аналитика и проектирование',
+    '4': 'Разработка модулей',
+    '5': 'Тестирование и защита',
+    'ЛР': 'Лабораторные'
+  };
+  const LEGEND_SECTION = {
+    '1': 'Управление',
+    '2': 'Инфраструктура и DevOps',
+    '3': 'Аналитика',
+    '4': 'Разработка',
+    '5': 'Тестирование и защита',
+    'ЛР': 'Лабораторные'
+  };
+
+  // ---- Форматирование ----
+  const MONTHS = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+  const MONTHS_GENITIVE = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  const WEEKDAYS = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+  const date = day => new Date(day * DAY);
+  const pad2 = value => String(value).padStart(2, '0');
+  const dm = day => pad2(date(day).getUTCDate()) + '.' + pad2(date(day).getUTCMonth() + 1);
+  const dmy = day => dm(day) + '.' + date(day).getUTCFullYear();
+  const long = day => date(day).getUTCDate() + ' ' + MONTHS_GENITIVE[date(day).getUTCMonth()];
+  const longYear = day => long(day) + ' ' + date(day).getUTCFullYear();
+  const span = (first, last) => first === last ? dmy(first) : dm(first) + ' — ' + dmy(last);
+  const clock = stamp => stamp.slice(11, 16);
+  const when = operation => dm(operation.first) + ' ' + clock(operation.start) + ' — ' +
+    (operation.first === operation.last ? '' : dm(operation.last) + ' ') + clock(operation.finish);
+  function plural(count, forms) {
+    const tens = Math.abs(count) % 100, ones = tens % 10;
+    return forms[tens > 10 && tens < 20 ? 2 : ones === 1 ? 0 : ones >= 2 && ones <= 4 ? 1 : 2];
+  }
+  const nouns = (count, forms) => count + ' ' + plural(count, forms);
+  const days = count => nouns(count, ['день', 'дня', 'дней']);
+  const hours = count => count === 0.25 ? "15 минут" : nouns(count, ['час', 'часа', 'часов']);
+
+  // ---- Состояние ----
+  const prefs = (() => {
+    try { return JSON.parse(localStorage.getItem('gantt-v2:prefs')) || {}; } catch { return {}; }
+  })();
+  const systemDark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+  const state = {
+    lens: prefs.lens === 'owner' ? 'owner' : 'section',
+    theme: prefs.theme === 'dark' || prefs.theme === 'light' ? prefs.theme : systemDark ? 'dark' : 'light',
+    owner: '', critical: false, route: null, showRoutes: false,
+    links: true, handoffs: false,
+    hidden: new Set(), expanded: new Set(),
+    selected: null, hovered: null,
+    width: 20, fitted: true, wide: false
+  };
+  const savePrefs = () => {
+    try { localStorage.setItem('gantt-v2:prefs', JSON.stringify({ lens: state.lens, theme: state.theme })); } catch { /* режим приватного просмотра */ }
+  };
+
+  // Сегодня в МСК: линия на шкале и подсказка о ближайшей вехе.
+  const today = (() => {
+    const now = new Date();
+    try {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Moscow', hourCycle: 'h23',
+        year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+      }).formatToParts(now);
+      const get = type => Number(parts.find(part => part.type === type).value);
+      return { day: Math.round(Date.UTC(get('year'), get('month') - 1, get('day')) / DAY), minutes: get('hour') * 60 + get('minute') };
+    } catch {
+      return { day: Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / DAY), minutes: now.getHours() * 60 + now.getMinutes() };
+    }
+  })();
+  const todayInside = today.day >= model.start && today.day <= model.end;
+  const todayPart = todayInside
+    ? Math.min(1, Math.max(0, (today.minutes - model.window.from) / (model.window.to - model.window.from)))
+    : null;
+
+  // ---- Ссылки на страницу ----
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const root = document.documentElement;
+  const chart = $('.chart'), head = $('#chead'), body = $('#cbody'), scroll = $('#scroll'), legend = $('#legend');
+  const workspace = $('.workspace'), inspector = $('#inspector'), inspectorBody = $('#inspector-body');
+  const tooltip = $('#tooltip'), ownerSelect = $('#owner');
+
+  const esc = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const n = value => Math.round(value * 10) / 10;
+  const person = name => model.people.get(name);
+  const initials = name => name.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();
+  const cssVar = name => parseFloat(getComputedStyle(root).getPropertyValue(name));
+  const railWidth = () => cssVar('--rail');
+  // Размеры берутся из стилей, чтобы строки и связи по ним всегда совпадали.
+  const HEAD = cssVar('--head');
+  const ROW_HEIGHT = { section: cssVar('--row-section'), package: cssVar('--row-package'), operation: cssVar('--row-operation') };
+
+  // ---- Шкала ----
+  const xDay = day => PAD + (day - model.start) * state.width;
+  const xEnd = day => PAD + (day - model.start + 1) * state.width;
+  const xStamp = stamp => xOf(stamp, model, state.width, PAD);
+  const chartWidth = () => PAD * 2 + model.days * state.width;
+
+  // ---- Строки ----
+  const isOpen = item => state.expanded.has(item.wbs) || !!state.owner;
+  // Виден ли элемент при фильтре по исполнителю: раскрытый пакет показан, если в нём есть его операция.
+  const showsOwner = item => !state.owner || item.owner === state.owner ||
+    (item.type === 'package' && isOpen(item) && item.operations.some(operation => operation.owner === state.owner));
+
+  const isCall = item => /^1[.]2[.][67][.]/.test(item.wbs);
+  const daily = item => item.wbs.startsWith('1.2.7.');
+  const calls = model.operations.filter(isCall).sort((a,b)=>a.first-b.first || clock(a.start).localeCompare(clock(b.start)));
+  const dailyCount = calls.filter(daily).length;
+  $('#callstats').textContent = dailyCount + ' дейли по 15 мин · ' + (calls.length-dailyCount) + ' еженедельных статусов по 1 ч · МСК';
+  function visibleRows() {
+    if (state.calls) return calls.map(item=>({kind:'operation',item}));
+    const rows = [];
+    for (const section of model.sections) {
+      const packages = section.packages.filter(showsOwner);
+      if (!packages.length) continue;
+      rows.push({ kind: 'section', item: section });
+      if (state.hidden.has(section.wbs)) continue;
+      for (const item of packages) {
+        rows.push({ kind: 'package', item });
+        if (isOpen(item)) {
+          rows.push(...item.operations
+            .filter(operation => !state.owner || operation.owner === state.owner)
+            .map(operation => ({ kind: 'operation', item: operation })));
+        }
+      }
+    }
+    return rows;
+  }
+
+  const caret = (item, open, what) => `<button type="button" class="caret" data-toggle="${item.wbs}" aria-expanded="${open}" aria-label="${open ? 'Свернуть' : 'Раскрыть'} ${what}">${CHEVRON}</button>`;
+  const bar = (item, left, width, text, extra = '', labelFrom = 56) => `<span class="bar${extra ? ' ' + extra : ''}" data-tip="${item.wbs}" style="left:${n(left + 1)}px;width:${n(Math.max(2, width - 2))}px">${width >= labelFrom ? `<span class="lbl">${text}</span>` : ''}</span>`;
+  const summary = item => `<span class="sum" data-tip="${item.wbs}" style="left:${xDay(item.first) + 1}px;width:${xEnd(item.last) - xDay(item.first) - 2}px"></span>`;
+
+  function rowHTML(row, order) {
+    const { kind, item } = row;
+    const section = kind === 'section';
+    const open = section ? !state.hidden.has(item.wbs) : isOpen(item);
+    const light = LIGHT[state.lens === 'owner' && !section ? 'owner' : 'section'].includes(section ? item.index : person(item.owner).index);
+    const classes = ['crow', 'kind-' + kind];
+    if (item.critical) classes.push('is-critical');
+    if (state.selected === item.wbs) classes.push('is-selected');
+    const style = [
+      `--c:${state.lens === 'owner' && !section ? `var(--o${person(item.owner).index})` : `var(--s${item.index})`}`,
+      `--o:var(--o${person(item.owner).index})`,
+      light ? '--on:rgba(22,17,4,.84);--on-shadow:none' : '',
+      `--i:${Math.min(order, 18)}`
+    ].filter(Boolean).join(';');
+    const label = kind === 'operation'
+      ? `${item.wbs} ${item.title}, ${item.owner}, ${when(item)}, ${hours(item.hours)}`
+      : `${item.wbs} ${item.title}, ${item.owner}, ${span(item.first, item.last)}`;
+
+    let rail, plot;
+    if (section) {
+      rail = `<div class="crail">${caret(item, open, `раздел ${item.wbs}`)}
+        <button type="button" class="crow-btn" data-expandtoo="1" data-select="${item.wbs}" aria-label="${esc(label)}">
+          <span class="num" aria-hidden="true">${item.wbs}</span>
+          <span class="avatar" aria-hidden="true">${initials(item.owner)}</span>
+          <span class="title">${esc(item.title)}</span>
+        </button></div>`;
+      plot = summary(item);
+    } else if (kind === 'package') {
+      rail = `<div class="crail">${caret(item, open, `операции пакета ${item.wbs}`)}
+        <button type="button" class="crow-btn" data-expandtoo="1" data-select="${item.wbs}" aria-label="${esc(label)}">
+          <span class="avatar" aria-hidden="true">${initials(item.owner)}</span>
+          <span class="wbs">${item.wbs}</span>
+          <span class="title">${esc(item.title)}</span>
+        </button></div>`;
+      if (open) {
+        plot = summary(item);
+      } else {
+        plot = bar(item, xDay(item.first), xEnd(item.last) - xDay(item.first), days(item.length));
+        const lateFinish = item.late === undefined ? null : item.late + item.length - 1;
+        if (lateFinish > item.last) {
+          plot = `<span class="slack" style="left:${xEnd(item.last)}px;width:${xEnd(lateFinish) - xEnd(item.last)}px"></span>` + plot;
+        }
+      }
+    } else {
+      rail = `<div class="crail">
+        <button type="button" class="crow-btn is-op" data-select="${item.wbs}" aria-label="${esc(label)}">
+          <span class="wbs">${item.wbs}</span>
+          <span class="title">${isCall(item)?(daily(item)?'Дейли ':'Статус ')+dm(item.first)+' · '+clock(item.start):esc(item.title)}</span>
+          <span class="meta"><i class="dot" aria-hidden="true"></i>${item.hours===0.25?'15 мин':item.hours+' ч'}</span>
+        </button></div>`;
+      plot = bar(item, xStamp(item.start), xStamp(item.finish) - xStamp(item.start), `${item.hours} ч`, 'bar-op' + (/дейли|летучк|статус команды/i.test(item.title) ? ' bar-recur' : ''), 30);
+    }
+    if(kind==='operation' && isCall(item)) {
+      const x=xStamp(item.start), left=x>state.width*model.days-116;
+      plot+='<span class="calltime" style="left:'+n(left?x-108:x+19)+'px">'+clock(item.start)+'–'+clock(item.finish)+'</span>';
+    }
+    return `<div class="${classes.join(' ')}" data-wbs="${item.wbs}" style="${style}">${rail}<div class="cplot">${plot}</div></div>`;
+  }
+
+  // ---- Шапка шкалы ----
+  function renderHead() {
+    const width = state.width;
+    let months = '';
+    for (let offset = 0; offset < model.days;) {
+      const current = date(model.start + offset);
+      const next = Math.round(Date.UTC(current.getUTCFullYear(), current.getUTCMonth() + 1, 1) / DAY) - model.start;
+      const length = Math.min(model.days, next) - offset;
+      months += `<span class="month" style="left:${xDay(model.start + offset)}px;width:${length * width}px">${MONTHS[current.getUTCMonth()]} ${current.getUTCFullYear()}</span>`;
+      offset += length;
+    }
+    let daysRow = '';
+    if (width >= 16) {
+      for (let offset = 0; offset < model.days; offset++) {
+        const index = model.start + offset, weekday = (index + 4) % 7;
+        const classes = ['day', weekday === 0 || weekday === 6 ? 'is-off' : '', index === today.day ? 'is-today' : ''].filter(Boolean).join(' ');
+        daysRow += `<span class="${classes}" style="left:${xDay(index)}px;width:${width}px">${width >= 26 ? `<small>${WEEKDAYS[weekday]}</small>` : ''}<b>${date(index).getUTCDate()}</b></span>`;
+      }
+    } else {
+      for (let offset = 0; offset < model.days; offset += 7) {
+        const from = model.start + offset, to = Math.min(model.end, from + 6);
+        daysRow += `<span class="week" style="left:${xDay(from)}px;width:${(to - from + 1) * width}px">${dm(from)} – ${dm(to)}</span>`;
+      }
+    }
+    const gates = model.milestones.map(item => {
+      const classes = ['ms', item.critical ? 'is-critical' : '', state.selected === item.wbs ? 'is-selected' : ''].filter(Boolean).join(' ');
+      return `<button type="button" class="${classes}" data-select="${item.wbs}" data-tip="${item.wbs}" data-wbs="${item.wbs}" style="left:${xEnd(item.last)}px" aria-label="Веха ${item.wbs}: ${esc(item.title)}, ${longYear(item.last)}"><i aria-hidden="true"></i><span aria-hidden="true">${item.wbs}</span></button>`;
+    }).join('');
+    head.innerHTML = `<div class="ch-rail">ИСР · Работа</div><div class="ch-time">${months}${daysRow}${gates}</div>`;
+  }
+
+  // ---- Линии-ориентиры: границы месяцев, вехи, сегодня ----
+  function guidesHTML(height) {
+    let lines = '';
+    for (let index = model.start + 1; index <= model.end; index++) {
+      if (date(index).getUTCDate() === 1) lines += `<line class="g-month" x1="${xDay(index)}" x2="${xDay(index)}" y1="0" y2="${height}"/>`;
+    }
+    for (const item of model.milestones) {
+      const classes = ['g-gate', item.critical ? 'is-critical' : '', state.selected === item.wbs ? 'is-on' : ''].filter(Boolean).join(' ');
+      lines += `<line class="${classes}" x1="${xEnd(item.last)}" x2="${xEnd(item.last)}" y1="0" y2="${height}"/>`;
+    }
+    if (todayPart !== null) {
+      const x = PAD + (today.day - model.start + todayPart) * state.width;
+      lines += `<line class="g-today" x1="${n(x)}" x2="${n(x)}" y1="0" y2="${height}"/>`;
+    }
+    return `<svg class="guides" width="${chartWidth()}" height="${height}" aria-hidden="true">${lines}</svg>`;
+  }
+
+  // ---- Связи ----
+  // Стык «финиш → старт» без запаса времени: линия проходит у стыка и входит в начало следующей работы.
+  function edgePath(x1, y1, x2, y2) {
+    if (y2 === 0) {
+      if (Math.abs(x2 - x1) < 2) return `M${n(x1)},${n(y1)}V0`;
+      const r = Math.min(6, Math.abs(x2 - x1) / 2), sign = x2 > x1 ? 1 : -1;
+      return `M${n(x1)},${n(y1)}H${n(x2 - sign * r)}Q${n(x2)},${n(y1)} ${n(x2)},${n(y1 - r)}V0`;
+    }
+    if (x2 - x1 >= 14) {
+      const mid = x1 + Math.min(12, (x2 - x1) / 2), sign = y2 > y1 ? 1 : -1, r = Math.min(5, Math.abs(y2 - y1) / 2);
+      return `M${n(x1)},${n(y1)}H${n(mid - r)}Q${n(mid)},${n(y1)} ${n(mid)},${n(y1 + sign * r)}V${n(y2 - sign * r)}Q${n(mid)},${n(y2)} ${n(mid + r)},${n(y2)}H${n(x2)}`;
+    }
+    return `M${n(x1)},${n(y1)}H${n(x1 - 3)}V${n(y2)}H${n(x2)}`;
+  }
+
+  function edgesHTML(rows) {
+    if (!state.links) return '';
+    const y = new Map();
+    let height = 0;
+    for (const row of rows) {
+      y.set(row.item.wbs, height + ROW_HEIGHT[row.kind] / 2);
+      height += ROW_HEIGHT[row.kind];
+    }
+    const focusKey = state.hovered ?? state.selected;
+    const focusItem = focusKey ? model.byWbs.get(focusKey) : null;
+    const route = state.route === null ? null : model.routes[state.route];
+    const detailed = rows.some(row => row.kind === 'operation');
+    const edges = [];
+    const add = (from, to, kind, hot) => edges.push({ from, to, kind, hot });
+    const onRoute = (from, to) => route !== null && route[route.indexOf(from.wbs) + 1] === to.wbs;
+
+    for (const link of model.links) {
+      if (!y.has(link.from.wbs) || (link.to.type !== 'milestone' && !y.has(link.to.wbs))) continue;
+      const hot = focusItem === link.from || focusItem === link.to || onRoute(link.from, link.to);
+      // Связи пакетов показываются всегда, кроме режима операций: там — только вокруг выбранного.
+      if (hot || !detailed || state.handoffs) {
+        add(link.from, link.to, link.critical ? 'crit' : link.to.type === 'milestone' ? 'gate' : 'flow', hot);
+      }
+    }
+    if (detailed) {
+      for (const operation of model.operations) {
+        if (!y.has(operation.wbs)) continue;
+        for (const wbs of [...operation.pred, ...(operation.queue ? [operation.queue] : [])]) {
+          const previous = model.byWbs.get(wbs);
+          if (!y.has(wbs)) continue;
+          const handoff = operation.pred.includes(wbs);
+          const hot = focusItem === operation || focusItem === previous;
+          if (hot || (handoff && state.handoffs)) add(previous, operation, handoff ? 'op' : 'queue', hot);
+        }
+      }
+    }
+
+    const anyHot = edges.some(edge => edge.hot);
+    const layer = { flow: 0, op: 0, gate: 1, queue: 1, crit: 2 };
+    edges.sort((a, b) => Number(a.hot) - Number(b.hot) || layer[a.kind] - layer[b.kind]);
+    const markers = ['flow', 'crit', 'gate', 'op', 'queue'].map(kind =>
+      `<marker id="arrow-${kind}" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--edge-${kind})"/></marker>`).join('');
+    const paths = edges.map(edge => {
+      const { from, to } = edge;
+      const x1 = from.type === 'operation' ? xStamp(from.finish) - 1 : xEnd(from.last) - 1;
+      const x2 = to.type === 'milestone' ? xEnd(to.last) : to.type === 'operation' ? xStamp(to.start) + 1 : xDay(to.first) + 1;
+      const y2 = to.type === 'milestone' ? 0 : y.get(to.wbs);
+      const opacity = anyHot ? (edge.hot ? 1 : 0.1) : edge.kind === 'crit' ? 0.8 : edge.kind === 'gate' ? 0.5 : 0.7;
+      return `<path class="edge e-${edge.kind}${edge.hot ? ' is-hot' : ''}" d="${edgePath(x1, y.get(from.wbs), x2, y2)}" marker-end="url(#arrow-${edge.kind})" opacity="${opacity}"/>`;
+    }).join('');
+    return `<svg class="edges" width="${chartWidth()}" height="${height}" aria-hidden="true"><defs>${markers}</defs>${paths}</svg>`;
+  }
+
+  function drawEdges() {
+    $('.edges')?.remove();
+    body.insertAdjacentHTML('beforeend', edgesHTML(visibleRows()));
+  }
+
+  // ---- Акценты: выбранная строка и то, что с ней связано ----
+  function relations(key) {
+    const map = new Map();
+    const item = key ? model.byWbs.get(key) : null;
+    if (!item) return map;
+    map.set(item.wbs, 'focus');
+    // Связи пакетов и вех — в полях incoming/outgoing, у операций — pred и succ.
+    for (const link of item.incoming ?? []) map.set(link.from.wbs, 'near');
+    for (const link of item.outgoing ?? []) map.set(link.to.wbs, 'near');
+    if (item.type === 'section') item.packages.forEach(child => map.set(child.wbs, 'near'));
+    if (item.type === 'package') {
+      map.set(item.parent, 'near');
+      item.operations.forEach(child => map.set(child.wbs, 'near'));
+    }
+    if (item.type === 'operation') {
+      map.set(item.parent, 'near');
+      [...item.pred, ...item.succ, item.queue].forEach(wbs => { if (wbs) map.set(wbs, 'near'); });
+    }
+    return map;
+  }
+
+  function applyEmphasis() {
+    const route = state.route === null ? null : model.routes[state.route];
+    const selected = relations(state.selected);
+    const hovered = relations(state.hovered);
+    const near = hovered.size ? hovered : selected;
+    for (const element of body.querySelectorAll('.crow')) {
+      const wbs = element.dataset.wbs;
+      const item = model.byWbs.get(wbs);
+      let away = state.selected !== null && !selected.has(wbs);
+      let soft = false;
+      if (route) away = !route.includes(wbs);
+      else if (state.critical) {
+        if (item.type === 'operation') soft = model.byWbs.get(item.parent).critical;
+        else if (item.type === 'section') away = !item.packages.some(child => child.critical);
+        else away = !item.critical;
+      }
+      element.classList.toggle('is-focus', near.get(wbs) === 'focus');
+      element.classList.toggle('is-near', near.get(wbs) === 'near');
+      // Наведённая строка и её окружение видны всегда, даже при выбранной другой строке.
+      element.classList.toggle('is-away', away && near.get(wbs) === undefined);
+      element.classList.toggle('is-soft', soft);
+    }
+    drawEdges();
+  }
+
+  // ---- Отрисовка ----
+  function render() {
+    tooltip.hidden = true;
+    // Строки перестроены: наведение читаем заново по позиции курсора, а не по старому событию.
+    const focused = scroll.contains(document.activeElement);
+    state.hovered = $('#scroll .crow:hover, #scroll .ms:hover')?.dataset.wbs ?? null;
+    const rows = visibleRows();
+    chart.style.setProperty('--W', state.width + 'px');
+    chart.style.setProperty('--days', model.days);
+    renderHead();
+    let height = 0;
+    body.innerHTML = rows.map((row, index) => {
+      height += ROW_HEIGHT[row.kind];
+      return rowHTML(row, index);
+    }).join('') + guidesHTML(height);
+    syncControls(rows);
+    renderLegend();
+    renderInspector();
+    for (const gate of document.querySelectorAll('.gate')) gate.classList.toggle('is-selected', gate.dataset.select === state.selected);
+    root.classList.toggle('is-focus-mode', state.critical || state.route !== null);
+    if (focused) scroll.focus({ preventScroll: true });
+    applyEmphasis();
+  }
+
+  function fitWidth() {
+    return clamp(Math.floor((scroll.clientWidth - railWidth() - PAD * 2 - 2) / model.days), MIN_WIDTH, MAX_WIDTH);
+  }
+
+  // Автоматический масштаб: пакеты вписываются целиком, операции крупнее — чтобы читались часы.
+  function autoWidth() {
+    const fit = fitWidth();
+    return state.wide ? clamp(Math.round(fit * 2.4), 28, 60) : fit;
+  }
+
+  function layout() {
+    if (matchMedia('(min-width: 1101px)').matches) {
+      const top = workspace.getBoundingClientRect().top + window.scrollY;
+      workspace.style.height = Math.max(540, window.innerHeight - top - 20) + 'px';
+    } else {
+      workspace.style.height = '';
+    }
+    if (state.fitted) state.width = autoWidth();
+    render();
+    // Полоса прокрутки могла появиться после отрисовки и сузить шкалу.
+    if (state.fitted && autoWidth() !== state.width) {
+      state.width = autoWidth();
+      render();
+    }
+  }
+
+  // ---- Панель управления ----
+  function syncControls(rows) {
+    const opened = state.calls ? -1 : model.packages.filter(isOpen).length;
+    $('[data-level="calls"]').setAttribute('aria-pressed',String(!!state.calls));
+    root.classList.toggle('calls-mode',!!state.calls);
+    ownerSelect.disabled=!!state.calls;
+    $('#showcalls').textContent=state.calls ? 'Все пакеты' : 'Показать созвоны';
+    $('#showcalls').href=state.calls ? '#packages' : '#calls';
+    $('#handoffs').hidden = !rows.some(row => row.kind === 'operation');
+    $('[data-level="packages"]').setAttribute('aria-pressed', String(opened === 0));
+    $('[data-level="operations"]').setAttribute('aria-pressed', String(opened === model.packages.length));
+    $('[data-lens="section"]').setAttribute('aria-pressed', String(state.lens === 'section'));
+    $('[data-lens="owner"]').setAttribute('aria-pressed', String(state.lens === 'owner'));
+    $('#critical').setAttribute('aria-pressed', String(state.critical));
+    $('#links').setAttribute('aria-pressed', String(state.links));
+    $('#handoffs').setAttribute('aria-pressed', String(state.handoffs));
+    $('#zoom-in').disabled = state.width >= MAX_WIDTH;
+    $('#zoom-out').disabled = state.width <= MIN_WIDTH;
+    $('#zoom-fit').disabled = state.fitted;
+  }
+
+  function renderLegend() {
+    const colors = state.lens === 'owner'
+      ? model.team.map(item => [item.name, `var(--o${item.index})`])
+      : model.sections.map(item => [`${item.wbs} · ${LEGEND_SECTION[item.wbs]}`, `var(--s${item.index})`]);
+    const items = colors.map(([name, color]) => `<span><i class="sw" style="--c:${color}"></i>${esc(name)}</span>`);
+    items.push(`<button type="button" class="legend-btn" data-action="critical" aria-pressed="${state.critical}"><i class="sw sw-crit"></i>без резерва до M4</button>`);
+    items.push('<span><i class="dia"></i>веха</span>', '<span><i class="arrow"></i>передача результата</span>');
+    if (todayPart !== null) items.push('<span><i class="vline"></i>сегодня</span>');
+    legend.innerHTML = items.join('');
+  }
+
+  // ---- Панель деталей ----
+  const ref = (wbs, text) => `<button type="button" class="ref" data-select="${wbs}">${text ?? `<b>${wbs}</b> ${esc(model.byWbs.get(wbs).title)}`}</button>`;
+  const route = path => path.map(wbs => ref(wbs, `<b>${wbs}</b>`)).join('<span class="flow-arrow" aria-hidden="true">→</span>');
+  const list = items => items.length ? `<ul class="list">${items.join('')}</ul>` : '';
+  const riskMap={'4.3.3':145,'1.2.1':146,'4.3-ML.2.2':147,'2.4.5':148,'1.2.5':149}
+  const actions = item => `<div class="actions">${riskMap[item.wbs]?'<a class="btn" target="_blank" href="'+ISSUE+riskMap[item.wbs]+'">Мера по риску #'+riskMap[item.wbs]+' ↗</a>':''}${/^1[.]2[.][67][.]/.test(item.wbs)?'<a class="btn" href="kanban.html#1">Встречи и протоколы</a>':''}${item.issue ? `<a class="btn" href="${ISSUE}${item.issue}" target="_blank" rel="noopener">Карточка #${item.issue} ↗</a>` : ''}<button type="button" class="btn" data-action="copy">Скопировать ссылку</button></div>`;
+  const card = (item, eyebrow, extra) => {
+    const who = person(item.owner);
+    return `<p class="eyebrow">${eyebrow}</p><h2>${esc(item.title)}</h2>
+      <div class="owner"><span class="avatar" style="--o:var(--o${who.index})" aria-hidden="true">${initials(item.owner)}</span><span class="who">${esc(item.owner)}${who.role ? `<small>${esc(who.role)}</small>` : ''}</span></div>${extra}`;
+  };
+
+  function reserveHTML(item) {
+    if (item.critical) return '<p class="pills"><span class="pill pill-crit">Без резерва до M4</span></p>';
+    if (item.float === null) {
+      return item.gates.length
+        ? `<p class="pills"><span class="pill">Резерв до защиты не рассчитывается</span></p><p class="note">Пакет закрывается вехой ${item.gates.map(gate => gate.wbs).join(', ')} и в сеть до M4 не входит.</p>`
+        : '<p class="pills"><span class="pill">Резерв не ограничен</span></p><p class="note">Зависимых работ в сети нет.</p>';
+    }
+    const note = item.first >= item.late
+      ? 'Плановый старт уже использует весь запас: отложить пакет нельзя.'
+      : 'Пакет можно сдвинуть на этот срок без ущерба для защиты.';
+    return `<p class="pills"><span class="pill pill-ok">Резерв ${days(item.float)}</span></p><p class="note">${note}</p>`;
+  }
+
+  function itemHTML(item) {
+    if (item.type === 'section') {
+      return card(item, `Раздел ИСР ${item.wbs}`, `
+        <dl class="facts"><dt>Срок</dt><dd>${span(item.first, item.last)}</dd><dt>Состав</dt><dd>${nouns(item.packages.length, ['пакет', 'пакета', 'пакетов'])} · ${hours(item.effort)}</dd></dl>
+        <h3>Пакеты</h3>${list(item.packages.map(child => `<li>${ref(child.wbs)}<small>${esc(child.owner)} · ${span(child.first, child.last)}${child.critical ? ' · без резерва' : ''}</small></li>`))}
+        ${actions(item)}`);
+    }
+    if (item.type === 'package') {
+      const waiting = item.outgoing.filter(link => link.to.type === 'package');
+      return card(item, `Пакет ${item.wbs} · ${SHORT_SECTION[item.parent]}`, `
+        <dl class="facts"><dt>Срок</dt><dd>${span(item.first, item.last)} · ${days(item.length)}</dd><dt>Участники</dt><dd>${esc(item.participants || '—')}</dd><dt>Состав</dt><dd>${nouns(item.operations.length, ['операция', 'операции', 'операций'])} · ${hours(item.effort)}</dd></dl>
+        ${reserveHTML(item)}
+        <h3>Готово, когда</h3><p>${esc(item.result)}</p>
+        <h3>Операции</h3>${list(item.operations.map(operation => `<li>${ref(operation.wbs)}<small>${when(operation)} МСК · ${esc(operation.owner)} · ${hours(operation.hours)}</small></li>`))}
+        ${item.incoming.length ? `<h3>После каких работ</h3>${list(item.incoming.map(link => `<li>${ref(link.from.wbs)}</li>`))}` : ''}
+        ${waiting.length ? `<h3>Что ждут</h3>${list(waiting.map(link => `<li>${ref(link.to.wbs)}</li>`))}` : ''}
+        ${item.gates.length ? `<h3>Сдаётся на веху</h3>${list(item.gates.map(gate => `<li>${ref(gate.wbs, `<b>${gate.wbs}</b> ${esc(gate.title)}`)}<small>${longYear(gate.last)}</small></li>`))}` : ''}
+        ${actions(item)}`);
+    }
+    if (item.type === 'milestone') {
+      return card(item, `Веха приёмки · ${dmy(item.last)}`, `
+        <dl class="facts"><dt>Дата</dt><dd>${longYear(item.last)}</dd><dt>Место в сети</dt><dd>${item.critical ? '<span class="text-crit">Конец критического пути</span>' : 'Не связана с M4'}</dd></dl>
+        <h3>Предмет приёмки</h3><p>${esc(item.title)}</p>
+        <h3>Проверяют результаты пакетов</h3>${list(item.checks.map(child => `<li>${ref(child.wbs)}<small>${span(child.first, child.last)} · ${esc(child.owner)}${child.critical ? ' · без резерва' : ''}</small></li>`))}
+        ${actions(item)}`);
+    }
+    return card(item, `Операция ${item.wbs} · пакет ${item.parent}`, `
+      <dl class="facts"><dt>Время</dt><dd>${when(item)} МСК</dd><dt>Оценка</dt><dd>${hours(item.hours)}</dd><dt>Резерв</dt><dd>${item.slack ? hours(item.slack) : '<span class="text-crit">0 — без запаса</span>'}</dd></dl>
+      <h3>Результат</h3><p>${esc(item.result)}</p>
+      <h3>Что получает на вход</h3>${item.pred.length ? list(item.pred.map(wbs => `<li>${ref(wbs)}<small>${esc(model.byWbs.get(wbs).result)}</small></li>`)) : '<p class="note">Входов нет — операция стартует сразу.</p>'}
+      <h3>Кому передаёт результат</h3>${item.succ.length ? list(item.succ.map(wbs => ref(wbs))) : '<p class="note">Зависимых операций в реестре нет.</p>'}
+      ${item.queue && !item.pred.includes(item.queue) ? `<h3>Очередь исполнителя</h3><p>Начинает после операции ${ref(item.queue)}: исполнитель один.</p>` : ''}
+      ${actions(item)}`);
+  }
+
+  function overviewHTML() {
+    const m = model.metrics;
+    const next = todayInside ? model.milestones.find(item => item.last >= today.day) : null;
+    const word = plural(m.routes, ['маршрут', 'маршрута', 'маршрутов']);
+    return `
+      <p class="eyebrow">Обзор</p>
+      <h2>Как читать диаграмму</h2>
+      <ul class="hints">
+        <li><i class="sw" style="--c:var(--s4)"></i>Полоса — пакет работ, тонкая с засечками — раздел или раскрытый пакет. Цвет — ${state.lens === 'owner' ? 'исполнитель' : 'раздел'}.</li>
+        <li><i class="sw sw-crit"></i>Красная обводка — нет резерва до защиты: задержка сдвигает M4.</li>
+        <li><i class="dia"></i>Ромб — веха приёмки, пунктир — её дата. Стрелка — передача результата «финиш → старт».</li>
+        <li><i class="caret-icon" aria-hidden="true">${CHEVRON}</i>Стрелка слева от названия раскрывает операции с часами и исполнителями.</li>
+      </ul>
+      <section class="block">
+        <div class="block-head"><h3>Критический путь</h3><button type="button" class="chip" data-action="critical" aria-pressed="${state.critical}">${state.critical ? 'Скрыть' : 'Показать'}</button></div>
+        <p><b>${days(m.criticalDays)}</b> от ${long(model.start)} до ${long(model.end)}. <b>${m.routes}</b> ${word} одинаковой длины: задержка любого пакета без резерва сдвигает защиту.</p>
+        <p class="route">${route(model.routes[0] ?? [])}</p>
+        <details class="routes"${state.showRoutes ? ' open' : ''}><summary>Все ${m.routes} ${word}</summary>
+          <ol>${model.routes.map((path, index) => `<li><button type="button" class="route-btn${state.route === index ? ' is-active' : ''}" data-route="${index}">${route(path)}</button></li>`).join('')}</ol>
+          <p class="note">Маршрут можно оставить на диаграмме один.</p>
+        </details>
+      </section>
+      ${next ? `<section class="block"><h3>Ближайшая веха</h3><p>${ref(next.wbs, `<b>${next.wbs}</b>`)} · ${longYear(next.last)} · ${next.last === today.day ? 'сегодня' : 'через ' + days(next.last - today.day)}</p><p class="note">${esc(next.title)}</p></section>` : ''}
+      <p class="note">Снимок реестров от ${dmy(dayIndex(data.meta.generated))}. Даты базовые и включительные, резерв рассчитан методом CPM от вехи M4.</p>`;
+  }
+
+  function renderInspector() {
+    const item = state.selected ? model.byWbs.get(state.selected) : null;
+    inspectorBody.innerHTML = item ? itemHTML(item) : overviewHTML();
+    inspector.classList.toggle('is-open', !!item);
+    inspector.scrollTop = 0;
+  }
+
+  // ---- Сводка над диаграммой и загрузка ----
+  function renderSummary() {
+    const m = model.metrics;
+    $('#lede').textContent = `${longYear(model.start)} — ${longYear(model.end)} · ${days(model.days)} · 435,75 ч по PERT + 47 ч на отчёты + 2,25 ч на встречи последней недели`;
+    const tiles = [
+      [m.criticalDays, plural(m.criticalDays, ['день', 'дня', 'дней']), 'критический путь'],
+      [m.routes, '', 'маршруты до M4'],
+      [m.packages, '', 'пакеты работ'],
+      [m.operations, '', `операции · ${m.hours} ч`]
+    ];
+    // Пятая плитка — где план находится сегодня: сколько дней до ближайшей вехи.
+    const next = todayInside ? model.milestones.find(item => item.last >= today.day) : null;
+    if (next) {
+      const left = next.last - today.day;
+      tiles.push(left ? [left, plural(left, ['день', 'дня', 'дней']), `до вехи ${next.wbs}`] : [next.wbs, '', `веха сегодня · ${dm(next.last)}`]);
+    }
+    $('#kpis').innerHTML = tiles.map(([value, unit, label], index) =>
+      `<div class="kpi${next && index === tiles.length - 1 ? ' is-today' : ''}"><dd>${value}${unit ? `<small>${unit}</small>` : ''}</dd><dt>${label}</dt></div>`).join('');
+    $('#gates').innerHTML = model.milestones.map(item => `<button type="button" class="gate${item.critical ? ' is-critical' : ''}" data-select="${item.wbs}" title="Веха ${item.wbs}, ${longYear(item.last)}: ${esc(item.title)}" aria-label="Веха ${item.wbs}, ${longYear(item.last)}: ${esc(item.title)}"><i aria-hidden="true"></i><b>${item.wbs}<span>${dm(item.last)}</span></b><span>${esc(item.title)}</span></button>`).join('');
+    for (const who of model.team) ownerSelect.append(new Option(who.role ? `${who.name} · ${who.role}` : who.name, who.name));
+    $('#footer-note').textContent = `Снимок реестров от ${dmy(dayIndex(data.meta.generated))}: ${m.packages} пакетов, ${m.operations} операций, ${m.hours} чел.-ч, ${m.links} связей «финиш → старт». Операции показаны в расчётном окне ${data.window.from}–${data.window.to} МСК.`;
+  }
+
+  function renderLoad() {
+    const weeks = Math.ceil(model.days / 7);
+    const capacity = (model.window.to - model.window.from) / 60 * 7;
+    const load = new Map(model.team.map(who => [who.name, new Array(weeks).fill(0)]));
+    for (const operation of model.operations) {
+      const shares = dayHours(operation.start, operation.finish, model.window);
+      const total = shares.reduce((sum, share) => sum + share.hours, 0);
+      for (const { day, hours: part } of shares) load.get(operation.owner)[Math.floor((day - model.start) / 7)] += operation.hours * part / total;
+    }
+    const columns = [''].concat(Array.from({ length: weeks }, (_, week) => {
+      const from = model.start + week * 7, to = Math.min(model.end, from + 6);
+      return `${dm(from)} – ${dm(to)}`;
+    }), ['всего']);
+    let html = columns.map(text => `<span class="load-h">${text}</span>`).join('');
+    for (const who of model.team) {
+      const color = `var(--o${who.index})`;
+      const values = load.get(who.name);
+      html += `<span class="load-who"><span class="avatar" style="--o:${color}" aria-hidden="true">${initials(who.name)}</span><span>${esc(who.name)}</span></span>`;
+      html += values.map(value => value < 0.5
+        ? '<span class="load-cell is-empty"><span>—</span></span>'
+        : `<span class="load-cell" style="--o:${color};--v:${Math.min(1, value / capacity).toFixed(3)}"><i></i><span>${Math.round(value)}</span></span>`).join('');
+      html += `<span class="load-total">${Math.round(values.reduce((sum, value) => sum + value, 0))} ч</span>`;
+    }
+    const grid = $('#load');
+    grid.innerHTML = html;
+    grid.style.setProperty('--weeks', weeks);
+    $('#load-note').textContent = `Человеко-часы за расчётную неделю: ${hours(capacity)} при окне ${data.window.from}–${data.window.to} МСК и включённых выходных.`;
+  }
+
+  // ---- Подсказка у курсора ----
+  function tooltipHTML(item) {
+    if (item.type === 'package') {
+      const reserve = item.critical ? '<br><span class="crit">Без резерва до M4</span>' : item.float > 0 ? `<br>Резерв ${days(item.float)}` : '';
+      return `<b>${item.wbs} · ${esc(item.title)}</b>${span(item.first, item.last)} · ${days(item.length)}<br>${esc(item.owner)}${reserve}`;
+    }
+    if (item.type === 'section') {
+      return `<b>Раздел ${item.wbs} · ${esc(item.title)}</b>${span(item.first, item.last)}<br>${esc(item.owner)} · ${nouns(item.packages.length, ['пакет', 'пакета', 'пакетов'])}`;
+    }
+    if (item.type === 'milestone') {
+      return `<b>${item.wbs} · ${esc(item.title)}</b>${longYear(item.last)}<br>Приёмка: ${item.checks.map(child => child.wbs).join(', ')}`;
+    }
+    return `<b>${item.wbs} · ${esc(item.title)}</b>${when(item)} МСК · ${hours(item.hours)}<br>${esc(item.owner)} · резерв ${item.slack ? hours(item.slack) : '0'}`;
+  }
+
+  function moveTooltip(event) {
+    if (tooltip.hidden) return;
+    const gap = 14, box = tooltip.getBoundingClientRect();
+    let left = event.clientX + gap, top = event.clientY + gap;
+    if (left + box.width > window.innerWidth - 8) left = event.clientX - box.width - gap;
+    if (top + box.height > window.innerHeight - 8) top = event.clientY - box.height - gap;
+    tooltip.style.left = Math.max(8, left) + 'px';
+    tooltip.style.top = Math.max(8, top) + 'px';
+  }
+
+  // ---- Действия ----
+  function syncHash() {
+    const hash = state.selected ? '#' + encodeURIComponent(state.selected) : state.calls ? '#calls' : '';
+    try { history.replaceState(null, '', location.pathname + location.search + hash); } catch { /* часть браузеров запрещает замену адреса для file:// */ }
+  }
+
+  function reveal(key) {
+    const item = model.byWbs.get(key);
+    const element = body.querySelector(`.crow[data-wbs="${CSS.escape(key)}"]`);
+    if (element) {
+      const box = element.getBoundingClientRect(), view = scroll.getBoundingClientRect();
+      if (box.top < view.top + HEAD || box.bottom > view.bottom) scroll.scrollTop += box.top - view.top - HEAD - 4;
+    }
+    const first = item.type === 'milestone' ? xEnd(item.last) : item.type === 'operation' ? xStamp(item.start) : xDay(item.first);
+    const last = item.type === 'milestone' ? first : item.type === 'operation' ? xStamp(item.finish) : xEnd(item.last);
+    const from = scroll.scrollLeft + railWidth(), to = scroll.scrollLeft + scroll.clientWidth;
+    if (first < from + 24 || last > to - 24) scroll.scrollLeft = Math.max(0, first - railWidth() - 80);
+  }
+
+  function select(key, { toggle = true, reveal: show = false } = {}) {
+    const item = model.byWbs.get(key);
+    if (!item) return;
+    if(state.calls && !isCall(item))state.calls=false;
+    if (toggle && state.selected === key) return clear();
+    const section = item.type === 'operation' ? model.byWbs.get(item.parent).parent : item.parent;
+    if (item.type === 'operation') {
+      state.expanded.add(item.parent);
+      // Раскрываем пакеты связанных операций, чтобы стрелки предков и потребителей были видны.
+      for (const wbs of [...(item.pred ?? []), ...(item.succ ?? [])]) {
+        const rel = model.byWbs.get(wbs);
+        if (rel && rel.type === 'operation') state.expanded.add(rel.parent);
+      }
+    }
+    // Фильтр мешает показать строку — снимаем его.
+    if (state.owner && (item.type === 'section' ? !item.packages.some(showsOwner) : !showsOwner(item))) setOwner('');
+    if (section) state.hidden.delete(section);
+    state.selected = key;
+    state.route = null;
+    render();
+    syncHash();
+    if (show) reveal(key);
+  }
+
+  function clear() {
+    if (state.selected === null) return;
+    state.selected = null;
+    render();
+    syncHash();
+  }
+
+  function toggle(key) {
+    const item = model.byWbs.get(key);
+    if (!item) return;
+    const set = item.type === 'section' ? state.hidden : state.expanded;
+    if (set.has(key)) set.delete(key); else set.add(key);
+    render();
+  }
+
+  function setLevel(level) {
+    state.calls = level === 'calls';
+    state.selected = null;
+    state.hidden.clear();
+    if(state.calls){ state.owner = ownerSelect.value = ''; state.critical=false; state.route=null;state.fitted=true; }
+    syncHash();
+    scroll.scrollTop=0; scroll.scrollLeft=0;
+    const operations = level === 'operations';
+    state.expanded = operations ? new Set(model.packages.map(item => item.wbs)) : new Set();
+    state.wide = operations;
+    if (state.fitted) state.width = autoWidth();
+    render();
+  }
+
+  function setLens(lens) {
+    state.lens = lens;
+    savePrefs();
+    render();
+  }
+
+  function setOwner(name) {
+    state.owner = name;
+    ownerSelect.value = name;
+    render();
+  }
+
+  function setCritical(on) {
+    state.critical = on;
+    if (on) state.route = null;
+    render();
+  }
+
+  function setRoute(index) {
+    state.route = state.route === index ? null : index;
+    if (state.route !== null) state.critical = false;
+    render();
+  }
+
+  function zoom(next) {
+    state.width = clamp(Math.round(next), MIN_WIDTH, MAX_WIDTH);
+    state.fitted = false;
+    render();
+  }
+
+  function copyLink(button) {
+    const url = `${location.href.split('#')[0]}#${encodeURIComponent(state.selected)}`;
+    const done = () => {
+      const text = button.textContent;
+      button.textContent = 'Ссылка скопирована';
+      button.disabled = true;
+      setTimeout(() => { button.textContent = text; button.disabled = false; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, () => window.prompt('Скопируйте ссылку', url));
+    } else {
+      window.prompt('Скопируйте ссылку', url);
+    }
+  }
+
+  function applyTheme() {
+    root.dataset.theme = state.theme;
+    $('#theme').innerHTML = state.theme === 'dark' ? SUN : MOON;
+    $('#theme').setAttribute('aria-label', state.theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему');
+  }
+
+  // ---- События ----
+  scroll.addEventListener('click', event => {
+    const control = event.target.closest('[data-toggle], [data-select]');
+    if (!control) return clear();
+    if (control.hasAttribute('data-toggle')) toggle(control.dataset.toggle);
+    else {
+      select(control.dataset.select, { reveal: true });
+      if (control.hasAttribute('data-expandtoo')) toggle(control.dataset.select);
+    }
+  });
+
+  scroll.addEventListener('pointerover', event => {
+    const tip = event.target.closest('[data-tip]');
+    if (tip && model.byWbs.has(tip.dataset.tip)) showTooltip(model.byWbs.get(tip.dataset.tip), event);
+    else tooltip.hidden = true;
+    const row = event.target.closest('.crow, .ms');
+    const key = row ? row.dataset.wbs : null;
+    if (key !== state.hovered) {
+      state.hovered = key;
+      applyEmphasis();
+    }
+  });
+  scroll.addEventListener('pointermove', moveTooltip);
+  scroll.addEventListener('pointerleave', () => {
+    tooltip.hidden = true;
+    if (state.hovered !== null) {
+      state.hovered = null;
+      applyEmphasis();
+    }
+  });
+
+  function showTooltip(item, event) {
+    tooltip.innerHTML = tooltipHTML(item);
+    tooltip.hidden = false;
+    moveTooltip(event);
+  }
+
+  scroll.addEventListener('keydown', event => {
+    if (event.key === 'Escape') return clear();
+    const vertical = event.key === 'ArrowDown' || event.key === 'ArrowUp';
+    const horizontal = event.key === 'ArrowRight' || event.key === 'ArrowLeft';
+    const item = state.selected ? model.byWbs.get(state.selected) : null;
+    if (vertical) {
+      const rows = visibleRows().map(row => row.item.wbs);
+      if (!rows.length) return;
+      event.preventDefault();
+      const index = rows.indexOf(state.selected);
+      const next = index === -1
+        ? (event.key === 'ArrowDown' ? rows[0] : rows[rows.length - 1])
+        : rows[clamp(index + (event.key === 'ArrowDown' ? 1 : -1), 0, rows.length - 1)];
+      return select(next, { toggle: false, reveal: true });
+    }
+    if (item && item.type === 'package' && (horizontal || event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      if (!horizontal || (event.key === 'ArrowRight') !== isOpen(item)) toggle(item.wbs);
+    }
+  });
+
+  document.addEventListener('click', event => {
+    if (scroll.contains(event.target)) return;
+    const button = event.target.closest('[data-select], [data-action], [data-route]');
+    if (!button) return;
+    if (button.dataset.select) select(button.dataset.select, { toggle: false, reveal: true });
+    else if (button.dataset.route !== undefined) setRoute(Number(button.dataset.route));
+    else if (button.dataset.action === 'critical') setCritical(!state.critical);
+    else if (button.dataset.action === 'copy') copyLink(button);
+  });
+
+  inspector.addEventListener('toggle', event => {
+    if (event.target.classList.contains('routes')) state.showRoutes = event.target.open;
+  }, true);
+  $('#inspector-close').addEventListener('click', clear);
+
+  for (const button of document.querySelectorAll('[data-level]')) button.addEventListener('click', () => setLevel(button.dataset.level));
+  for (const button of document.querySelectorAll('[data-lens]')) button.addEventListener('click', () => setLens(button.dataset.lens));
+  ownerSelect.addEventListener('change', () => setOwner(ownerSelect.value));
+  $('#critical').addEventListener('click', () => setCritical(!state.critical));
+  $('#links').addEventListener('click', () => { state.links = !state.links; render(); });
+  $('#handoffs').addEventListener('click', () => { state.handoffs = !state.handoffs; render(); });
+  $('#zoom-in').addEventListener('click', () => zoom(state.width * 1.3 + 1));
+  $('#zoom-out').addEventListener('click', () => zoom(state.width / 1.3 - 1));
+  $('#zoom-fit').addEventListener('click', () => { state.fitted = true; layout(); });
+  $('#theme').addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+    savePrefs();
+  });
+  const pull = $('#pull');
+  if (pull) pull.addEventListener('click', async () => {
+    pull.disabled = true;
+    const text = pull.textContent;
+    pull.textContent = 'Подтягиваю…';
+    try {
+      const res = await fetch('/api/refresh', { method: 'POST' });
+      if (!res.ok) throw new Error(String(res.status));
+      location.reload();
+    } catch {
+      pull.textContent = 'Не вышло — попробуй ещё';
+      setTimeout(() => { pull.textContent = text; pull.disabled = false; }, 2500);
+    }
+  });
+  // На бумаге тёмная тема не читается: печать всегда светлая.
+  let printed = null;
+  window.addEventListener('beforeprint', () => {
+    printed = state.theme;
+    state.theme = 'light';
+    applyTheme();
+  });
+  window.addEventListener('afterprint', () => {
+    if (printed === null) return;
+    state.theme = printed;
+    printed = null;
+    applyTheme();
+  });
+
+  let frame = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(layout);
+  });
+
+  // ---- Запуск ----
+  const readHash = () => {
+    try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; }
+  };
+  applyTheme();
+  renderSummary();
+  renderLoad();
+  chart.classList.add('is-intro');
+  setTimeout(() => chart.classList.remove('is-intro'), 1400);
+  layout();
+  const openFromHash = () => {
+    const key = readHash();
+    if(key==='calls'||key==='packages'){setLevel(key);return;}
+    if(!key && state.calls){setLevel('packages');return;}
+    if (key === state.selected) return;
+    if (key && model.byWbs.has(key)) select(key, { toggle: false, reveal: true });
+    else clear();
+  };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+})();
+</script>
+</body>
+</html>
