@@ -16,7 +16,9 @@
 | Реестр рисков проекта, матрица 5×5 и план реагирования ТОП-5 | [Реестр рисков](docs/risks-registry.md) |
 | Развернуть и вести доску проекта | [GitHub Projects](docs/github-project.md) |
 | Подготовить показ преподавателю | [Гайд по защите](docs/defense.md) |
-| Найти артефакты конкретной лабораторной (ЛР1–ЛР14) | [Карта лабораторных работ](docs/labs-map.md) |
+| Найти артефакты конкретной лабораторной (ЛР1–ЛР16) | [Карта лабораторных работ](docs/labs-map.md) |
+| Итоговый отчёт и акт закрытия проекта (ЛР15–16) | [Итоговый отчёт](docs/lr15-16-final-report.md) |
+| Презентация защиты и текст доклада | [presentation.pptx](docs/presentation.pptx) · [текст доклада](docs/presentation-speech.md) |
 
 [Канбан](https://github.com/orgs/druni-bratani/projects/1/views/2) · [Календарь](https://github.com/orgs/druni-bratani/projects/1/views/3) · [ИСР](https://github.com/orgs/druni-bratani/projects/1/views/6) · [Вехи](https://github.com/orgs/druni-bratani/projects/1/views/5)
 
