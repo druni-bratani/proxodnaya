@@ -4,7 +4,7 @@
 
 [Матрица приёмки по 12 требованиям](acceptance-map.md) · [Канбан с вкладкой «Приёмка»](kanban.html) (скачайте HTML и откройте в браузере)
 
-[Презентация](presentation.pdf) · [Рабочий Гант до 18 декабря](gantt.html) · [Канбан](kanban.html) · [Показ интерфейсов](https://gant.bratancorp.online/demo.html)
+[Презентация](presentation.pdf) · [Речь по слайдам](reports/09.pdf) · [Рабочий Гант до 18 декабря](gantt.html) · [Канбан](kanban.html) · [Показ интерфейсов](https://gant.bratancorp.online/demo.html)
 
 | ЛР | Материал | Исходники | Карточка |
 |---|---|---|---|
