@@ -11,6 +11,8 @@
 | Грановский Марк | [4.6.3](https://gant.bratancorp.online/#4.6.3) · 05.12 · 7 ч | [#91](https://github.com/druni-bratani/proxodnaya/issues/91) → [PR 133](https://github.com/druni-bratani/proxodnaya/pull/133) | [5ef1cd4](https://github.com/druni-bratani/proxodnaya/commit/5ef1cd453c353a95c9141dd0295a77f04b1c8a1b) feat(kiosk): подключить экран результата прохода (#81) | Т3 → [4.4.1](https://gant.bratancorp.online/#4.4.1) |
 | Квитко Дмитрий | [5.2.1](https://gant.bratancorp.online/#5.2.1) · 14.12 · 6 ч | [#108](https://github.com/druni-bratani/proxodnaya/issues/108) → [PR 157](https://github.com/druni-bratani/proxodnaya/pull/157) | [1bd957b](https://github.com/druni-bratani/proxodnaya/commit/1bd957b969d9c6f1198245ba6edf4e29778fa2ac) Оформить пользовательские инструкции для ролей (5.2.1) | О3 → [1.1.4](https://gant.bratancorp.online/#1.1.4) |
 
+**Марк в финальном спринте.** [План ЛР-10 на 7–12 декабря](work-plan.csv) → [карточки CR-01](screenshots/board3.png) → [запрос Марка от 9 декабря](lr10-14-ops-report.md#lr14) в [коммите общего отчёта Алана](https://github.com/druni-bratani/proxodnaya/commit/090891e). Строка 4.6.3 выше показывает работу до спринта.
+
 Для Марка в PR #133 коммит 90e8dc3 записан на Miroslav Lavrov. Авторский пример Марка относится к экрану киоска 4.4.3 (#81). Он подтверждает вклад в интерфейс, но не устанавливает личное авторство изменений в #133.
 
 ## Решение о закрытии

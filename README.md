@@ -4,7 +4,7 @@
 
 ## Защита
 
-[Портфолио ЛР1–16](docs/labs-map.md) · [Слайды](docs/presentation.pdf) · [Речь](docs/presentation-speech.md) · [Гант](https://gant.bratancorp.online/) · [Канбан](https://gant.bratancorp.online/kanban.html) · [Финальный спринт GitHub](https://github.com/orgs/druni-bratani/projects/1/views/8) · [Учебный показ](https://gant.bratancorp.online/demo.html)
+[Портфолио ЛР1–16 и защита по ролям](docs/README.md) · [Слайды](docs/presentation.pdf) · [Речь](docs/presentation-speech.md) · [Гант](https://gant.bratancorp.online/) · [Канбан](https://gant.bratancorp.online/kanban.html) · [Финальный спринт GitHub](https://github.com/orgs/druni-bratani/projects/1/views/8) · [Сценарий живого показа](docs/demo-scenario.md)
 
 [Приёмка по требованиям](docs/acceptance-map.md) · [ЛР 9 · EVM](docs/lr9-evm-report.md) · [ЛР 10–14 · оперативное управление](docs/lr10-14-ops-report.md) · [ЛР 15–16 · итоги](docs/lr15-16-final-report.md) · [Расчёты и графики](docs/lr9-evm.xlsx) · [Базовый план](docs/baseline.xlsx) · [Рабочий план](docs/work-plan.xlsx) · [Бэклог](docs/project-backlog.xlsx)
 
